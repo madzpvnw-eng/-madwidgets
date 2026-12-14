@@ -1,14 +1,29 @@
-const hoursTop = document.getElementById("hours-top");
-const hoursBottom = document.getElementById("hours-bottom");
-const hoursFlap = document.getElementById("hours-flap");
+const hoursUnit = {
+    flap: document.getElementById("hours-flap"),
+    top: document.getElementById("hours-top"),
+    bottom: document.getElementById("hours-bottom"),
+    flipTop: document.getElementById("hours-flip-top"),
+    flipBottom: document.getElementById("hours-flip-bottom"),
+    value: ""
+};
 
-const minutesTop = document.getElementById("minutes-top");
-const minutesBottom = document.getElementById("minutes-bottom");
-const minutesFlap = document.getElementById("minutes-flap");
+const minutesUnit = {
+    flap: document.getElementById("minutes-flap"),
+    top: document.getElementById("minutes-top"),
+    bottom: document.getElementById("minutes-bottom"),
+    flipTop: document.getElementById("minutes-flip-top"),
+    flipBottom: document.getElementById("minutes-flip-bottom"),
+    value: ""
+};
 
-const secondsTop = document.getElementById("seconds-top");
-const secondsBottom = document.getElementById("seconds-bottom");
-const secondsFlap = document.getElementById("seconds-flap");
+const secondsUnit = {
+    flap: document.getElementById("seconds-flap"),
+    top: document.getElementById("seconds-top"),
+    bottom: document.getElementById("seconds-bottom"),
+    flipTop: document.getElementById("seconds-flip-top"),
+    flipBottom: document.getElementById("seconds-flip-bottom"),
+    value: ""
+};
 
 const secUnit = document.getElementById("sec-unit");
 const secDots = document.getElementById("sec-dots");
@@ -21,10 +36,6 @@ const secToggle = document.getElementById("sec-toggle");
 
 let is24Hour = localStorage.getItem("flip-24h") !== "false";
 let showSeconds = localStorage.getItem("flip-sec") !== "false";
-
-let lastH = "";
-let lastM = "";
-let lastS = "";
 
 ampmToggle.textContent = is24Hour ? "24H" : "12H";
 ampmToggle.classList.toggle("active", is24Hour);
@@ -52,10 +63,46 @@ secToggle.addEventListener("click", () => {
     updateFlipClock();
 });
 
-function animateFlap(flapEl) {
-    flapEl.classList.remove("flipping");
-    void flapEl.offsetWidth; // trigger reflow
-    flapEl.classList.add("flipping");
+function setFlapValue(unit, nextValue) {
+    if (unit.value === nextValue) return;
+
+    const prevValue = unit.value;
+    unit.value = nextValue;
+
+    // First render: set immediately without animation
+    if (prevValue === "") {
+        unit.top.textContent = nextValue;
+        unit.bottom.textContent = nextValue;
+        unit.flipTop.textContent = nextValue;
+        unit.flipBottom.textContent = nextValue;
+        return;
+    }
+
+    // Cancel any in-progress flip cleanly
+    if (unit._flipTimer) {
+        clearTimeout(unit._flipTimer);
+        unit._flipTimer = null;
+    }
+
+    // Prepare split-flap layers:
+    // - static top reveals the NEW value underneath
+    // - static bottom keeps the OLD value until the falling flap lands
+    // - flipping top holds OLD value and falls 0 -> -90deg
+    // - flipping bottom holds NEW value and unfolds 90 -> 0deg
+    unit.top.textContent = nextValue;
+    unit.bottom.textContent = prevValue;
+    unit.flipTop.textContent = prevValue;
+    unit.flipBottom.textContent = nextValue;
+
+    unit.flap.classList.remove("flipping");
+    void unit.flap.offsetWidth; // trigger reflow for restart
+    unit.flap.classList.add("flipping");
+
+    unit._flipTimer = setTimeout(() => {
+        unit.bottom.textContent = nextValue;
+        unit.flap.classList.remove("flipping");
+        unit._flipTimer = null;
+    }, 510);
 }
 
 function updateFlipClock() {
@@ -76,24 +123,11 @@ function updateFlipClock() {
     const mStr = String(minutes).padStart(2, "0");
     const sStr = String(seconds).padStart(2, "0");
 
-    if (hStr !== lastH) {
-        hoursTop.textContent = hStr;
-        hoursBottom.textContent = hStr;
-        if (lastH !== "") animateFlap(hoursFlap);
-        lastH = hStr;
-    }
+    setFlapValue(hoursUnit, hStr);
+    setFlapValue(minutesUnit, mStr);
 
-    if (mStr !== lastM) {
-        minutesTop.textContent = mStr;
-        minutesBottom.textContent = mStr;
-        if (lastM !== "") animateFlap(minutesFlap);
-        lastM = mStr;
-    }
-
-    if (showSeconds && sStr !== lastS) {
-        secondsTop.textContent = sStr;
-        secondsBottom.textContent = sStr;
-        lastS = sStr;
+    if (showSeconds) {
+        setFlapValue(secondsUnit, sStr);
     }
 
     flipDate.textContent = now.toLocaleDateString("en-US", {

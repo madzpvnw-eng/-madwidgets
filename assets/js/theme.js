@@ -30,7 +30,7 @@ function setTheme(theme) {
         localStorage.setItem(STORAGE_KEY, safeTheme);
     } catch (_) {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", safeTheme === "dark" ? "#0F0F10" : "#FAFAF9");
+    if (meta) meta.setAttribute("content", safeTheme === "dark" ? "#191919" : "#FFFFFF");
     updateThemeButtons(safeTheme);
     return safeTheme;
 }

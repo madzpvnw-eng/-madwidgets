@@ -90,7 +90,8 @@ body {
     position: relative;
     width: 90px;
     height: 105px;
-    perspective: 300px;
+    perspective: 420px;
+    transform-style: preserve-3d;
     border-radius: 10px;
     box-shadow: var(--shadow);
 }
@@ -110,25 +111,73 @@ body {
     font-weight: 800;
     line-height: 105px;
     font-variant-numeric: tabular-nums;
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
+    will-change: transform, filter;
 }
 
-.flap-top {
+.flap-top,
+.flap-flip-top {
     top: 0;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
     align-items: flex-start;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.4);
-    background: var(--text);
+    transform-origin: bottom center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
 }
 
-.flap-bottom {
+.flap-bottom,
+.flap-flip-bottom {
     bottom: 0;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
     align-items: flex-end;
-    background: var(--text);
-    filter: brightness(0.92);
+    transform-origin: top center;
+    filter: brightness(0.93);
+}
+
+.flap-top {
+    z-index: 1;
+}
+
+.flap-bottom {
+    z-index: 1;
+}
+
+.flap-flip-top {
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.flap-flip-bottom {
+    z-index: 4;
+    opacity: 0;
+    transform: rotateX(90deg);
+    pointer-events: none;
+}
+
+/* Paper shadow overlays during flip */
+.flap-flip-top::after,
+.flap-flip-bottom::after,
+.flap-bottom::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.flap-flip-top::after {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35));
+}
+
+.flap-flip-bottom::after {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.32));
+}
+
+.flap-bottom::after {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05));
 }
 
 .flap-divider {
@@ -136,20 +185,85 @@ body {
     top: 50%;
     left: 0;
     right: 0;
-    height: 1.5px;
+    height: 2px;
+    transform: translateY(-50%);
     background: var(--bg);
     z-index: 10;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
-/* Subtle flip keyframe */
-.flip-flap.flipping .flap-top {
-    animation: flipDown 0.3s ease-in forwards;
+/* 2-stage paper flip animation */
+.flip-flap.flipping .flap-flip-top {
+    opacity: 1;
+    animation: flipTopPaper 0.25s cubic-bezier(0.45, 0.05, 0.85, 0.55) forwards;
 }
 
-@keyframes flipDown {
-    0% { transform: rotateX(0deg); }
-    100% { transform: rotateX(-90deg); }
+.flip-flap.flipping .flap-flip-top::after {
+    animation: shadowFadeIn 0.25s ease-in forwards;
+}
+
+.flip-flap.flipping .flap-flip-bottom {
+    animation: flipBottomPaper 0.27s cubic-bezier(0.22, 1, 0.36, 1) 0.23s both;
+}
+
+.flip-flap.flipping .flap-flip-bottom::after {
+    animation: shadowFadeOut 0.27s ease-out 0.23s both;
+}
+
+.flip-flap.flipping .flap-bottom::after {
+    animation: baseShadowPulse 0.5s ease-in-out forwards;
+}
+
+@keyframes flipTopPaper {
+    0% {
+        transform: rotateX(0deg);
+        opacity: 1;
+    }
+    95% {
+        transform: rotateX(-90deg);
+        opacity: 1;
+    }
+    100% {
+        transform: rotateX(-90deg);
+        opacity: 0;
+    }
+}
+
+@keyframes flipBottomPaper {
+    0% {
+        transform: rotateX(90deg);
+        opacity: 0;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+    5% {
+        transform: rotateX(86deg);
+        opacity: 1;
+    }
+    82% {
+        transform: rotateX(-4deg);
+        opacity: 1;
+    }
+    100% {
+        transform: rotateX(0deg);
+        opacity: 1;
+        box-shadow: none;
+    }
+}
+
+@keyframes shadowFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes shadowFadeOut {
+    0% { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+@keyframes baseShadowPulse {
+    0% { opacity: 0; }
+    48% { opacity: 0.85; }
+    100% { opacity: 0; }
 }
 
 .unit-label {
