@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Pet — Notion Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-toolbar">
+        <div class="widget-toolbar-left">
+            <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
+        </div>
+        <div class="widget-toolbar-right">
+            <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
+                <i data-lucide="share-2"></i>
+                <span class="label-text">Copy Embed</span>
+            </button>
+            <button id="theme-toggle" class="toolbar-btn theme-toggle" aria-label="Switch theme">☾</button>
+        </div>
+    </div>
+
+    <main class="pp-wrap">
+        <article class="pp-card" id="pp-card" data-screen="sage" aria-label="Virtual pixel cat pet">
+            <!-- Subtle retro LCD pixel grid texture -->
+            <div class="pp-grid" aria-hidden="true"></div>
+
+            <!-- Top Row: Pet Name & Day Counter -->
+            <header class="pp-header">
+                <button type="button" id="pp-name-btn" class="pp-name" title="Click to rename pet or change coat">Mochi</button>
+                <button type="button" id="pp-day-btn" class="pp-day" title="Click to reset pet progress" data-tabular>DAY 01</button>
+            </header>
+
+            <!-- Center Pixel Art Cat Stage -->
+            <section class="pp-stage" aria-live="polite">
+                <button type="button" id="pp-cat-btn" class="pp-cat-btn" title="Click to pet!" aria-label="Pet your cat">
+                    <canvas id="pp-canvas" width="32" height="26"></canvas>
+                </button>
+                <div class="pp-fx" id="pp-fx" aria-hidden="true"></div>
+                <div class="pp-mood-text" id="pp-mood-text">HAPPY</div>
+            </section>
+
+            <!-- Bottom 4 Interactive Status Controls -->
+            <footer class="pp-stats" role="group" aria-label="Pet care actions">
+                <button type="button" class="pp-stat-btn" id="btn-food" title="Feed your cat">
+                    <span class="pp-stat-icon" id="icon-food" aria-hidden="true"></span>
+                    <span class="pp-stat-val" id="val-food" data-tabular>92%</span>
+                </button>
+                <button type="button" class="pp-stat-btn" id="btn-mood" title="Pet / play with your cat">
+                    <span class="pp-stat-icon" id="icon-mood" aria-hidden="true"></span>
+                    <span class="pp-stat-val" id="val-mood" data-tabular>89%</span>
+                </button>
+                <button type="button" class="pp-stat-btn" id="btn-energy" title="Toggle sleep / wake">
+                    <span class="pp-stat-icon" id="icon-energy" aria-hidden="true"></span>
+                    <span class="pp-stat-val" id="val-energy" data-tabular>90%</span>
+                </button>
+                <button type="button" class="pp-stat-btn" id="btn-health" title="Care / vitamin boost">
+                    <span class="pp-stat-icon" id="icon-health" aria-hidden="true"></span>
+                    <span class="pp-stat-val" id="val-health" data-tabular>85%</span>
+                </button>
+            </footer>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+</body>
+</html>

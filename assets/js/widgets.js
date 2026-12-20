@@ -26,5 +26,6 @@ const widgets = [
     { title: "Word Counter", description: "Real-time words, characters, lines, and reading time.", icon: "text-cursor-input", category: "utility", label: "Writing", link: "word-counter/index.html", preview: "words" },
     { title: "Text Case Converter", description: "Convert uppercase, lowercase, title case, camelCase, snake_case.", icon: "case-sensitive", category: "utility", label: "Writing", link: "text-case/index.html", preview: "case" },
     { title: "Age Calculator", description: "Calculate exact age in years, months, and total days.", icon: "cake", category: "utility", label: "Utility", link: "age-calculator/index.html", preview: "age" },
-    { title: "Date Difference", description: "Days, weeks, and business days between two dates.", icon: "calendar-range", category: "planner", label: "Planner", link: "date-difference/index.html", preview: "date" }
+    { title: "Date Difference", description: "Days, weeks, and business days between two dates.", icon: "calendar-range", category: "planner", label: "Planner", link: "date-difference/index.html", preview: "date" },
+    { title: "Pixel Pet", description: "Retro LCD virtual pixel cat with live needs, moods, and care actions.", icon: "cat", category: "inspiration", label: "Pet", link: "pixel-pet/index.html", preview: "pixel-pet" }
 ];

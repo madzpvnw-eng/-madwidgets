@@ -165,6 +165,28 @@ function previewMarkup(widget) {
             return `<div class="preview-world"><div><strong>UTC+7</strong><span>Jakarta</span></div><div><strong>UTC+9</strong><span>Tokyo</span></div><div><strong>UTC+0</strong><span>London</span></div></div>`;
         case "prayer":
             return `<div class="preview-prayer"><strong>Maghrib 17:58</strong><span>Next prayer in 35m</span></div>`;
+        case "pixel-pet":
+            return `<div class="preview-pet">
+                <div class="ppet-head"><strong>Mochi</strong><span>DAY 03</span></div>
+                <svg class="ppet-cat" viewBox="0 0 16 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="1" width="2" height="3" fill="#171D15"/>
+                    <rect x="10" y="1" width="2" height="3" fill="#171D15"/>
+                    <rect x="3" y="2" width="1" height="2" fill="#D58A8A"/>
+                    <rect x="10" y="2" width="1" height="2" fill="#D58A8A"/>
+                    <rect x="2" y="4" width="10" height="5" fill="#171D15"/>
+                    <rect x="1" y="5" width="12" height="3" fill="#171D15"/>
+                    <rect x="4" y="6" width="2" height="2" fill="#E8B968"/>
+                    <rect x="8" y="6" width="2" height="2" fill="#E8B968"/>
+                    <rect x="5" y="6" width="1" height="1" fill="#171D15"/>
+                    <rect x="8" y="6" width="1" height="1" fill="#171D15"/>
+                    <rect x="3" y="9" width="8" height="4" fill="#171D15"/>
+                    <rect x="4" y="12" width="2" height="1" fill="#2A3227"/>
+                    <rect x="8" y="12" width="2" height="1" fill="#2A3227"/>
+                    <rect x="11" y="10" width="2" height="2" fill="#171D15"/>
+                    <rect x="13" y="7" width="2" height="4" fill="#171D15"/>
+                </svg>
+                <div class="ppet-mood">HAPPY</div>
+            </div>`;
         default:
             return `<div class="preview-generic"><i data-lucide="${widget.icon}"></i></div>`;
     }
@@ -349,6 +371,21 @@ const WIDGET_OPTION_SCHEMAS = {
             { v: "1", t: "Show" },
             { v: "0", t: "Hide" }
         ], default: "1" }
+    ],
+    "pixel-pet": [
+        { key: "name", label: "Pet name", type: "text", placeholder: "e.g. Mochi, Justin", default: "Mochi" },
+        { key: "cat", label: "Coat color", type: "select", options: [
+            { v: "black", t: "Black" },
+            { v: "orange", t: "Orange" },
+            { v: "white", t: "White" },
+            { v: "gray", t: "Gray" }
+        ], default: "black" },
+        { key: "screen", label: "LCD theme", type: "select", options: [
+            { v: "sage", t: "Sage LCD" },
+            { v: "cream", t: "Cream" },
+            { v: "dark", t: "Dark LCD" },
+            { v: "auto", t: "Auto" }
+        ], default: "sage" }
     ]
 };
 

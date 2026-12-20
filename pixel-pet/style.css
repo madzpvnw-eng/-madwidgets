@@ -1,0 +1,311 @@
+:root {
+    --pp-bg: #9BAA92;
+    --pp-bg-edge: #8E9E85;
+    --pp-grid: rgba(20, 28, 16, 0.08);
+    --pp-ink: #171D15;
+    --pp-ink-soft: rgba(23, 29, 21, 0.72);
+    --pp-border: rgba(23, 29, 21, 0.14);
+    --pp-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.08);
+    --pp-hover: rgba(23, 29, 21, 0.08);
+    --pp-low: #992B24;
+}
+
+/* Screen theme presets */
+.pp-card[data-screen="cream"] {
+    --pp-bg: #E9E5D8;
+    --pp-bg-edge: #DCD7C8;
+    --pp-grid: rgba(44, 40, 32, 0.06);
+    --pp-ink: #24211C;
+    --pp-ink-soft: rgba(36, 33, 28, 0.68);
+    --pp-border: rgba(36, 33, 28, 0.12);
+}
+
+.pp-card[data-screen="dark"],
+[data-theme="dark"] .pp-card[data-screen="auto"] {
+    --pp-bg: #232721;
+    --pp-bg-edge: #1A1D18;
+    --pp-grid: rgba(210, 224, 198, 0.055);
+    --pp-ink: #D5E0C9;
+    --pp-ink-soft: rgba(213, 224, 201, 0.68);
+    --pp-border: rgba(213, 224, 201, 0.12);
+    --pp-hover: rgba(213, 224, 201, 0.1);
+    --pp-low: #F08072;
+}
+
+[data-theme="light"] .pp-card[data-screen="auto"] {
+    --pp-bg: #F3F2EE;
+    --pp-bg-edge: #E6E4DE;
+    --pp-grid: rgba(44, 44, 43, 0.055);
+    --pp-ink: #2C2C2B;
+    --pp-ink-soft: rgba(44, 44, 43, 0.64);
+    --pp-border: rgba(44, 44, 43, 0.1);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--bg);
+}
+
+.pp-wrap {
+    width: 100%;
+    max-width: 288px;
+    display: flex;
+    justify-content: center;
+}
+
+.pp-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 38px;
+    padding: 22px 20px 18px;
+    background: linear-gradient(180deg, var(--pp-bg) 0%, var(--pp-bg-edge) 100%);
+    border: 1px solid var(--pp-border);
+    box-shadow: var(--pp-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    color: var(--pp-ink);
+    font-family: "Silkscreen", monospace;
+    user-select: none;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Crisp retro dot-matrix LCD overlay */
+.pp-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(to right, var(--pp-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pp-grid) 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+
+/* Top Header */
+.pp-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pp-name {
+    font-family: "Silkscreen", monospace;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--pp-ink);
+    padding: 2px 4px;
+    border-radius: 6px;
+    max-width: 155px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background var(--transition-fast);
+}
+
+.pp-name:hover {
+    background: var(--pp-hover);
+}
+
+.pp-day {
+    font-family: "Silkscreen", monospace;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--pp-ink-soft);
+    letter-spacing: 0.02em;
+    padding: 3px 5px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.pp-day:hover {
+    background: var(--pp-hover);
+    color: var(--pp-ink);
+}
+
+/* Center Sprite Stage */
+.pp-stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 0;
+}
+
+.pp-cat-btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 2px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-cat-btn:hover {
+    transform: translateY(-2px);
+}
+
+.pp-cat-btn:active,
+.pp-cat-btn.is-boop {
+    transform: scale(0.92, 1.06);
+}
+
+#pp-canvas {
+    width: 138px;
+    height: 112px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+.pp-mood-text {
+    font-family: "Silkscreen", monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--pp-ink);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Floating Pixel FX (hearts, Zzz, crumbs) */
+.pp-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.pp-particle {
+    position: absolute;
+    font-family: "Silkscreen", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pp-ink);
+    animation: ppRise 0.95s ease-out forwards;
+}
+
+.pp-particle.is-heart {
+    color: #D64D4D;
+}
+
+@keyframes ppRise {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+    100% { opacity: 0; transform: translate(-50%, -32px) scale(1.15); }
+}
+
+/* Bottom 4 Care Buttons */
+.pp-stats {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding-top: 4px;
+}
+
+.pp-stat-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    color: var(--pp-ink);
+    transition: background var(--transition-fast), transform 0.1s ease;
+}
+
+.pp-stat-btn:hover {
+    background: var(--pp-hover);
+}
+
+.pp-stat-btn:active {
+    transform: scale(0.92);
+}
+
+.pp-stat-btn.is-active {
+    background: var(--pp-hover);
+    outline: 1.5px dashed var(--pp-ink-soft);
+}
+
+.pp-stat-btn.is-low .pp-stat-val {
+    color: var(--pp-low);
+}
+
+.pp-stat-icon {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+}
+
+.pp-stat-icon svg {
+    width: 20px;
+    height: 20px;
+    shape-rendering: crispEdges;
+}
+
+.pp-stat-val {
+    font-family: "Silkscreen", monospace;
+    font-size: 9px;
+    font-weight: 400;
+    color: var(--pp-ink-soft);
+    line-height: 1;
+}
+
+/* Embed / Cardless */
+body.is-embedded .pp-wrap {
+    max-width: 280px;
+}
+
+body[data-card="cardless"] .pp-card {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body[data-card="cardless"] .pp-grid {
+    display: none;
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) .pp-card {
+    background: rgba(155, 170, 146, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .pp-card[data-screen="auto"] {
+    background: rgba(35, 39, 33, 0.84);
+}
+
+@media (max-width: 250px) {
+    .pp-card {
+        border-radius: 28px;
+        padding: 16px 14px 14px;
+    }
+    .pp-name {
+        font-size: 16px;
+    }
+    #pp-canvas {
+        width: 112px;
+        height: 92px;
+    }
+}
