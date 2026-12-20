@@ -34,8 +34,13 @@ const flipDate = document.getElementById("flip-date");
 const ampmToggle = document.getElementById("ampm-toggle");
 const secToggle = document.getElementById("sec-toggle");
 
-let is24Hour = localStorage.getItem("flip-24h") !== "false";
-let showSeconds = localStorage.getItem("flip-sec") !== "false";
+const flipParams = new URLSearchParams(window.location.search);
+let is24Hour = flipParams.has("format")
+    ? flipParams.get("format").toLowerCase() !== "12h"
+    : localStorage.getItem("flip-24h") !== "false";
+let showSeconds = flipParams.has("sec")
+    ? flipParams.get("sec") !== "0" && flipParams.get("sec") !== "false"
+    : localStorage.getItem("flip-sec") !== "false";
 
 ampmToggle.textContent = is24Hour ? "24H" : "12H";
 ampmToggle.classList.toggle("active", is24Hour);

@@ -2,6 +2,35 @@ const STORAGE_KEY = "madwidgets-worldclock-zones";
 const el = document.getElementById("clocks");
 const addCityBtn = document.getElementById("add-city-btn");
 
+const COMMON_ZONES = {
+    "jakarta": "Asia/Jakarta",
+    "bandung": "Asia/Jakarta",
+    "surabaya": "Asia/Jakarta",
+    "bali": "Asia/Makassar",
+    "tokyo": "Asia/Tokyo",
+    "osaka": "Asia/Tokyo",
+    "seoul": "Asia/Seoul",
+    "singapore": "Asia/Singapore",
+    "kuala lumpur": "Asia/Kuala_Lumpur",
+    "bangkok": "Asia/Bangkok",
+    "hong kong": "Asia/Hong_Kong",
+    "taipei": "Asia/Taipei",
+    "dubai": "Asia/Dubai",
+    "london": "Europe/London",
+    "paris": "Europe/Paris",
+    "berlin": "Europe/Berlin",
+    "amsterdam": "Europe/Amsterdam",
+    "madrid": "Europe/Madrid",
+    "new york": "America/New_York",
+    "toronto": "America/Toronto",
+    "chicago": "America/Chicago",
+    "los angeles": "America/Los_Angeles",
+    "san francisco": "America/Los_Angeles",
+    "sydney": "Australia/Sydney",
+    "melbourne": "Australia/Melbourne",
+    "auckland": "Pacific/Auckland"
+};
+
 let zones = [
     ["Jakarta", "Asia/Jakarta"],
     ["Tokyo", "Asia/Tokyo"],
@@ -49,7 +78,6 @@ function render() {
             const isDay = hourInTz >= 6 && hourInTz < 18;
             const icon = isDay ? "☀️" : "🌙";
 
-            // Relative diff
             const localHours = getLocalHour();
             const diff = hourInTz - localHours;
             const diffStr = diff === 0 ? "Same time" : (diff > 0 ? `+${diff} hrs` : `${diff} hrs`);
@@ -65,6 +93,9 @@ function render() {
                     </div>
                     <div class="clock-right">
                         <span class="time-str">${timeStr}</span>
+                        <button type="button" class="row-remove-btn" data-index="${idx}" title="Remove ${city}" aria-label="Remove ${city}">
+                            <i data-lucide="x"></i>
+                        </button>
                     </div>
                 </div>
             `;
@@ -72,32 +103,66 @@ function render() {
             return "";
         }
     }).join("");
+
+    el.querySelectorAll(".row-remove-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.index, 10);
+            if (!isNaN(idx) && zones.length > 1) {
+                zones.splice(idx, 1);
+                save();
+                window.playChime?.("tick");
+                render();
+            } else {
+                window.showToast?.("Keep at least one city", "info");
+            }
+        });
+    });
+
+    if (window.lucide) window.lucide.createIcons();
 }
 
-addCityBtn.addEventListener("click", () => {
-    const cityName = prompt("Enter city name (e.g. Paris, Sydney, Dubai, Singapore):");
-    if (!cityName) return;
+addCityBtn.addEventListener("click", async () => {
+    const result = await window.showInputModal({
+        title: "Add world city",
+        message: "Pick a popular city or type your own.",
+        fields: [{ name: "city", label: "City name", value: "", placeholder: "e.g. Paris, Sydney, Singapore" }],
+        chips: ["Singapore", "Paris", "Dubai", "Sydney", "Seoul", "San Francisco"],
+        submitText: "Add City",
+        validate: (vals) => !vals.city.trim() ? "Please enter a city name." : null
+    });
+    if (!result) return;
 
-    const commonZones = {
-        "paris": "Europe/Paris",
-        "berlin": "Europe/Berlin",
-        "dubai": "Asia/Dubai",
-        "singapore": "Asia/Singapore",
-        "sydney": "Australia/Sydney",
-        "los angeles": "America/Los_Angeles",
-        "san francisco": "America/Los_Angeles",
-        "toronto": "America/Toronto",
-        "seoul": "Asia/Seoul",
-        "hong kong": "Asia/Hong_Kong",
-        "bangkok": "Asia/Bangkok"
-    };
-
-    const tz = commonZones[cityName.toLowerCase().trim()] || "UTC";
-    zones.push([cityName.trim(), tz]);
+    const rawCity = result.city.trim();
+    const tz = COMMON_ZONES[rawCity.toLowerCase()];
+    if (!tz) {
+        window.showToast?.(`Added ${rawCity} (UTC fallback)`, "info");
+    }
+    zones.push([rawCity, tz || "UTC"]);
     save();
     window.playChime?.("pop");
     render();
 });
 
 render();
-setInterval(render, 1000);
+setInterval(() => {
+    const now = new Date();
+    const rows = el.querySelectorAll(".clock-row");
+    if (rows.length !== zones.length) {
+        render();
+        return;
+    }
+    rows.forEach((row, idx) => {
+        const tz = zones[idx][1];
+        const timeEl = row.querySelector(".time-str");
+        if (timeEl) {
+            try {
+                timeEl.textContent = new Intl.DateTimeFormat("en-GB", {
+                    timeZone: tz,
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                }).format(now);
+            } catch (_) {}
+        }
+    });
+}, 1000);

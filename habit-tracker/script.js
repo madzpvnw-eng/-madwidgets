@@ -45,10 +45,15 @@ function renderHabits() {
         nameEl.className = "habit-name";
         nameEl.textContent = habit.name;
         nameEl.title = "Click to rename";
-        nameEl.addEventListener("click", () => {
-            const newName = prompt("Rename habit:", habit.name);
-            if (newName && newName.trim()) {
-                habit.name = newName.trim();
+        nameEl.addEventListener("click", async () => {
+            const result = await window.showInputModal({
+                title: "Rename habit",
+                fields: [{ name: "name", label: "Habit name", value: habit.name, placeholder: "e.g. Morning Walk" }],
+                submitText: "Save Name",
+                validate: (vals) => !vals.name.trim() ? "Habit name cannot be empty." : null
+            });
+            if (result && result.name.trim()) {
+                habit.name = result.name.trim();
                 saveHabits();
                 renderHabits();
             }
@@ -93,21 +98,35 @@ function renderHabits() {
     if (window.lucide) window.lucide.createIcons();
 }
 
-addHabitBtn.addEventListener("click", () => {
-    const name = prompt("Enter new habit name:");
-    if (name && name.trim()) {
-        habits.push({ name: name.trim(), checks: [false, false, false, false, false, false, false] });
+addHabitBtn.addEventListener("click", async () => {
+    const result = await window.showInputModal({
+        title: "Add new habit",
+        fields: [{ name: "name", label: "Habit name", value: "", placeholder: "e.g. Meditate 10 min" }],
+        chips: ["Meditate 10 min", "Journal", "No Sugar", "Stretch"],
+        submitText: "Add Habit",
+        validate: (vals) => !vals.name.trim() ? "Please enter a habit name." : null
+    });
+    if (result && result.name.trim()) {
+        habits.push({ name: result.name.trim(), checks: [false, false, false, false, false, false, false] });
         saveHabits();
         renderHabits();
+        window.playChime?.("pop");
         window.showToast?.("Habit added!", "check");
     }
 });
 
-resetWeekBtn.addEventListener("click", () => {
-    if (confirm("Reset all checks for this week?")) {
+resetWeekBtn.addEventListener("click", async () => {
+    const ok = await window.showConfirmModal({
+        title: "Reset this week?",
+        message: "This will uncheck all habit boxes for the current week.",
+        confirmText: "Reset Week",
+        danger: true
+    });
+    if (ok) {
         habits.forEach(h => h.checks.fill(false));
         saveHabits();
         renderHabits();
+        window.playChime?.("tick");
         window.showToast?.("Week reset", "check");
     }
 });

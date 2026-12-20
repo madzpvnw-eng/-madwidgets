@@ -229,15 +229,35 @@ body:hover .widget-toolbar:focus-within {
     mix-blend-mode: screen;
 }
 
-/* In embed mode (inside Notion iframe with ?embed=true) */
+/* ==========================================
+   TRANSPARENT, CARDLESS & TOOLBAR MODES
+========================================== */
+html[data-bg="transparent"],
+html[data-bg="transparent"] body {
+    background: transparent !important;
+}
+
+body[data-toolbar="hide"] .widget-toolbar {
+    display: none !important;
+}
+
+/* Uniform embed polish across all 23 widget pages (never affects catalog .widget-card) */
 body.is-embedded {
-    padding: 8px;
+    padding: 10px;
+    min-height: 100vh;
     overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body.is-embedded [class$="-container"],
+body.is-embedded .flip-clock-wrapper {
+    max-width: 100%;
+    width: 100%;
 }
 
 body.is-embedded .widget-toolbar {
     top: auto;
-    bottom: 12px;
+    bottom: 10px;
     left: 50%;
     right: auto;
     transform: translateX(-50%);
@@ -281,6 +301,94 @@ body.is-embedded .toolbar-btn .label-text {
 
 body.is-embedded .toolbar-btn:hover {
     background: var(--hover);
+}
+
+/* Cardless mode & transparent canvas */
+body[data-card="cardless"] [class$="-card"]:not(.widget-card),
+body[data-card="cardless"] .widget-box {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 12px 8px !important;
+}
+
+body[data-card="cardless"] [class$="-card"]:not(.widget-card):hover,
+body[data-card="cardless"] .widget-box:hover {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-bg="transparent"] [class$="-card"]:not(.widget-card):not([data-keep-surface]),
+body[data-bg="transparent"] [class$="-card"]:not(.widget-card) {
+    background: transparent;
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) [class$="-card"]:not(.widget-card) {
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+body.is-embedded .stopwatch-card,
+body.is-embedded .age-card,
+body.is-embedded .analog-card,
+body.is-embedded .calendar-card,
+body.is-embedded .clock-card,
+body.is-embedded .countdown-card,
+body.is-embedded .diff-card,
+body.is-embedded .day-card,
+body.is-embedded .flip-clock-card,
+body.is-embedded .habit-card,
+body.is-embedded .life-card,
+body.is-embedded .notes-card,
+body.is-embedded .pomodoro-card,
+body.is-embedded .prayer-card,
+body.is-embedded .prog-card,
+body.is-embedded .quote-card,
+body.is-embedded .streak-card,
+body.is-embedded .case-card,
+body.is-embedded .tz-card,
+body.is-embedded .water-card,
+body.is-embedded .weather-card,
+body.is-embedded .counter-card,
+body.is-embedded .world-card {
+    margin: 0 auto;
+    padding-bottom: 24px;
+}
+
+/* Remove button inside world-clock rows */
+.clock-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.row-remove-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    opacity: 0;
+    transition: all var(--transition-fast);
+}
+
+.clock-row:hover .row-remove-btn,
+.habit-row:hover .row-remove-btn,
+.row-remove-btn:focus-visible {
+    opacity: 1;
+}
+
+.row-remove-btn:hover {
+    color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.row-remove-btn svg {
+    width: 13px;
+    height: 13px;
 }
 
 @media (max-width: 520px) {
@@ -354,6 +462,38 @@ body.is-embedded .toolbar-btn:hover {
     border-color: var(--text);
 }
 
+/* Accent-aware focus/active polish */
+[data-accent] .greeting-dot {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+[data-accent] .minute-progress-fill,
+[data-accent] .progress-fill,
+[data-accent] .habit-progress-fill,
+[data-accent] .water-fill,
+[data-accent] .life-fill,
+[data-accent] .day-fill {
+    background: var(--accent);
+}
+
+[data-accent] .check-btn.checked,
+[data-accent] .glass-item.filled {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+}
+
+[data-accent] .prayer-row.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+[data-accent] .prayer-row.active .prayer-time,
+[data-accent] .countdown-badge,
+[data-accent] .event-badge svg {
+    color: var(--accent);
+}
 
 /* ==========================================
    TOAST NOTIFICATION
@@ -373,7 +513,7 @@ body.is-embedded .toolbar-btn:hover {
     font-size: 13px;
     font-weight: 600;
     box-shadow: var(--shadow-lg);
-    z-index: 9999;
+    z-index: 10050;
     opacity: 0;
     pointer-events: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -388,6 +528,219 @@ body.is-embedded .toolbar-btn:hover {
 .notion-toast svg {
     width: 16px;
     height: 16px;
+}
+
+/* ==========================================
+   REUSABLE INLINE MODAL (NO NATIVE POPUPS)
+========================================== */
+.mw-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 15, 15, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.mw-modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mw-modal {
+    width: min(380px, 100%);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 20px;
+    transform: translateY(8px) scale(0.98);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mw-modal-backdrop.open .mw-modal {
+    transform: translateY(0) scale(1);
+}
+
+.mw-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.mw-modal-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0;
+}
+
+.mw-modal-close {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.mw-modal-close:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.mw-modal-close svg {
+    width: 15px;
+    height: 15px;
+}
+
+.mw-modal-message {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.mw-modal-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mw-modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mw-modal-field label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+}
+
+.mw-modal-field input,
+.mw-modal-field textarea {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.mw-modal-field textarea {
+    height: 88px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.mw-modal-field input:focus,
+.mw-modal-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.mw-modal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.mw-modal-chip {
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.mw-modal-chip:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+    background: var(--hover);
+}
+
+.mw-modal-error {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--danger);
+    margin-top: -8px;
+    margin-bottom: 12px;
+}
+
+.mw-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.mw-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all var(--transition-fast);
+}
+
+.mw-btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+}
+
+.mw-btn-secondary:hover {
+    color: var(--text);
+    border-color: var(--border-hover);
+    background: var(--hover);
+}
+
+.mw-btn-primary {
+    background: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.mw-btn-primary:hover {
+    opacity: 0.9;
+}
+
+.mw-btn-danger {
+    background: var(--danger);
+    color: #FFFFFF;
+}
+
+.mw-btn-danger:hover {
+    opacity: 0.9;
 }
 
 /* ==========================================
@@ -419,6 +772,6 @@ body.is-embedded .toolbar-btn:hover {
 
 /* Clean Focus Ring */
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-    outline: 2px solid var(--text);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }

@@ -22,7 +22,8 @@ const prayerTimeEls = {
     Isha: document.getElementById("time-isha")
 };
 
-let currentCity = localStorage.getItem(STORAGE_CITY_KEY) || "Jakarta";
+const prayerParams = new URLSearchParams(window.location.search);
+let currentCity = (prayerParams.get("city") || "").trim() || localStorage.getItem(STORAGE_CITY_KEY) || "Jakarta";
 let cachedTimings = null;
 
 async function fetchPrayerTimes(city) {
@@ -30,7 +31,7 @@ async function fetchPrayerTimes(city) {
         locationText.textContent = `${city}`;
         hijriDateEl.textContent = "Updating times...";
 
-        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=11`;
+        const url = `https://api.aladhan.com/v1/timingsByAddress?address=${encodeURIComponent(city)}&method=11`;
         const res = await fetch(url);
         const data = await res.json();
 
@@ -108,13 +109,20 @@ function updateNextPrayer() {
     if (prayerRows[nextP]) prayerRows[nextP].classList.add("active");
 }
 
-changeLocBtn.addEventListener("click", () => {
-    const newCity = prompt("Enter your city name:", currentCity);
-    if (newCity && newCity.trim()) {
-        currentCity = newCity.trim();
-        try { localStorage.setItem(STORAGE_CITY_KEY, currentCity); } catch (_) {}
-        fetchPrayerTimes(currentCity);
-    }
+changeLocBtn.addEventListener("click", async () => {
+    const result = await window.showInputModal({
+        title: "Change location",
+        message: "Enter your city name to update daily prayer times.",
+        fields: [{ name: "city", label: "City", value: currentCity, placeholder: "e.g. Jakarta, Bandung, Singapore" }],
+        chips: ["Jakarta", "Bandung", "Surabaya", "Yogyakarta", "Singapore", "Kuala Lumpur"],
+        submitText: "Update Location",
+        validate: (vals) => !vals.city.trim() ? "Please enter a city name." : null
+    });
+    if (!result) return;
+    currentCity = result.city.trim();
+    try { localStorage.setItem(STORAGE_CITY_KEY, currentCity); } catch (_) {}
+    fetchPrayerTimes(currentCity);
+    window.showToast?.(`Updated to ${currentCity}`, "map-pin");
 });
 
 fetchPrayerTimes(currentCity);

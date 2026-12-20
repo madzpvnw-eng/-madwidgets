@@ -99,17 +99,29 @@ async function getWeather(city) {
     }
 }
 
+const WEATHER_CITY_KEY = "madwidgets-weather-city";
+const weatherParams = new URLSearchParams(window.location.search);
+
 searchForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const q = cityInput.value.trim();
-    if (q) getWeather(q);
+    if (q) {
+        try { localStorage.setItem(WEATHER_CITY_KEY, q); } catch (_) {}
+        getWeather(q);
+    }
 });
 
 cityChips.forEach(chip => {
     chip.addEventListener("click", () => {
         cityInput.value = chip.dataset.city;
+        try { localStorage.setItem(WEATHER_CITY_KEY, chip.dataset.city); } catch (_) {}
         getWeather(chip.dataset.city);
     });
 });
 
-getWeather(cityInput.value || "Jakarta");
+const initialCity = (weatherParams.get("city") || "").trim()
+    || localStorage.getItem(WEATHER_CITY_KEY)
+    || cityInput.value
+    || "Jakarta";
+cityInput.value = initialCity;
+getWeather(initialCity);

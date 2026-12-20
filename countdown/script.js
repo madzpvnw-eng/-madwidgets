@@ -18,18 +18,38 @@ try {
     savedData = JSON.parse(localStorage.getItem(STORAGE_KEY));
 } catch (_) {}
 
+const countdownParams = new URLSearchParams(window.location.search);
+const paramTitle = (countdownParams.get("title") || "").trim();
+const paramTarget = (countdownParams.get("target") || "").trim();
+
 let currentEvent = savedData || {
     title: "New Year 2027",
     target: "2027-01-01T00:00:00"
 };
 
+if (paramTitle || paramTarget) {
+    currentEvent = {
+        title: paramTitle || currentEvent.title,
+        target: paramTarget
+            ? (paramTarget.includes("T") ? paramTarget : `${paramTarget}T00:00:00`)
+            : currentEvent.target
+    };
+}
+
+function toLocalDateInput(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
 function initInputs() {
     eventTitleEl.textContent = currentEvent.title;
     eventInput.value = currentEvent.title;
-    
+
     const d = new Date(currentEvent.target);
     if (!isNaN(d.getTime())) {
-        dateInput.value = d.toISOString().split("T")[0];
+        dateInput.value = toLocalDateInput(d);
         const hh = String(d.getHours()).padStart(2, "0");
         const mm = String(d.getMinutes()).padStart(2, "0");
         timeInput.value = `${hh}:${mm}`;
@@ -66,7 +86,8 @@ saveBtn.addEventListener("click", () => {
     const timeVal = timeInput.value || "00:00";
 
     if (!dateVal) {
-        alert("Please pick a target date!");
+        window.showToast?.("Please pick a target date first", "alert-circle");
+        dateInput.focus();
         return;
     }
 
@@ -96,7 +117,7 @@ presetBtns.forEach(btn => {
             eventInput.value = `New Year ${nextYear} 🎆`;
         } else if (days) {
             now.setDate(now.getDate() + parseInt(days, 10));
-            dateInput.value = now.toISOString().split("T")[0];
+            dateInput.value = toLocalDateInput(now);
             timeInput.value = "09:00";
             eventInput.value = `${days} Days Milestone 🚀`;
         }

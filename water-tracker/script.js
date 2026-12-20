@@ -78,11 +78,18 @@ minusGlassBtn.addEventListener("click", () => {
     }
 });
 
-resetWaterBtn.addEventListener("click", () => {
-    if (confirm("Reset today's water intake?")) {
+resetWaterBtn.addEventListener("click", async () => {
+    const ok = await window.showConfirmModal({
+        title: "Reset water intake?",
+        message: "This will clear all logged glasses for today.",
+        confirmText: "Reset Today",
+        danger: true
+    });
+    if (ok) {
         filledCount = 0;
         save();
         window.playChime?.("tick");
+        window.showToast?.("Water intake reset", "check");
         render();
     }
 });

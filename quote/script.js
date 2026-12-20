@@ -50,14 +50,7 @@ newQuoteBtn.addEventListener("click", () => {
 
 copyQuoteBtn.addEventListener("click", () => {
     const textToCopy = `${quoteEl.textContent} ${authorEl.textContent}`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-            window.showToast?.("Quote copied to clipboard!", "check");
-            window.playChime?.("pop");
-        });
-    } else {
-        prompt("Copy quote:", textToCopy);
-    }
+    window.copyTextSafe?.(textToCopy, "Quote copied to clipboard!");
 });
 
 displayQuote();

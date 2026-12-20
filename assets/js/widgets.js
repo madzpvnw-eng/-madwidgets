@@ -7,6 +7,7 @@ const widgets = [
     { title: "Countdown", description: "Target date countdown with presets and live progress.", icon: "timer-reset", category: "time", label: "Time", link: "countdown/index.html", preview: "countdown" },
     { title: "Weather Forecast", description: "Live temperature, condition, and 3-day weather outlook.", icon: "cloud-sun", category: "utility", label: "Weather", link: "weather/index.html", preview: "weather" },
     { title: "Mini Calendar", description: "Clean month overview with today jump and day selector.", icon: "calendar", category: "planner", label: "Planner", link: "calendar/index.html", preview: "calendar" },
+    { title: "Day Calendar", description: "Compact square desk-calendar card with bold daily date.", icon: "calendar-days", category: "planner", label: "Planner", link: "day-calendar/index.html", preview: "daycal" },
     { title: "Habit Tracker", description: "Multi-habit daily check-in with streak counter.", icon: "check-circle-2", category: "productivity", label: "Habit", link: "habit-tracker/index.html", preview: "habit" },
     { title: "Water Tracker", description: "Visual hydration cups and daily intake goal.", icon: "droplets", category: "productivity", label: "Health", link: "water-tracker/index.html", preview: "water" },
     { title: "Daily Quote", description: "Inspiring curated quote card with copy and refresh.", icon: "quote", category: "inspiration", label: "Inspiration", link: "quote/index.html", preview: "quote" },

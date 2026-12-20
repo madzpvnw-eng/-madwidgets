@@ -6,8 +6,13 @@ const secProgressEl = document.getElementById("sec-progress");
 const formatBtn = document.getElementById("format-toggle");
 const secondsBtn = document.getElementById("seconds-toggle");
 
-let is24Hour = localStorage.getItem("clock-24h") !== "false";
-let showSeconds = localStorage.getItem("clock-seconds") !== "false";
+const clockParams = new URLSearchParams(window.location.search);
+let is24Hour = clockParams.has("format")
+    ? clockParams.get("format").toLowerCase() !== "12h"
+    : localStorage.getItem("clock-24h") !== "false";
+let showSeconds = clockParams.has("sec")
+    ? clockParams.get("sec") !== "0" && clockParams.get("sec") !== "false"
+    : localStorage.getItem("clock-seconds") !== "false";
 
 formatBtn.textContent = is24Hour ? "24H" : "12H";
 formatBtn.classList.toggle("active", is24Hour);

@@ -40,14 +40,7 @@ caseButtons.forEach(btn => {
 });
 
 copyResultBtn.addEventListener("click", () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textEl.value).then(() => {
-            window.showToast?.("Text copied to clipboard!", "check");
-            window.playChime?.("pop");
-        });
-    } else {
-        prompt("Copy text:", textEl.value);
-    }
+    window.copyTextSafe?.(textEl.value, "Text copied to clipboard!");
 });
 
 clearBtn.addEventListener("click", () => {

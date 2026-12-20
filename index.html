@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,7 +35,7 @@
                 <div class="hero-logo-wrap">
                     <img src="assets/img/logo.png" alt="MadWidgets" class="hero-logo" width="60" height="60">
                 </div>
-                <div class="hero-badge"><i></i> 23 Aesthetic Notion Widgets · Live & Embeddable</div>
+                <div class="hero-badge"><i></i> 24 Aesthetic Notion Widgets · Live & Embeddable</div>
                 <h1>Minimal widgets for your dream Notion setup.</h1>
                 <p>Clean, distraction-free widgets crafted to seamlessly embed into your Notion workspace. Pick any widget, customize options, and copy the embed URL.</p>
                 <div class="search-wrap">
@@ -60,9 +60,9 @@
                 <div class="section-head">
                     <div>
                         <h2>Widget collection</h2>
-                        <p>Choose a widget to open its dedicated page.</p>
+                        <p>Open any widget, customize its look for Notion, and copy a ready-to-embed URL.</p>
                     </div>
-                    <span id="widget-count">13 widgets</span>
+                    <span id="widget-count">24 widgets</span>
                 </div>
                 <div class="widget-grid" id="widget-grid"></div>
                 <div id="empty-state" class="empty-state" hidden>
@@ -88,6 +88,115 @@
             </div>
             <span>© 2026 Mad</span>
         </footer>
+    </div>
+
+    <!-- Notion Embed Studio Modal -->
+    <div id="embed-studio" class="studio-backdrop" hidden aria-hidden="true">
+        <div class="studio-dialog" role="dialog" aria-modal="true" aria-labelledby="studio-title">
+            <div class="studio-header">
+                <div class="studio-heading">
+                    <div class="studio-icon-box" id="studio-icon"></div>
+                    <div>
+                        <h3 id="studio-title">Embed Studio</h3>
+                        <p id="studio-subtitle">Customize appearance and copy your Notion embed URL</p>
+                    </div>
+                </div>
+                <button type="button" id="studio-close" class="studio-close" aria-label="Close Embed Studio">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="studio-body">
+                <div class="studio-preview-pane">
+                    <div class="studio-preview-bar">
+                        <div class="studio-seg" id="studio-canvas-toggle" aria-label="Preview backdrop">
+                            <button type="button" data-canvas="light" class="active" title="Notion Light backdrop">Light</button>
+                            <button type="button" data-canvas="dark" title="Notion Dark backdrop">Dark</button>
+                            <button type="button" data-canvas="grid" title="Transparent checkerboard">Grid</button>
+                        </div>
+                        <div class="studio-seg" id="studio-width-toggle" aria-label="Preview width">
+                            <button type="button" data-width="340">S</button>
+                            <button type="button" data-width="460" class="active">M</button>
+                            <button type="button" data-width="100%">Full</button>
+                        </div>
+                    </div>
+                    <div class="studio-stage canvas-light" id="studio-stage">
+                        <iframe id="studio-iframe" title="Live widget preview" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="studio-controls-pane">
+                    <div class="studio-group">
+                        <span class="studio-label">Theme</span>
+                        <div class="studio-seg studio-seg-full" id="studio-theme-group">
+                            <button type="button" data-theme-val="auto" class="active">Auto</button>
+                            <button type="button" data-theme-val="light">Light</button>
+                            <button type="button" data-theme-val="dark">Dark</button>
+                            <button type="button" data-theme-val="transparent">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="studio-group" id="studio-tone-group" hidden>
+                        <span class="studio-label">Text tone on transparent</span>
+                        <div class="studio-seg studio-seg-full" id="studio-tone-controls">
+                            <button type="button" data-tone="auto" class="active">Auto</button>
+                            <button type="button" data-tone="light">Dark text</button>
+                            <button type="button" data-tone="dark">Light text</button>
+                        </div>
+                    </div>
+
+                    <div class="studio-group">
+                        <span class="studio-label">Accent</span>
+                        <div class="studio-swatches" id="studio-accent-group">
+                            <button type="button" class="studio-swatch active" data-accent="blue" style="--swatch:#2783DE" title="Notion Blue" aria-label="Notion Blue"></button>
+                            <button type="button" class="studio-swatch" data-accent="mono" style="--swatch:var(--text)" title="Monochrome" aria-label="Monochrome"></button>
+                            <button type="button" class="studio-swatch" data-accent="indigo" style="--swatch:#6366F1" title="Indigo" aria-label="Indigo"></button>
+                            <button type="button" class="studio-swatch" data-accent="emerald" style="--swatch:#10B981" title="Emerald" aria-label="Emerald"></button>
+                            <button type="button" class="studio-swatch" data-accent="amber" style="--swatch:#D97706" title="Amber" aria-label="Amber"></button>
+                            <button type="button" class="studio-swatch" data-accent="rose" style="--swatch:#E11D48" title="Rose" aria-label="Rose"></button>
+                            <button type="button" class="studio-swatch" data-accent="purple" style="--swatch:#9333EA" title="Purple" aria-label="Purple"></button>
+                        </div>
+                    </div>
+
+                    <div class="studio-row-2">
+                        <div class="studio-group">
+                            <span class="studio-label">Surface</span>
+                            <div class="studio-seg studio-seg-full" id="studio-card-group">
+                                <button type="button" data-card="card" class="active">Card</button>
+                                <button type="button" data-card="cardless">Borderless</button>
+                            </div>
+                        </div>
+                        <div class="studio-group">
+                            <span class="studio-label">Controls</span>
+                            <div class="studio-seg studio-seg-full" id="studio-toolbar-group">
+                                <button type="button" data-toolbar="auto" class="active">Dock</button>
+                                <button type="button" data-toolbar="hide">Hidden</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="studio-group" id="studio-extra-group" hidden>
+                        <span class="studio-label">Widget options</span>
+                        <div id="studio-extra-fields" class="studio-extra-fields"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="studio-footer">
+                <div class="studio-url-box">
+                    <i data-lucide="link-2"></i>
+                    <input type="text" id="studio-url-input" readonly aria-label="Generated Notion embed URL">
+                </div>
+                <div class="studio-footer-actions">
+                    <button type="button" id="studio-reset-btn" class="mw-btn mw-btn-secondary">Reset</button>
+                    <a id="studio-open-link" href="#" target="_blank" rel="noopener" class="mw-btn mw-btn-secondary">Open</a>
+                    <button type="button" id="studio-copy-btn" class="mw-btn mw-btn-primary">
+                        <i data-lucide="copy"></i>
+                        <span>Copy Embed URL</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="https://unpkg.com/lucide@latest"></script>

@@ -37,21 +37,22 @@ function handleInput() {
 noteInput.addEventListener("input", handleInput);
 
 copyNoteBtn.addEventListener("click", () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(noteInput.value).then(() => {
-            window.showToast?.("Note copied to clipboard!", "check");
-            window.playChime?.("pop");
-        });
-    } else {
-        prompt("Copy note:", noteInput.value);
-    }
+    window.copyTextSafe?.(noteInput.value, "Note copied to clipboard!");
 });
 
-clearNoteBtn.addEventListener("click", () => {
-    if (noteInput.value && confirm("Clear entire note?")) {
+clearNoteBtn.addEventListener("click", async () => {
+    if (!noteInput.value) return;
+    const ok = await window.showConfirmModal({
+        title: "Clear note?",
+        message: "This will delete everything currently written in this note.",
+        confirmText: "Clear Note",
+        danger: true
+    });
+    if (ok) {
         noteInput.value = "";
         handleInput();
         window.playChime?.("tick");
+        window.showToast?.("Note cleared", "check");
     }
 });
 

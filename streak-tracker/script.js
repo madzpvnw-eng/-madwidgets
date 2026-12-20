@@ -21,6 +21,9 @@ try {
     if (saved) data = { ...data, ...JSON.parse(saved) };
 } catch (_) {}
 
+const streakParams = new URLSearchParams(window.location.search);
+if (streakParams.get("habit")) data.habitName = streakParams.get("habit").trim();
+
 function save() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -94,12 +97,19 @@ checkInBtn.addEventListener("click", () => {
     }
 });
 
-resetBtn.addEventListener("click", () => {
-    if (confirm("Reset current streak to 0?")) {
+resetBtn.addEventListener("click", async () => {
+    const ok = await window.showConfirmModal({
+        title: "Reset streak?",
+        message: "Your current streak count will be set back to 0.",
+        confirmText: "Reset Streak",
+        danger: true
+    });
+    if (ok) {
         data.streak = 0;
         data.lastCheckDate = "";
         save();
         window.playChime?.("tick");
+        window.showToast?.("Streak reset", "check");
         render();
     }
 });

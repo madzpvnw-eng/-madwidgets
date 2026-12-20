@@ -22,6 +22,15 @@ try {
     if (saved) data = { ...data, ...JSON.parse(saved) };
 } catch (_) {}
 
+const progParams = new URLSearchParams(window.location.search);
+if (progParams.get("title")) data.title = progParams.get("title").trim();
+if (progParams.get("current") !== null && progParams.get("current") !== "" && !isNaN(parseInt(progParams.get("current"), 10))) {
+    data.current = Math.max(0, parseInt(progParams.get("current"), 10));
+}
+if (progParams.get("target") !== null && progParams.get("target") !== "" && !isNaN(parseInt(progParams.get("target"), 10))) {
+    data.target = Math.max(1, parseInt(progParams.get("target"), 10));
+}
+
 function save() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -69,18 +78,31 @@ minus1Btn.addEventListener("click", () => {
     }
 });
 
-editGoalBtn.addEventListener("click", () => {
-    const newTarget = prompt("Enter target number:", data.target);
-    if (newTarget !== null && !isNaN(parseInt(newTarget, 10))) {
-        data.target = Math.max(1, parseInt(newTarget, 10));
-        const newCurrent = prompt("Enter current number:", data.current);
-        if (newCurrent !== null && !isNaN(parseInt(newCurrent, 10))) {
-            data.current = Math.max(0, parseInt(newCurrent, 10));
+editGoalBtn.addEventListener("click", async () => {
+    const result = await window.showInputModal({
+        title: "Update goal",
+        fields: [
+            { name: "title", label: "Goal name", value: data.title, type: "text", placeholder: "e.g. Read 50 Books" },
+            { name: "current", label: "Current progress", value: data.current, type: "number", min: 0 },
+            { name: "target", label: "Target number", value: data.target, type: "number", min: 1 }
+        ],
+        submitText: "Save Goal",
+        validate: (vals) => {
+            const t = parseInt(vals.target, 10);
+            const c = parseInt(vals.current, 10);
+            if (isNaN(t) || t < 1) return "Target must be at least 1.";
+            if (isNaN(c) || c < 0) return "Current progress cannot be negative.";
+            return null;
         }
-        save();
-        window.playChime?.("complete");
-        render();
-    }
+    });
+    if (!result) return;
+    data.title = result.title.trim() || "My Goal";
+    data.target = Math.max(1, parseInt(result.target, 10));
+    data.current = Math.max(0, parseInt(result.current, 10));
+    save();
+    window.playChime?.("complete");
+    window.showToast?.("Goal updated!", "check");
+    render();
 });
 
 render();
