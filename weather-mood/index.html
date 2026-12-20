@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmosphere Weather — Notion Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-toolbar">
+        <div class="widget-toolbar-left">
+            <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
+        </div>
+        <div class="widget-toolbar-right">
+            <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
+                <i data-lucide="share-2"></i>
+                <span class="label-text">Copy Embed</span>
+            </button>
+            <button id="theme-toggle" class="toolbar-btn theme-toggle" aria-label="Switch theme">☾</button>
+        </div>
+    </div>
+
+    <main class="wm-wrap">
+        <article class="wm-card" id="wm-card" data-mood="sun" aria-label="Atmosphere weather card">
+            <!-- Dynamic animated weather sky layer -->
+            <div class="wm-sky" id="wm-sky" aria-hidden="true"></div>
+            <div class="wm-fx" id="wm-fx" aria-hidden="true"></div>
+
+            <!-- Subtle top-right mood chip (cycles live / preview moods on click) -->
+            <button type="button" class="wm-mood-tag" id="wm-mood-btn" title="Click to preview weather moods (or return to Live)">
+                <span class="wm-mood-dot" aria-hidden="true"></span>
+                <span id="wm-mood-label">Live</span>
+            </button>
+
+            <!-- Hero temp + condition + city + real AQI pill -->
+            <header class="wm-hero">
+                <div class="wm-temp-row">
+                    <button type="button" class="wm-temp-btn" id="wm-unit-btn" title="Click to toggle °C / °F">
+                        <span id="wm-temp" data-tabular>--</span><span class="wm-deg">°</span>
+                    </button>
+                    <div class="wm-cond-stack">
+                        <span class="wm-cond" id="wm-cond">Loading</span>
+                        <span class="wm-feels" id="wm-feels" data-tabular>Feels --°</span>
+                    </div>
+                </div>
+
+                <div class="wm-meta-row">
+                    <button type="button" class="wm-city-btn" id="wm-city-btn" title="Click to change city">
+                        <i data-lucide="map-pin"></i>
+                        <span id="wm-city">Jakarta</span>
+                    </button>
+                    <span class="wm-aqi" id="wm-aqi" data-level="good" title="Live European Air Quality Index">
+                        <i></i>
+                        <span id="wm-aqi-text" data-tabular>AQI --</span>
+                    </span>
+                </div>
+            </header>
+
+            <!-- Frosted 3-slot forecast panel (+1h, +3h, Tomorrow) -->
+            <section class="wm-forecast-box" id="wm-forecast" aria-label="Upcoming forecast">
+                <div class="wm-slot">
+                    <span class="wm-slot-icon"><i data-lucide="sun"></i></span>
+                    <strong class="wm-slot-temp" data-tabular>--°</strong>
+                    <span class="wm-slot-lbl">+1h</span>
+                </div>
+                <div class="wm-slot">
+                    <span class="wm-slot-icon"><i data-lucide="cloud"></i></span>
+                    <strong class="wm-slot-temp" data-tabular>--°</strong>
+                    <span class="wm-slot-lbl">+3h</span>
+                </div>
+                <div class="wm-slot">
+                    <span class="wm-slot-icon"><i data-lucide="cloud-sun"></i></span>
+                    <strong class="wm-slot-temp" data-tabular>--°</strong>
+                    <span class="wm-slot-lbl">Tmrw</span>
+                </div>
+            </section>
+
+            <!-- Clean bottom advisory & humidity line -->
+            <footer class="wm-footer">
+                <div class="wm-advisory">
+                    <i data-lucide="shield-check" id="wm-adv-icon"></i>
+                    <span id="wm-adv-text">Checking conditions...</span>
+                </div>
+                <span class="wm-hum" id="wm-hum" data-tabular>--%</span>
+            </footer>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+</body>
+</html>

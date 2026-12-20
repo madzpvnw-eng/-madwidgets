@@ -6,7 +6,7 @@
     <title>Pomodoro Focus — Notion Widget</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="../assets/css/theme.css">
     <link rel="stylesheet" href="style.css">
@@ -25,47 +25,107 @@
         </div>
     </div>
 
-    <main class="pomodoro-container">
-        <div class="pomodoro-card">
-            <!-- Mode Segmented Control -->
-            <div class="mode-tabs">
-                <button class="mode-btn active" data-mode="focus" data-time="25">Focus</button>
-                <button class="mode-btn" data-mode="short" data-time="5">Short Break</button>
-                <button class="mode-btn" data-mode="long" data-time="15">Long Break</button>
-            </div>
+    <main class="pomo-wrap">
+        <section class="pomo-card" id="pomo-card" data-mode="focus" aria-label="Pomodoro focus timer">
+            <!-- Soft atmospheric backdrop gradient inside frosted card -->
+            <div class="pomo-atmosphere" aria-hidden="true"></div>
+            <div class="pomo-noise" aria-hidden="true"></div>
 
-            <!-- Circular Timer Display -->
-            <div class="timer-ring-wrapper">
-                <svg class="timer-svg" viewBox="0 0 240 240">
-                    <circle class="ring-bg" cx="120" cy="120" r="102" />
-                    <circle id="ring-progress" class="ring-fill" cx="120" cy="120" r="102" />
+            <!-- Top Header: Mode title + subtitle + Start/Pause pill switch -->
+            <header class="pomo-header">
+                <div class="pomo-title-group">
+                    <h1 id="pomo-title">Deep Focus</h1>
+                    <p id="pomo-subtitle">Stay calm and protect your focus.</p>
+                </div>
+                <button
+                    type="button"
+                    id="pomo-toggle"
+                    class="pomo-switch"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="Start or pause timer"
+                    title="Start / Pause"
+                >
+                    <span class="pomo-switch-thumb"></span>
+                </button>
+            </header>
+
+            <!-- Center Semicircle Dial + Radial Dots + Glowing Orb -->
+            <div class="pomo-dial-stage" id="pomo-dial-stage">
+                <svg class="pomo-svg" id="pomo-svg" viewBox="0 0 320 205" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="pomo-arc-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" class="pomo-grad-start"/>
+                            <stop offset="72%" class="pomo-grad-mid"/>
+                            <stop offset="100%" class="pomo-grad-end"/>
+                        </linearGradient>
+                        <filter id="pomo-arc-glow" x="-25%" y="-25%" width="150%" height="150%">
+                            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <filter id="pomo-knob-shadow" x="-60%" y="-60%" width="220%" height="220%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.28"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Outer radial scale dots -->
+                    <g id="pomo-dots-layer" aria-hidden="true"></g>
+
+                    <!-- Track & active progress arc -->
+                    <path id="pomo-arc-track" class="pomo-arc-track" d="" fill="none" stroke-linecap="round"/>
+                    <path id="pomo-arc-active" class="pomo-arc-active" d="" fill="none" stroke="url(#pomo-arc-grad)" stroke-linecap="round" filter="url(#pomo-arc-glow)"/>
+
+                    <!-- Draggable luminous ring knob -->
+                    <g id="pomo-knob" class="pomo-knob" transform="translate(160, 48)" role="slider" aria-label="Adjust session duration" tabindex="0">
+                        <circle r="15" fill="transparent"/>
+                        <circle r="7.5" class="pomo-knob-ring" filter="url(#pomo-knob-shadow)"/>
+                        <circle r="3.5" class="pomo-knob-core"/>
+                    </g>
                 </svg>
-                <div class="timer-inner">
-                    <span id="session-label" class="session-label">Focus Session</span>
-                    <div id="timer" class="timer-digits">25:00</div>
-                    <div class="session-dots" id="session-dots" title="Completed sessions">
-                        <span class="dot active"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                    </div>
+
+                <!-- Range labels -->
+                <span class="pomo-range-label left" id="pomo-min-label" data-tabular>5m</span>
+                <span class="pomo-range-label right" id="pomo-max-label" data-tabular>60m</span>
+
+                <!-- Luminous central frosted orb readout -->
+                <button type="button" class="pomo-orb-btn" id="pomo-orb-btn" title="Click to start / pause">
+                    <span class="pomo-orb-halo" aria-hidden="true"></span>
+                    <span class="pomo-orb-face">
+                        <span class="pomo-readout" data-tabular>
+                            <strong id="pomo-min">25</strong><span class="pomo-sec" id="pomo-sec">:00</span>
+                        </span>
+                    </span>
+                </button>
+
+                <!-- Subtle 4-session round dots -->
+                <div class="pomo-sessions" id="pomo-sessions" title="Completed focus rounds">
+                    <span class="sdot"></span>
+                    <span class="sdot"></span>
+                    <span class="sdot"></span>
+                    <span class="sdot"></span>
                 </div>
             </div>
 
-            <!-- Controls -->
-            <div class="controls-row">
-                <button id="adjust-minus" class="action-btn secondary" title="Decrease 1 min" aria-label="Decrease time">
-                    <i data-lucide="minus"></i>
+            <!-- Bottom Dual Tilted Frosted Pill Actions -->
+            <footer class="pomo-actions">
+                <button type="button" id="pomo-mode-btn" class="pomo-pill pomo-pill-left" title="Switch mode: Focus, Short Break, Long Break">
+                    <span class="pomo-pill-badge">
+                        <i data-lucide="brain" id="pomo-mode-icon"></i>
+                    </span>
+                    <span class="pomo-pill-label" id="pomo-mode-label">Focus</span>
                 </button>
-                <button id="start-pause-btn" class="action-btn primary" aria-label="Start or Pause Timer">
-                    <i data-lucide="play" id="play-icon"></i>
-                    <span id="start-label">Start Focus</span>
+
+                <button type="button" id="pomo-reset-btn" class="pomo-pill pomo-pill-right" title="Reset current session">
+                    <span class="pomo-pill-badge">
+                        <i data-lucide="rotate-ccw"></i>
+                    </span>
+                    <span class="pomo-pill-label">Reset</span>
                 </button>
-                <button id="reset-btn" class="action-btn secondary" title="Reset" aria-label="Reset timer">
-                    <i data-lucide="rotate-ccw"></i>
-                </button>
-            </div>
-        </div>
+            </footer>
+        </section>
     </main>
 
     <script src="script.js"></script>

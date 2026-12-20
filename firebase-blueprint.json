@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "Suggestion": {
+      "title": "Suggestion",
+      "description": "Public feedback or widget request submitted by visitors and reviewed privately by the admin.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional sender display name."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["widget-idea", "bug", "design", "other"],
+          "description": "Feedback category."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Suggestion message text."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "planned", "done"],
+          "description": "Admin triage status."
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional private note written by admin during triage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the suggestion was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin last updated the suggestion."
+        }
+      },
+      "required": ["category", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/suggestions/{suggestionId}": {
+      "schema": { "$ref": "#/entities/Suggestion" },
+      "description": "Public write-only suggestion box; read, triage updates, and deletion restricted strictly to verified admin."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'madzpvnw@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidCategory(val) {
+      return val is string && val in ['widget-idea', 'bug', 'design', 'other'];
+    }
+
+    function isValidStatus(val) {
+      return val is string && val in ['new', 'reviewed', 'planned', 'done'];
+    }
+
+    function isValidSuggestionCreate(data) {
+      return data.keys().hasAll(['category', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'category', 'message', 'status', 'createdAt'])
+        && (!('name' in data) || (data.name is string && data.name.size() <= 60))
+        && isValidCategory(data.category)
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 1000
+        && data.status == 'new'
+        && data.createdAt == request.time;
+    }
+
+    function isValidSuggestionUpdate(data) {
+      return data.keys().hasAll(['category', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'category', 'message', 'status', 'adminNote', 'createdAt', 'updatedAt'])
+        && (!('name' in data) || (data.name is string && data.name.size() <= 60))
+        && isValidCategory(data.category)
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 1000
+        && isValidStatus(data.status)
+        && (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 400))
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    match /suggestions/{suggestionId} {
+      // Admin-only single-document read
+      allow get: if isValidId(suggestionId) && isAdmin();
+
+      // Admin-only collection listing (no client delegation)
+      allow list: if isAdmin();
+
+      // Public suggestion submission (no login required for visitors/Notion embeds)
+      allow create: if isValidId(suggestionId) && isValidSuggestionCreate(incoming());
+
+      // Admin-only triage updates; immutable sender fields protected
+      allow update: if isAdmin()
+        && isValidId(suggestionId)
+        && isValidSuggestionUpdate(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+        && incoming().createdAt == existing().createdAt
+        && incoming().message == existing().message
+        && incoming().category == existing().category;
+
+      // Admin-only deletion
+      allow delete: if isAdmin() && isValidId(suggestionId);
+    }
+  }
+}

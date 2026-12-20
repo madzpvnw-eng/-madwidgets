@@ -1,3 +1,92 @@
+:root {
+    --pomo-shell-bg: linear-gradient(155deg, rgba(235, 243, 245, 0.96) 0%, rgba(214, 224, 228, 0.95) 55%, rgba(202, 210, 214, 0.97) 100%);
+    --pomo-atmo:
+        radial-gradient(ellipse 85% 65% at 75% 18%, rgba(114, 186, 198, 0.42), transparent 62%),
+        radial-gradient(ellipse 75% 55% at 22% 85%, rgba(164, 134, 134, 0.28), transparent 66%),
+        radial-gradient(circle at 50% 54%, rgba(255, 255, 255, 0.55), transparent 54%);
+    --pomo-border: rgba(255, 255, 255, 0.72);
+    --pomo-shadow: 0 26px 56px -18px rgba(34, 52, 58, 0.24), 0 6px 18px rgba(34, 52, 58, 0.08);
+    --pomo-inner-rim: rgba(255, 255, 255, 0.85);
+
+    --pomo-text: #1F2B2E;
+    --pomo-muted: rgba(31, 43, 46, 0.62);
+    --pomo-subtle: rgba(31, 43, 46, 0.46);
+
+    --pomo-track: rgba(31, 43, 46, 0.16);
+    --pomo-dot: rgba(31, 43, 46, 0.34);
+    --pomo-arc-1: #FFFFFF;
+    --pomo-arc-2: #F7F1C2;
+    --pomo-arc-3: #F5C969;
+
+    --pomo-switch-bg: rgba(31, 43, 46, 0.14);
+    --pomo-switch-border: rgba(31, 43, 46, 0.16);
+    --pomo-switch-on: rgba(255, 255, 255, 0.65);
+    --pomo-thumb: #FFFFFF;
+
+    --pomo-orb-bg: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.92), rgba(235, 242, 244, 0.58) 65%, rgba(210, 222, 226, 0.46) 100%);
+    --pomo-orb-border: rgba(255, 255, 255, 0.86);
+    --pomo-orb-halo: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.38) 42%, rgba(255, 255, 255, 0) 74%);
+
+    --pomo-pill-bg: rgba(255, 255, 255, 0.42);
+    --pomo-pill-border: rgba(255, 255, 255, 0.72);
+    --pomo-pill-hover: rgba(255, 255, 255, 0.62);
+    --pomo-badge-bg: #FFFFFF;
+    --pomo-badge-fg: #243236;
+}
+
+[data-theme="dark"] {
+    --pomo-shell-bg: linear-gradient(155deg, rgba(64, 84, 89, 0.92) 0%, rgba(44, 52, 55, 0.94) 55%, rgba(28, 30, 32, 0.96) 100%);
+    --pomo-atmo:
+        radial-gradient(ellipse 85% 65% at 76% 18%, rgba(122, 198, 208, 0.36), transparent 62%),
+        radial-gradient(ellipse 75% 58% at 24% 88%, rgba(168, 96, 98, 0.34), transparent 64%),
+        radial-gradient(circle at 50% 54%, rgba(255, 248, 232, 0.14), transparent 54%);
+    --pomo-border: rgba(255, 255, 255, 0.24);
+    --pomo-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.68), 0 8px 24px rgba(0, 0, 0, 0.42);
+    --pomo-inner-rim: rgba(255, 255, 255, 0.28);
+
+    --pomo-text: #F7F9F8;
+    --pomo-muted: rgba(247, 249, 248, 0.72);
+    --pomo-subtle: rgba(247, 249, 248, 0.56);
+
+    --pomo-track: rgba(255, 255, 255, 0.2);
+    --pomo-dot: rgba(255, 255, 255, 0.52);
+    --pomo-arc-1: #FFFFFF;
+    --pomo-arc-2: #FFF2C2;
+    --pomo-arc-3: #FFD16B;
+
+    --pomo-switch-bg: rgba(255, 255, 255, 0.16);
+    --pomo-switch-border: rgba(255, 255, 255, 0.34);
+    --pomo-switch-on: rgba(255, 255, 255, 0.34);
+    --pomo-thumb: #FFFFFF;
+
+    --pomo-orb-bg: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.44), rgba(196, 206, 210, 0.22) 64%, rgba(140, 152, 156, 0.18) 100%);
+    --pomo-orb-border: rgba(255, 255, 255, 0.42);
+    --pomo-orb-halo: radial-gradient(circle, rgba(255, 255, 255, 0.62) 0%, rgba(255, 244, 224, 0.26) 40%, rgba(255, 255, 255, 0) 72%);
+
+    --pomo-pill-bg: rgba(255, 255, 255, 0.12);
+    --pomo-pill-border: rgba(255, 255, 255, 0.32);
+    --pomo-pill-hover: rgba(255, 255, 255, 0.2);
+    --pomo-badge-bg: #FFFFFF;
+    --pomo-badge-fg: #1F2628;
+}
+
+/* Mode tint nuances */
+.pomo-card[data-mode="short"] {
+    --pomo-arc-2: #CBEFE0;
+    --pomo-arc-3: #57D6A0;
+}
+
+.pomo-card[data-mode="long"] {
+    --pomo-arc-2: #D4E4FF;
+    --pomo-arc-3: #6EA8FE;
+}
+
+/* Honor custom accent preset when chosen in Embed Studio */
+[data-accent]:not([data-accent="blue"]) .pomo-card {
+    --pomo-arc-2: var(--accent);
+    --pomo-arc-3: var(--accent);
+}
+
 body {
     display: flex;
     justify-content: center;
@@ -7,197 +96,446 @@ body {
     background: var(--bg);
 }
 
-.pomodoro-container {
+.pomo-wrap {
     width: 100%;
-    max-width: 400px;
-}
-
-.pomodoro-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 28px 24px 32px;
-    box-shadow: var(--shadow);
+    max-width: 344px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: all var(--transition);
+    justify-content: center;
 }
 
-.pomodoro-card:hover {
-    border-color: var(--border-hover);
-    box-shadow: var(--shadow-lg);
-}
-
-/* Mode Tabs */
-.mode-tabs {
-    display: flex;
-    background: var(--surface-subtle);
-    padding: 4px;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-subtle);
-    width: 100%;
-    max-width: 330px;
-    margin-bottom: 24px;
-}
-
-.mode-btn {
-    flex: 1;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-secondary);
-    border-radius: var(--radius-full);
-    transition: all var(--transition-fast);
-}
-
-.mode-btn:hover {
-    color: var(--text);
-}
-
-.mode-btn.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-}
-
-/* SVG Timer Ring */
-.timer-ring-wrapper {
+.pomo-card {
     position: relative;
-    width: 220px;
-    height: 220px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 24px;
-}
-
-.timer-svg {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-}
-
-.ring-bg {
-    fill: none;
-    stroke: var(--surface-subtle);
-    stroke-width: 8;
-}
-
-.ring-fill {
-    fill: none;
-    stroke: var(--text);
-    stroke-width: 8;
-    stroke-linecap: round;
-    stroke-dasharray: 640.88;
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 0.5s ease, stroke var(--transition);
-}
-
-.timer-inner {
+    min-height: 344px;
+    border-radius: 42px;
+    padding: 30px 28px 26px;
+    background: var(--pomo-shell-bg);
+    border: 1px solid var(--pomo-border);
+    box-shadow: var(--pomo-shadow), inset 0 1px 0 var(--pomo-inner-rim);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    z-index: 1;
+    justify-content: space-between;
+    gap: 10px;
+    overflow: hidden;
+    color: var(--pomo-text);
+    transition: box-shadow var(--transition), border-color var(--transition), background var(--transition);
 }
 
-.session-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
+.pomo-atmosphere {
+    position: absolute;
+    inset: 0;
+    background: var(--pomo-atmo);
+    pointer-events: none;
+    z-index: 0;
 }
 
-.timer-digits {
+.pomo-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.28) 0.7px, transparent 0.7px);
+    background-size: 6px 6px;
+    mask-image: radial-gradient(circle at 50% 56%, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 42%, transparent 62%);
+    -webkit-mask-image: radial-gradient(circle at 50% 56%, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 42%, transparent 62%);
+}
+
+/* ==========================================
+   HEADER + PILL SWITCH
+   ========================================== */
+.pomo-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pomo-title-group {
+    min-width: 0;
+}
+
+.pomo-title-group h1 {
     font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
-    font-size: 46px;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--text);
+    font-size: clamp(20px, 5.8vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0;
+    color: var(--pomo-text);
 }
 
-.session-dots {
-    display: flex;
-    gap: 6px;
-    margin-top: 14px;
+.pomo-title-group p {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 4px 0 0;
+    color: var(--pomo-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.session-dots .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--surface-subtle);
-    border: 1px solid var(--border);
-    transition: all var(--transition-fast);
-}
-
-.session-dots .dot.active {
-    background: var(--text);
-    border-color: var(--text);
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
-}
-
-/* Controls */
-.controls-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 320px;
-    justify-content: center;
-}
-
-.action-btn {
+.pomo-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--pomo-switch-bg);
+    border: 1px solid var(--pomo-switch-border);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    padding: 2px;
     display: inline-flex;
     align-items: center;
+    transition: background 0.25s ease, border-color 0.25s ease;
+    margin-top: 2px;
+}
+
+.pomo-switch[aria-checked="true"] {
+    background: var(--pomo-switch-on);
+}
+
+.pomo-switch-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--pomo-thumb);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    transform: translateX(0);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pomo-switch[aria-checked="true"] .pomo-switch-thumb {
+    transform: translateX(20px);
+}
+
+/* ==========================================
+   SEMICIRCLE DIAL + GLOWING ORB
+   ========================================== */
+.pomo-dial-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 186px;
+    margin: 2px auto -6px;
+    display: flex;
+    align-items: flex-end;
     justify-content: center;
-    gap: 8px;
-    height: 46px;
-    border-radius: var(--radius);
-    font-size: 14px;
-    font-weight: 700;
-    transition: all var(--transition-fast);
+    user-select: none;
+    touch-action: none;
 }
 
-.action-btn.primary {
+.pomo-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.pomo-grad-start { stop-color: var(--pomo-arc-1); }
+.pomo-grad-mid   { stop-color: var(--pomo-arc-2); }
+.pomo-grad-end   { stop-color: var(--pomo-arc-3); }
+
+.pomo-arc-track {
+    stroke: var(--pomo-track);
+    stroke-width: 4;
+}
+
+.pomo-arc-active {
+    stroke-width: 4.5;
+    transition: stroke 0.25s ease;
+}
+
+.pomo-scale-dot {
+    fill: var(--pomo-dot);
+    transition: opacity 0.2s ease;
+}
+
+.pomo-knob {
+    cursor: grab;
+    outline: none;
+}
+
+.pomo-knob:active,
+.pomo-dial-stage.is-dragging .pomo-knob {
+    cursor: grabbing;
+}
+
+.pomo-knob-ring {
+    fill: var(--pomo-arc-3);
+    stroke: #FFFFFF;
+    stroke-width: 3;
+    transition: transform 0.16s ease;
+}
+
+.pomo-knob-core {
+    fill: rgba(255, 255, 255, 0.9);
+}
+
+.pomo-knob:hover .pomo-knob-ring,
+.pomo-knob:focus-visible .pomo-knob-ring {
+    transform: scale(1.16);
+}
+
+.pomo-range-label {
+    position: absolute;
+    bottom: 22px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--pomo-subtle);
+    pointer-events: none;
+}
+
+.pomo-range-label.left {
+    left: 2px;
+}
+
+.pomo-range-label.right {
+    right: 2px;
+}
+
+/* Central Frosted Glowing Orb */
+.pomo-orb-btn {
+    position: relative;
+    margin-bottom: 26px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform var(--transition-fast);
+}
+
+.pomo-orb-btn:hover {
+    transform: scale(1.04);
+}
+
+.pomo-orb-btn:active {
+    transform: scale(0.97);
+}
+
+.pomo-orb-halo {
+    position: absolute;
+    inset: -24px;
+    border-radius: 50%;
+    background: var(--pomo-orb-halo);
+    filter: blur(8px);
+    opacity: 0.72;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.pomo-card.is-running .pomo-orb-halo {
+    animation: pomoBreath 2.6s ease-in-out infinite;
+}
+
+@keyframes pomoBreath {
+    0%, 100% { transform: scale(0.94); opacity: 0.62; }
+    50% { transform: scale(1.08); opacity: 0.95; }
+}
+
+.pomo-orb-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--pomo-orb-bg);
+    border: 1px solid var(--pomo-orb-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    display: grid;
+    place-items: center;
+}
+
+.pomo-readout {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    color: var(--pomo-text);
+    font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+    line-height: 1;
+}
+
+.pomo-readout strong {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.pomo-sec {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.8;
+    margin-left: 1px;
+    letter-spacing: -0.02em;
+}
+
+/* Completed focus rounds indicator */
+.pomo-sessions {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 3;
+}
+
+.pomo-sessions .sdot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pomo-track);
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.pomo-sessions .sdot.done {
+    background: var(--pomo-text);
+    transform: scale(1.15);
+}
+
+/* ==========================================
+   BOTTOM TILTED GLASS PILL ACTIONS
+   ========================================== */
+.pomo-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 4px 4px 6px;
+}
+
+.pomo-pill {
     flex: 1;
-    background: var(--text);
-    color: var(--bg);
+    height: 50px;
+    padding: 0 12px 0 6px;
+    border-radius: 999px;
+    background: var(--pomo-pill-bg);
+    border: 1px solid var(--pomo-pill-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--pomo-text);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background var(--transition-fast), border-color var(--transition-fast);
 }
 
-.action-btn.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-    opacity: 0.95;
+.pomo-pill-left {
+    transform: rotate(-4deg);
 }
 
-.action-btn.primary:active {
-    transform: translateY(0);
+.pomo-pill-right {
+    transform: rotate(4deg);
 }
 
-.action-btn.secondary {
-    width: 46px;
-    background: var(--surface-subtle);
-    color: var(--text);
-    border: 1px solid var(--border);
+.pomo-pill:hover {
+    transform: rotate(0deg) translateY(-2px);
+    background: var(--pomo-pill-hover);
 }
 
-.action-btn.secondary:hover {
-    background: var(--hover);
-    border-color: var(--border-hover);
-    transform: translateY(-1px);
+.pomo-pill:active {
+    transform: rotate(0deg) scale(0.97);
 }
 
-.action-btn svg {
-    width: 18px;
-    height: 18px;
+.pomo-pill-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--pomo-badge-bg);
+    color: var(--pomo-badge-fg);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.pomo-pill-badge svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pomo-pill-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   EMBED / TRANSPARENT / CARDLESS
+   ========================================== */
+body.is-embedded .pomo-wrap {
+    max-width: 336px;
+}
+
+body[data-card="cardless"] .pomo-card {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    padding: 14px 12px 16px;
+    min-height: 0;
+}
+
+body[data-card="cardless"] .pomo-atmosphere,
+body[data-card="cardless"] .pomo-noise {
+    display: none;
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) .pomo-card {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .pomo-card {
+    background: rgba(28, 34, 36, 0.36);
+}
+
+@media (max-width: 340px) {
+    .pomo-card {
+        border-radius: 34px;
+        padding: 24px 20px 22px;
+        min-height: 0;
+    }
+    .pomo-dial-stage {
+        height: 158px;
+    }
+    .pomo-orb-btn {
+        width: 82px;
+        height: 82px;
+        margin-bottom: 20px;
+    }
+    .pomo-readout strong {
+        font-size: 26px;
+    }
+    .pomo-pill {
+        height: 44px;
+        padding: 0 10px 0 5px;
+        gap: 7px;
+    }
+    .pomo-pill-badge {
+        width: 32px;
+        height: 32px;
+    }
+    .pomo-pill-label {
+        font-size: 12px;
+    }
 }

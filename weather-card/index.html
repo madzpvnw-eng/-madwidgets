@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Card — Notion Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-toolbar">
+        <div class="widget-toolbar-left">
+            <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
+        </div>
+        <div class="widget-toolbar-right">
+            <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
+                <i data-lucide="share-2"></i>
+                <span class="label-text">Copy Embed</span>
+            </button>
+            <button id="theme-toggle" class="toolbar-btn theme-toggle" aria-label="Switch theme">☾</button>
+        </div>
+    </div>
+
+    <main class="wc-wrap">
+        <section class="wc-shell" id="wc-shell" aria-label="Weather forecast card">
+            <!-- Top Hero Panel -->
+            <div class="wc-hero">
+                <div class="wc-hero-main">
+                    <div class="wc-hero-icon" id="wc-hero-icon" aria-hidden="true"></div>
+                    <div class="wc-hero-info">
+                        <div class="wc-datetime" id="wc-datetime">Loading...</div>
+                        <button type="button" class="wc-condition-btn" id="wc-unit-toggle" title="Click to toggle °C / °F">
+                            <span id="wc-condition">Weather</span>
+                            <strong id="wc-temp" data-tabular>--°C</strong>
+                        </button>
+                        <button type="button" class="wc-location-btn" id="wc-location-btn" title="Click to change city">
+                            <span id="wc-location">Jakarta, Indonesia</span>
+                            <i data-lucide="chevron-down" class="wc-loc-caret"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="wc-sun-bar" id="wc-sun-bar">
+                    <div class="wc-sun-item">
+                        <svg class="wc-sun-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v3"/>
+                            <path d="M5.6 7.2l1.8 1.8"/>
+                            <path d="M18.4 7.2l-1.8 1.8"/>
+                            <path d="M3 15h18"/>
+                            <path d="M7 15a5 5 0 0 1 10 0"/>
+                            <path d="M12 21v-4"/>
+                            <path d="M10 19l2-2 2 2"/>
+                        </svg>
+                        <span id="wc-sunrise" data-tabular>--:-- am</span>
+                    </div>
+                    <span class="wc-sun-dash" aria-hidden="true"></span>
+                    <span class="wc-daylight" id="wc-daylight" data-tabular>-- h -- m</span>
+                    <span class="wc-sun-dash" aria-hidden="true"></span>
+                    <div class="wc-sun-item">
+                        <span id="wc-sunset" data-tabular>--:-- pm</span>
+                        <svg class="wc-sun-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v3"/>
+                            <path d="M5.6 7.2l1.8 1.8"/>
+                            <path d="M18.4 7.2l-1.8 1.8"/>
+                            <path d="M3 15h18"/>
+                            <path d="M7 15a5 5 0 0 1 10 0"/>
+                            <path d="M12 17v4"/>
+                            <path d="M10 19l2 2 2-2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Metrics Strip -->
+            <div class="wc-metrics">
+                <div class="wc-metric-pill" id="wc-rain-pill">
+                    <span class="wc-rain-icon" id="wc-rain-icon" aria-hidden="true"></span>
+                    <span class="wc-metric-label">Rain:</span>
+                    <strong id="wc-rain" data-tabular>--%</strong>
+                </div>
+                <div class="wc-metric-inline">
+                    <span class="wc-metric-label">Humidity:</span>
+                    <strong id="wc-humidity" data-tabular>--%</strong>
+                </div>
+                <div class="wc-metric-inline">
+                    <span class="wc-metric-label">Wind:</span>
+                    <strong id="wc-wind" data-tabular>-- km/h</strong>
+                </div>
+            </div>
+
+            <!-- Bottom 7-Day Forecast Strip -->
+            <div class="wc-forecast" id="wc-forecast" role="list" aria-label="7-day weather forecast"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+</body>
+</html>

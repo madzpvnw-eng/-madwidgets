@@ -35,7 +35,7 @@
                 <div class="hero-logo-wrap">
                     <img src="assets/img/logo.png" alt="MadWidgets" class="hero-logo" width="60" height="60">
                 </div>
-                <div class="hero-badge"><i></i> 24 Aesthetic Notion Widgets · Live & Embeddable</div>
+                <div class="hero-badge"><i></i> 28 Aesthetic Notion Widgets · Live & Embeddable</div>
                 <h1>Minimal widgets for your dream Notion setup.</h1>
                 <p>Clean, distraction-free widgets crafted to seamlessly embed into your Notion workspace. Pick any widget, customize options, and copy the embed URL.</p>
                 <div class="search-wrap">
@@ -62,7 +62,7 @@
                         <h2>Widget collection</h2>
                         <p>Open any widget, customize its look for Notion, and copy a ready-to-embed URL.</p>
                     </div>
-                    <span id="widget-count">24 widgets</span>
+                    <span id="widget-count">28 widgets</span>
                 </div>
                 <div class="widget-grid" id="widget-grid"></div>
                 <div id="empty-state" class="empty-state" hidden>
@@ -86,7 +86,13 @@
                 <img src="assets/img/logo.png" alt="MadWidgets Logo" class="footer-logo" width="20" height="20">
                 <span>madwidgets · Simple tools for your Notion.</span>
             </div>
-            <span>© 2026 Mad</span>
+            <div class="footer-right">
+                <button type="button" id="open-suggest-btn" class="footer-suggest-btn">
+                    <i data-lucide="message-square-plus"></i>
+                    <span>Suggestion Box</span>
+                </button>
+                <span id="secret-admin-trigger" class="footer-copy">© 2026 Mad</span>
+            </div>
         </footer>
     </div>
 
@@ -199,9 +205,55 @@
         </div>
     </div>
 
+    <!-- Public Suggestion Box Modal (No login required) -->
+    <div id="suggest-modal" class="suggest-backdrop" hidden aria-hidden="true">
+        <div class="suggest-dialog" role="dialog" aria-modal="true" aria-labelledby="suggest-title">
+            <div class="suggest-header">
+                <div>
+                    <h3 id="suggest-title">Suggestion Box</h3>
+                    <p>Share a widget idea, bug report, or design tip. No login needed.</p>
+                </div>
+                <button type="button" id="suggest-close" class="studio-close" aria-label="Close Suggestion Box">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="suggest-form" class="suggest-form">
+                <div class="studio-group">
+                    <span class="studio-label">Category</span>
+                    <div class="suggest-cats" id="suggest-cats">
+                        <button type="button" data-cat="widget-idea" class="active">Widget Idea</button>
+                        <button type="button" data-cat="bug">Bug</button>
+                        <button type="button" data-cat="design">Design</button>
+                        <button type="button" data-cat="other">Other</button>
+                    </div>
+                </div>
+                <div class="studio-field">
+                    <label for="suggest-name">Your name (optional)</label>
+                    <input type="text" id="suggest-name" maxlength="60" placeholder="Anonymous">
+                </div>
+                <div class="studio-field">
+                    <div class="suggest-label-row">
+                        <label for="suggest-message">Suggestion</label>
+                        <span id="suggest-char-count">0/1000</span>
+                    </div>
+                    <textarea id="suggest-message" rows="4" maxlength="1000" placeholder="Describe the widget or improvement you'd love to see..." required></textarea>
+                </div>
+                <p id="suggest-error" class="suggest-error" hidden></p>
+                <div class="suggest-actions">
+                    <button type="button" id="suggest-cancel" class="mw-btn mw-btn-secondary">Cancel</button>
+                    <button type="submit" id="suggest-submit" class="mw-btn mw-btn-primary">
+                        <i data-lucide="send"></i>
+                        <span>Send Suggestion</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="assets/js/theme.js"></script>
     <script src="assets/js/widgets.js"></script>
     <script src="script.js"></script>
+    <script type="module" src="assets/js/suggest-box.js"></script>
 </body>
 </html>

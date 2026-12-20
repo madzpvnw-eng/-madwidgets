@@ -1,3 +1,4 @@
+(function () {
 const STORAGE_KEY = "madwidgets-theme";
 const DEFAULT_THEME = "light";
 
@@ -599,3 +600,4 @@ window.showInputModal = showInputModal;
 window.copyTextSafe = copyTextSafe;
 window.copyNotionEmbedUrl = copyNotionEmbedUrl;
 window.toggleTheme = toggleTheme;
+})();

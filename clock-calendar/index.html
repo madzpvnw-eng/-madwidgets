@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock &amp; Calendar — Notion Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-toolbar">
+        <div class="widget-toolbar-left">
+            <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
+        </div>
+        <div class="widget-toolbar-right">
+            <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
+                <i data-lucide="share-2"></i>
+                <span class="label-text">Copy Embed</span>
+            </button>
+            <button id="theme-toggle" class="toolbar-btn theme-toggle" aria-label="Switch theme">☾</button>
+        </div>
+    </div>
+
+    <main class="cc-wrap">
+        <article class="cc-card" id="cc-card" data-style="outline" aria-label="Clock and Calendar widget">
+            <!-- Hover-only quick style switcher dots -->
+            <div class="cc-style-bar" id="cc-style-bar" role="group" aria-label="Switch clock and calendar style">
+                <button type="button" class="cc-swatch" data-style="outline" title="Midnight Outline" style="--sw:#F8DCE4;--sw-bg:#0B0B0B"></button>
+                <button type="button" class="cc-swatch" data-style="scallop" title="Pastel Scallop" style="--sw:#263241;--sw-bg:#D1E5FD"></button>
+                <button type="button" class="cc-swatch" data-style="octagon" title="Teal Octagon" style="--sw:#E8F8FE;--sw-bg:#0F7D96"></button>
+                <button type="button" class="cc-swatch" data-style="plum" title="Plum Classic" style="--sw:#F6D4DE;--sw-bg:#38262C"></button>
+                <button type="button" class="cc-swatch" data-style="mint" title="Obsidian Mint" style="--sw:#BEF7E8;--sw-bg:#080909"></button>
+                <button type="button" class="cc-swatch" data-style="notion" title="Notion Adaptive" style="--sw:var(--accent);--sw-bg:var(--surface)"></button>
+            </div>
+
+            <!-- Left Column: Monthly Calendar -->
+            <section class="cc-cal-pane" aria-label="Monthly calendar">
+                <header class="cc-cal-head">
+                    <button type="button" class="cc-nav-arrow" id="cc-prev" aria-label="Previous month" title="Previous month">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button type="button" class="cc-month-title" id="cc-month-title" title="Click to jump to today">December/2026</button>
+                    <button type="button" class="cc-nav-arrow" id="cc-next" aria-label="Next month" title="Next month">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </header>
+                <div class="cc-weekdays" id="cc-weekdays"></div>
+                <div class="cc-days" id="cc-days"></div>
+            </section>
+
+            <!-- Right Column: Stylized Analog Clock -->
+            <section class="cc-clock-pane" aria-label="Analog clock">
+                <svg class="cc-clock-svg" id="cc-clock-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"></svg>
+                <div class="cc-digital-tip" id="cc-digital-tip" data-tabular>00:00</div>
+            </section>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+/* Default fallback variables (Notion adaptive) */
+:root {
+    --cc-bg: var(--surface);
+    --cc-border: var(--border);
+    --cc-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08);
+    --cc-title: var(--text);
+    --cc-weekday: var(--text-secondary);
+    --cc-day: var(--text);
+    --cc-today-bg: var(--accent);
+    --cc-today-fg: #FFFFFF;
+    --cc-face: transparent;
+    --cc-num: var(--text);
+    --cc-num-stroke: transparent;
+    --cc-tick-maj: var(--text);
+    --cc-tick-min: var(--text-muted);
+    --cc-min-num: var(--text-secondary);
+    --cc-hand-h: var(--text-secondary);
+    --cc-hand-m: var(--text);
+    --cc-hand-s: var(--accent);
+    --cc-pin: var(--text);
+    --cc-dot-s: var(--accent);
+}
+
+/* ==========================================
+   6 DISTINCT STYLE PRESETS
+   ========================================== */
+
+/* 1. Midnight Outline (Black + Blush Pink + Outlined Numerals + Second Dot) */
+.cc-card[data-style="outline"] {
+    --cc-bg: #050505;
+    --cc-border: rgba(255, 255, 255, 0.08);
+    --cc-title: #EBD9D0;
+    --cc-weekday: #C9B9B2;
+    --cc-day: #F2E7E3;
+    --cc-today-bg: #F8DCE4;
+    --cc-today-fg: #191416;
+    --cc-face: transparent;
+    --cc-num: transparent;
+    --cc-num-stroke: #D8BFC4;
+    --cc-hand-h: #968186;
+    --cc-hand-m: #F8DCE4;
+    --cc-hand-s: #F5D6BA;
+    --cc-pin: #F8DCE4;
+    --cc-dot-s: #F7D8B4;
+}
+
+/* 2. Pastel Scallop (Sky Blue + Navy Wavy Scallop Dial + Minute Labels) */
+.cc-card[data-style="scallop"] {
+    --cc-bg: #D1E5FD;
+    --cc-border: rgba(38, 50, 65, 0.08);
+    --cc-title: #2B394A;
+    --cc-weekday: #2B394A;
+    --cc-day: #263241;
+    --cc-today-bg: #263241;
+    --cc-today-fg: #D1E5FD;
+    --cc-face: #263241;
+    --cc-num: #B8D8FA;
+    --cc-num-stroke: transparent;
+    --cc-min-num: #7B90A6;
+    --cc-tick-maj: #86A6C7;
+    --cc-hand-h: #7A8694;
+    --cc-hand-m: #D1E5FD;
+    --cc-hand-s: #F2D7DC;
+    --cc-pin: #F2D7DC;
+    --cc-dot-s: #F2D7DC;
+}
+
+/* 3. Teal Octagon (Ocean Teal + Ice-White Octagon Dial + Outlined Numerals) */
+.cc-card[data-style="octagon"] {
+    --cc-bg: #0F7D96;
+    --cc-border: rgba(255, 255, 255, 0.14);
+    --cc-title: #DFF5FC;
+    --cc-weekday: #D2EEF7;
+    --cc-day: #ECF9FD;
+    --cc-today-bg: #E8F8FE;
+    --cc-today-fg: #0F7D96;
+    --cc-face: #E8F8FE;
+    --cc-num: transparent;
+    --cc-num-stroke: #2A6E7E;
+    --cc-hand-h: #2E3D43;
+    --cc-hand-m: #127B93;
+    --cc-hand-s: #6C6399;
+    --cc-pin: #2E3D43;
+    --cc-dot-s: #6C6399;
+}
+
+/* 4. Plum Classic (Dark Plum + Dusty Rose + Full 60-Tick Ring) */
+.cc-card[data-style="plum"] {
+    --cc-bg: #38262C;
+    --cc-border: rgba(255, 224, 232, 0.08);
+    --cc-title: #F3DEC8;
+    --cc-weekday: #A8949A;
+    --cc-day: #F2E2E6;
+    --cc-today-bg: #F8DCE4;
+    --cc-today-fg: #2D1E23;
+    --cc-face: transparent;
+    --cc-num: #F6CFD9;
+    --cc-num-stroke: transparent;
+    --cc-tick-maj: #F6CFD9;
+    --cc-tick-min: rgba(246, 207, 217, 0.38);
+    --cc-hand-h: #9E858C;
+    --cc-hand-m: #F9E3EA;
+    --cc-hand-s: #F5E6C4;
+    --cc-pin: #F5E6C4;
+    --cc-dot-s: #F5E6C4;
+}
+
+/* 5. Obsidian Mint (Pure Black + Ice Mint + Full 60-Tick Ring) */
+.cc-card[data-style="mint"] {
+    --cc-bg: #040505;
+    --cc-border: rgba(190, 247, 232, 0.12);
+    --cc-title: #B7E8DC;
+    --cc-weekday: #8EB9AF;
+    --cc-day: #D3F5EC;
+    --cc-today-bg: #BEF7E8;
+    --cc-today-fg: #081210;
+    --cc-face: transparent;
+    --cc-num: #BEF7E8;
+    --cc-num-stroke: transparent;
+    --cc-tick-maj: #BEF7E8;
+    --cc-tick-min: rgba(190, 247, 232, 0.32);
+    --cc-hand-h: #6FAEA0;
+    --cc-hand-m: #BEF7E8;
+    --cc-hand-s: #E6FFF8;
+    --cc-pin: #BEF7E8;
+    --cc-dot-s: #BEF7E8;
+}
+
+/* 6. Notion Adaptive (Follows site light/dark theme + custom Embed Studio accent) */
+.cc-card[data-style="notion"] {
+    --cc-bg: var(--surface);
+    --cc-border: var(--border);
+    --cc-title: var(--text);
+    --cc-weekday: var(--text-secondary);
+    --cc-day: var(--text);
+    --cc-today-bg: var(--accent);
+    --cc-today-fg: #FFFFFF;
+    --cc-face: var(--surface-subtle);
+    --cc-num: var(--text);
+    --cc-num-stroke: transparent;
+    --cc-tick-maj: var(--text);
+    --cc-tick-min: var(--border-hover);
+    --cc-hand-h: var(--text-secondary);
+    --cc-hand-m: var(--text);
+    --cc-hand-s: var(--accent);
+    --cc-pin: var(--text);
+    --cc-dot-s: var(--accent);
+}
+
+/* ==========================================
+   BASE LAYOUT
+   ========================================== */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--bg);
+}
+
+.cc-wrap {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    justify-content: center;
+}
+
+.cc-card {
+    position: relative;
+    width: 100%;
+    background: var(--cc-bg);
+    border: 1px solid var(--cc-border);
+    border-radius: 34px;
+    padding: 26px 28px;
+    box-shadow: var(--cc-shadow);
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover-only style switcher dots */
+.cc-style-bar {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 5;
+}
+
+.cc-card:hover .cc-style-bar,
+.cc-card:focus-within .cc-style-bar {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.cc-swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw) 50%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cc-swatch:hover {
+    transform: scale(1.22);
+}
+
+.cc-swatch.active {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================
+   CALENDAR PANE
+   ========================================== */
+.cc-cal-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    user-select: none;
+}
+
+.cc-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.cc-month-title {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", "Manrope", sans-serif;
+    font-size: clamp(20px, 4.2vw, 24px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--cc-title);
+    padding: 2px 6px;
+    border-radius: 8px;
+    transition: opacity 0.15s ease;
+}
+
+.cc-card[data-style="scallop"] .cc-month-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+}
+
+.cc-month-title:hover {
+    opacity: 0.78;
+}
+
+.cc-nav-arrow {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--cc-weekday);
+    opacity: 0;
+    transition: opacity 0.18s ease, background 0.15s ease;
+}
+
+.cc-card:hover .cc-nav-arrow,
+.cc-cal-head:focus-within .cc-nav-arrow {
+    opacity: 0.72;
+}
+
+.cc-nav-arrow:hover {
+    opacity: 1 !important;
+    background: rgba(128, 128, 128, 0.16);
+}
+
+.cc-nav-arrow svg {
+    width: 14px;
+    height: 14px;
+}
+
+.cc-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cc-weekday);
+    letter-spacing: -0.01em;
+}
+
+.cc-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 4px;
+    column-gap: 2px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.cc-day {
+    aspect-ratio: 1 / 1;
+    max-width: 32px;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cc-day);
+    transition: transform 0.15s ease;
+}
+
+.cc-day.is-today {
+    background: var(--cc-today-bg);
+    color: var(--cc-today-fg);
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================
+   ANALOG CLOCK PANE
+   ========================================== */
+.cc-clock-pane {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cc-clock-svg {
+    width: 100%;
+    max-width: 224px;
+    aspect-ratio: 1 / 1;
+    display: block;
+    overflow: visible;
+}
+
+.cc-digital-tip {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.18);
+    color: var(--cc-title);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.cc-clock-pane:hover .cc-digital-tip {
+    opacity: 0.88;
+}
+
+/* SVG Typography */
+.cc-numeral {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    text-anchor: middle;
+    dominant-baseline: central;
+    letter-spacing: -0.04em;
+}
+
+.cc-numeral.is-outlined {
+    fill: transparent;
+    stroke: var(--cc-num-stroke);
+    stroke-width: 1.25px;
+    font-weight: 700;
+}
+
+.cc-numeral.is-solid {
+    fill: var(--cc-num);
+    stroke: none;
+}
+
+.cc-min-numeral {
+    font-family: "Manrope", sans-serif;
+    font-size: 7.5px;
+    font-weight: 700;
+    fill: var(--cc-min-num);
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+/* ==========================================
+   EMBED / CARDLESS / TRANSPARENT
+   ========================================== */
+body.is-embedded .cc-wrap {
+    max-width: 550px;
+}
+
+body[data-card="cardless"] .cc-card {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 12px 10px;
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) .cc-card {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+/* Responsive stacked layout on narrow panes */
+@media (max-width: 480px) {
+    .cc-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 20px;
+        border-radius: 28px;
+    }
+    .cc-clock-svg {
+        max-width: 196px;
+    }
+    .cc-day {
+        font-size: 12px;
+        max-width: 30px;
+    }
+}

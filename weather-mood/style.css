@@ -1,0 +1,635 @@
+:root {
+    --wm-base-bg: #F8F8F7;
+    --wm-border: rgba(44, 44, 43, 0.09);
+    --wm-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.06);
+    --wm-text: #1E1F21;
+    --wm-muted: rgba(30, 31, 33, 0.62);
+    --wm-subtle: rgba(30, 31, 33, 0.48);
+
+    --wm-panel-bg: rgba(255, 255, 255, 0.62);
+    --wm-panel-border: rgba(255, 255, 255, 0.85);
+    --wm-panel-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    --wm-tag-bg: rgba(255, 255, 255, 0.68);
+    --wm-tag-border: rgba(44, 44, 43, 0.08);
+    --wm-sky-top: rgba(255, 206, 94, 0.48);
+    --wm-sky-mid: rgba(145, 205, 255, 0.22);
+    --wm-dot: #22C55E;
+}
+
+[data-theme="dark"] {
+    --wm-base-bg: #1A1B1E;
+    --wm-border: rgba(255, 255, 255, 0.09);
+    --wm-shadow: 0 26px 56px -16px rgba(0, 0, 0, 0.68), 0 6px 18px rgba(0, 0, 0, 0.42);
+    --wm-text: #F4F5F7;
+    --wm-muted: rgba(244, 245, 247, 0.68);
+    --wm-subtle: rgba(244, 245, 247, 0.5);
+
+    --wm-panel-bg: rgba(20, 22, 26, 0.52);
+    --wm-panel-border: rgba(255, 255, 255, 0.1);
+    --wm-panel-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    --wm-tag-bg: rgba(255, 255, 255, 0.1);
+    --wm-tag-border: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================
+   DYNAMIC WEATHER MOOD PALETTES
+   ========================================== */
+.wm-card[data-mood="sun"] {
+    --wm-sky-top: rgba(255, 198, 66, 0.6);
+    --wm-sky-mid: rgba(255, 146, 72, 0.2);
+    --wm-dot: #F59E0B;
+}
+[data-theme="dark"] .wm-card[data-mood="sun"] {
+    --wm-sky-top: rgba(245, 158, 11, 0.36);
+    --wm-sky-mid: rgba(217, 119, 6, 0.14);
+}
+
+.wm-card[data-mood="night"] {
+    --wm-sky-top: rgba(114, 122, 232, 0.46);
+    --wm-sky-mid: rgba(68, 76, 156, 0.18);
+    --wm-dot: #818CF8;
+}
+[data-theme="dark"] .wm-card[data-mood="night"] {
+    --wm-sky-top: rgba(88, 96, 196, 0.42);
+    --wm-sky-mid: rgba(44, 48, 108, 0.22);
+}
+
+.wm-card[data-mood="cloud"] {
+    --wm-sky-top: rgba(148, 174, 214, 0.48);
+    --wm-sky-mid: rgba(188, 200, 224, 0.2);
+    --wm-dot: #64748B;
+}
+[data-theme="dark"] .wm-card[data-mood="cloud"] {
+    --wm-sky-top: rgba(108, 128, 168, 0.34);
+    --wm-sky-mid: rgba(62, 74, 102, 0.18);
+}
+
+.wm-card[data-mood="rain"] {
+    --wm-sky-top: rgba(74, 134, 218, 0.5);
+    --wm-sky-mid: rgba(118, 162, 224, 0.2);
+    --wm-dot: #3B82F6;
+}
+[data-theme="dark"] .wm-card[data-mood="rain"] {
+    --wm-sky-top: rgba(52, 102, 196, 0.38);
+    --wm-sky-mid: rgba(34, 62, 124, 0.22);
+}
+
+.wm-card[data-mood="wind"] {
+    --wm-sky-top: rgba(42, 186, 158, 0.48);
+    --wm-sky-mid: rgba(96, 212, 188, 0.18);
+    --wm-dot: #10B981;
+}
+[data-theme="dark"] .wm-card[data-mood="wind"] {
+    --wm-sky-top: rgba(20, 158, 134, 0.38);
+    --wm-sky-mid: rgba(16, 86, 78, 0.22);
+}
+
+.wm-card[data-mood="snow"] {
+    --wm-sky-top: rgba(164, 178, 246, 0.52);
+    --wm-sky-mid: rgba(214, 224, 255, 0.22);
+    --wm-dot: #8B5CF6;
+}
+[data-theme="dark"] .wm-card[data-mood="snow"] {
+    --wm-sky-top: rgba(124, 134, 218, 0.34);
+    --wm-sky-mid: rgba(78, 86, 148, 0.18);
+}
+
+.wm-card[data-mood="fog"] {
+    --wm-sky-top: rgba(162, 168, 178, 0.52);
+    --wm-sky-mid: rgba(204, 208, 214, 0.22);
+    --wm-dot: #94A3B8;
+}
+[data-theme="dark"] .wm-card[data-mood="fog"] {
+    --wm-sky-top: rgba(112, 120, 132, 0.36);
+    --wm-sky-mid: rgba(70, 74, 84, 0.18);
+}
+
+.wm-card[data-mood="storm"] {
+    --wm-sky-top: rgba(96, 108, 146, 0.56);
+    --wm-sky-mid: rgba(245, 194, 66, 0.16);
+    --wm-dot: #EAB308;
+}
+[data-theme="dark"] .wm-card[data-mood="storm"] {
+    --wm-sky-top: rgba(76, 84, 126, 0.44);
+    --wm-sky-mid: rgba(234, 179, 8, 0.12);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--bg);
+}
+
+.wm-wrap {
+    width: 100%;
+    max-width: 288px;
+    display: flex;
+    justify-content: center;
+}
+
+.wm-card {
+    position: relative;
+    width: 100%;
+    border-radius: 26px;
+    padding: 20px 18px 16px;
+    background: var(--wm-base-bg);
+    border: 1px solid var(--wm-border);
+    box-shadow: var(--wm-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow: hidden;
+    color: var(--wm-text);
+    transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Soft atmospheric gradient across upper card */
+.wm-sky {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 90% 8%, var(--wm-sky-top) 0%, transparent 56%),
+        linear-gradient(155deg, var(--wm-sky-mid) 0%, transparent 62%);
+    pointer-events: none;
+    z-index: 0;
+    transition: background 0.5s ease;
+}
+
+/* Weather FX overlay layer (rain streaks, sun glow, snow dots, wind turbine, cloud waves) */
+.wm-fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* FX: Sun orb */
+.fx-sun-orb {
+    position: absolute;
+    top: -26px;
+    right: -22px;
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 118, 0.92) 0%, rgba(255, 174, 52, 0.55) 45%, rgba(255, 160, 40, 0) 72%);
+    animation: wmFloat 6s ease-in-out infinite;
+}
+
+/* FX: Night crescent + stars */
+.fx-moon {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    box-shadow: -8px 4px 0 0 rgba(236, 240, 255, 0.72);
+    transform: rotate(-18deg);
+}
+.fx-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    animation: wmTwinkle 3s ease-in-out infinite;
+}
+
+/* FX: Soft cloud arcs */
+.fx-cloud-arc {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    filter: blur(1px);
+    animation: wmDrift 9s ease-in-out infinite;
+}
+[data-theme="dark"] .fx-cloud-arc {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* FX: Diagonal rain streaks */
+.fx-rain-drop {
+    position: absolute;
+    width: 1.5px;
+    height: 18px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, transparent, rgba(120, 175, 255, 0.55));
+    transform: rotate(18deg);
+    animation: wmRain 1.4s linear infinite;
+}
+
+/* FX: Snow dots */
+.fx-snow-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 6px rgba(200, 215, 255, 0.6);
+    animation: wmSnow 4.2s linear infinite;
+}
+
+/* FX: Fog haze bands */
+.fx-fog-band {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    height: 28px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    filter: blur(10px);
+    animation: wmDrift 8s ease-in-out infinite;
+}
+
+/* FX: Wind turbine silhouette + breeze */
+.fx-turbine {
+    position: absolute;
+    top: 8px;
+    right: 6px;
+    width: 96px;
+    height: 92px;
+    opacity: 0.72;
+}
+.fx-turbine .fx-blades {
+    transform-origin: 48px 40px;
+    animation: wmSpin 6.5s linear infinite;
+}
+.fx-breeze-line {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 28 18;
+    animation: wmBreeze 3.2s linear infinite;
+}
+
+/* FX: Storm subtle bolt pulse */
+.fx-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 15%, rgba(255, 236, 150, 0.26), transparent 55%);
+    opacity: 0;
+    animation: wmFlash 5.5s ease-in-out infinite;
+}
+
+@keyframes wmFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-4px, 4px) scale(1.06); }
+}
+@keyframes wmTwinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.8); }
+    50% { opacity: 0.95; transform: scale(1.2); }
+}
+@keyframes wmDrift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+@keyframes wmRain {
+    0% { transform: translate(0, -24px) rotate(18deg); opacity: 0; }
+    20% { opacity: 0.75; }
+    100% { transform: translate(-26px, 145px) rotate(18deg); opacity: 0; }
+}
+@keyframes wmSnow {
+    0% { transform: translate(0, -14px); opacity: 0; }
+    15% { opacity: 0.9; }
+    100% { transform: translate(14px, 140px); opacity: 0; }
+}
+@keyframes wmSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes wmBreeze {
+    from { stroke-dashoffset: 46; }
+    to { stroke-dashoffset: 0; }
+}
+@keyframes wmFlash {
+    0%, 88%, 94%, 100% { opacity: 0; }
+    90% { opacity: 0.9; }
+    92% { opacity: 0.25; }
+}
+
+/* ==========================================
+   MOOD TAG (TOP RIGHT)
+   ========================================== */
+.wm-mood-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    height: 22px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--wm-tag-bg);
+    border: 1px solid var(--wm-tag-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--wm-muted);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.wm-mood-tag:hover {
+    color: var(--wm-text);
+    transform: translateY(-1px);
+}
+
+.wm-mood-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wm-dot);
+    box-shadow: 0 0 8px var(--wm-dot);
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+.wm-hero {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 48px;
+}
+
+.wm-temp-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wm-temp-btn {
+    display: inline-flex;
+    align-items: flex-start;
+    font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--wm-text);
+    transition: opacity var(--transition-fast);
+}
+
+.wm-temp-btn:hover {
+    opacity: 0.8;
+}
+
+.wm-deg {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 3px;
+    opacity: 0.85;
+}
+
+.wm-cond-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.wm-cond {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--wm-text);
+    line-height: 1.2;
+}
+
+.wm-feels {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--wm-muted);
+    line-height: 1.2;
+}
+
+.wm-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin-right: -48px;
+}
+
+.wm-city-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wm-muted);
+    max-width: 145px;
+    transition: color var(--transition-fast);
+}
+
+.wm-city-btn:hover {
+    color: var(--wm-text);
+}
+
+.wm-city-btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.wm-city-btn span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wm-aqi {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    background: rgba(34, 197, 94, 0.16);
+    color: #15803D;
+}
+[data-theme="dark"] .wm-aqi {
+    background: rgba(34, 197, 94, 0.22);
+    color: #4ADE80;
+}
+.wm-aqi i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+}
+.wm-aqi[data-level="moderate"] {
+    background: rgba(245, 158, 11, 0.18);
+    color: #B45309;
+}
+[data-theme="dark"] .wm-aqi[data-level="moderate"] {
+    color: #FBBF24;
+}
+.wm-aqi[data-level="poor"] {
+    background: rgba(239, 68, 68, 0.18);
+    color: #B91C1C;
+}
+[data-theme="dark"] .wm-aqi[data-level="poor"] {
+    color: #F87171;
+}
+
+/* ==========================================
+   FROSTED 3-SLOT FORECAST BOX
+   ========================================== */
+.wm-forecast-box {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--wm-panel-bg);
+    border: 1px solid var(--wm-panel-border);
+    box-shadow: var(--wm-panel-shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 13px 10px;
+}
+
+.wm-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    position: relative;
+}
+
+.wm-slot + .wm-slot::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 12%;
+    bottom: 12%;
+    width: 1px;
+    background: rgba(128, 128, 128, 0.16);
+}
+
+.wm-slot-icon {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    color: var(--wm-text);
+}
+
+.wm-slot-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+
+.wm-slot-temp {
+    font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--wm-text);
+}
+
+.wm-slot-lbl {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--wm-muted);
+    line-height: 1;
+}
+
+/* ==========================================
+   BOTTOM ADVISORY & HUMIDITY LINE
+   ========================================== */
+.wm-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+}
+
+.wm-advisory {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--wm-muted);
+}
+
+.wm-advisory svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--wm-dot);
+}
+
+.wm-advisory span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wm-hum {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--wm-subtle);
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   EMBED / TRANSPARENT / CARDLESS
+   ========================================== */
+body.is-embedded .wm-wrap {
+    max-width: 280px;
+}
+
+body[data-card="cardless"] .wm-card {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 12px 10px;
+}
+
+body[data-card="cardless"] .wm-sky,
+body[data-card="cardless"] .wm-fx {
+    display: none;
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) .wm-card {
+    background: rgba(248, 248, 247, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .wm-card {
+    background: rgba(26, 27, 30, 0.78);
+}
+
+@media (max-width: 260px) {
+    .wm-card {
+        padding: 16px 14px 14px;
+        border-radius: 22px;
+    }
+    .wm-temp-btn {
+        font-size: 38px;
+    }
+}

@@ -1,0 +1,497 @@
+:root {
+    --wc-outer-bg: #EAEAE8;
+    --wc-outer-border: rgba(44, 44, 43, 0.08);
+    --wc-outer-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    --wc-hero-bg: #FFFFFF;
+    --wc-hero-border: rgba(44, 44, 43, 0.09);
+
+    --wc-sun-bg: #F5F4F2;
+    --wc-sun-border: rgba(44, 44, 43, 0.06);
+    --wc-dash: rgba(44, 44, 43, 0.18);
+
+    --wc-pill-bg: #FFFFFF;
+    --wc-pill-border: rgba(44, 44, 43, 0.08);
+
+    --wc-day-bg-top: #FFFFFF;
+    --wc-day-bg-bottom: #F6F5F3;
+    --wc-day-border: rgba(44, 44, 43, 0.08);
+    --wc-day-active-bg-top: #FFFFFF;
+    --wc-day-active-bg-bottom: #ECEBE8;
+    --wc-day-active-border: rgba(44, 44, 43, 0.22);
+
+    --wc-text: #222221;
+    --wc-text-soft: #6C6A66;
+    --wc-text-muted: #8C8984;
+    --wc-temp-low: #8C8984;
+}
+
+[data-theme="dark"] {
+    --wc-outer-bg: #080A09;
+    --wc-outer-border: rgba(255, 255, 255, 0.06);
+    --wc-outer-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.65), 0 6px 18px rgba(0, 0, 0, 0.4);
+
+    --wc-hero-bg: #1F2220;
+    --wc-hero-border: rgba(255, 255, 255, 0.11);
+
+    --wc-sun-bg: #141715;
+    --wc-sun-border: rgba(255, 255, 255, 0.05);
+    --wc-dash: rgba(255, 255, 255, 0.18);
+
+    --wc-pill-bg: #1B1E1C;
+    --wc-pill-border: rgba(255, 255, 255, 0.07);
+
+    --wc-day-bg-top: #1E211F;
+    --wc-day-bg-bottom: #111312;
+    --wc-day-border: rgba(255, 255, 255, 0.055);
+    --wc-day-active-bg-top: #262A27;
+    --wc-day-active-bg-bottom: #151816;
+    --wc-day-active-border: rgba(255, 255, 255, 0.18);
+
+    --wc-text: #F2F2F0;
+    --wc-text-soft: #C7C9C6;
+    --wc-text-muted: #989C97;
+    --wc-temp-low: #8A8E89;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--bg);
+}
+
+.wc-wrap {
+    width: 100%;
+    max-width: 472px;
+    display: flex;
+    justify-content: center;
+}
+
+.wc-shell {
+    width: 100%;
+    background: var(--wc-outer-bg);
+    border: 1px solid var(--wc-outer-border);
+    border-radius: 30px;
+    padding: 14px;
+    box-shadow: var(--wc-outer-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--wc-text);
+    transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+/* ==========================================
+   TOP HERO PANEL
+   ========================================== */
+.wc-hero {
+    background: var(--wc-hero-bg);
+    border: 1px solid var(--wc-hero-border);
+    border-radius: 20px;
+    padding: 16px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.wc-hero-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 2px 6px 0;
+}
+
+.wc-hero-icon {
+    width: 84px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wc-hero-icon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.wc-shell:hover .wc-hero-icon {
+    transform: translateY(-2px);
+}
+
+.wc-hero-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    flex: 1;
+}
+
+.wc-datetime {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--wc-text-muted);
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    margin-bottom: 3px;
+}
+
+.wc-condition-btn {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+    text-align: left;
+    font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+    font-size: clamp(21px, 5vw, 25px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--wc-text);
+    border-radius: 8px;
+    transition: opacity var(--transition-fast);
+}
+
+.wc-condition-btn:hover {
+    opacity: 0.8;
+}
+
+.wc-condition-btn strong {
+    font-weight: 700;
+}
+
+.wc-location-btn {
+    margin-top: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--wc-text-soft);
+    max-width: 100%;
+    border-radius: 6px;
+    padding: 1px 4px 1px 0;
+    transition: color var(--transition-fast);
+}
+
+.wc-location-btn:hover {
+    color: var(--wc-text);
+}
+
+.wc-location-btn span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wc-loc-caret {
+    width: 13px;
+    height: 13px;
+    opacity: 0;
+    transform: translateY(1px);
+    transition: opacity var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.wc-location-btn:hover .wc-loc-caret,
+.wc-location-btn:focus-visible .wc-loc-caret {
+    opacity: 0.7;
+}
+
+/* Sunrise / Daylight / Sunset Capsule */
+.wc-sun-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--wc-sun-bg);
+    border: 1px solid var(--wc-sun-border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--wc-text-soft);
+}
+
+.wc-sun-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    color: var(--wc-text);
+    font-weight: 500;
+}
+
+.wc-sun-svg {
+    width: 16px;
+    height: 16px;
+    color: var(--wc-text-soft);
+    flex-shrink: 0;
+}
+
+.wc-sun-dash {
+    flex: 1;
+    min-width: 10px;
+    height: 1px;
+    border-top: 1px dashed var(--wc-dash);
+}
+
+.wc-daylight {
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--wc-text-soft);
+}
+
+/* ==========================================
+   MIDDLE METRICS STRIP
+   ========================================== */
+.wc-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 6px 0 0;
+    flex-wrap: nowrap;
+}
+
+.wc-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--wc-pill-bg);
+    border: 1px solid var(--wc-pill-border);
+    border-radius: 999px;
+    padding: 6px 14px 6px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.wc-rain-icon {
+    width: 24px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.wc-rain-icon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.wc-metric-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+.wc-metric-label {
+    color: var(--wc-text-muted);
+    font-weight: 500;
+}
+
+.wc-metrics strong {
+    color: var(--wc-text);
+    font-weight: 600;
+}
+
+/* ==========================================
+   7-DAY FORECAST PILLS
+   ========================================== */
+.wc-forecast {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.wc-day-card {
+    background: linear-gradient(180deg, var(--wc-day-bg-top) 0%, var(--wc-day-bg-bottom) 100%);
+    border: 1px solid var(--wc-day-border);
+    border-radius: 16px;
+    padding: 11px 3px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 116px;
+    text-align: center;
+    color: var(--wc-text);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.wc-day-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--wc-day-active-border);
+}
+
+.wc-day-card.active {
+    background: linear-gradient(180deg, var(--wc-day-active-bg-top) 0%, var(--wc-day-active-bg-bottom) 100%);
+    border-color: var(--wc-day-active-border);
+}
+
+.wc-day-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--wc-text-muted);
+    line-height: 1.2;
+}
+
+.wc-day-card.active .wc-day-label,
+.wc-day-card.is-today .wc-day-label {
+    color: var(--wc-text);
+    font-weight: 600;
+}
+
+.wc-day-icon {
+    width: 34px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wc-day-icon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.wc-day-temps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.wc-temp-hi {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wc-text);
+    line-height: 1.1;
+}
+
+.wc-temp-lo {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--wc-temp-low);
+    line-height: 1.1;
+}
+
+/* Custom accent highlight for active day label when chosen in Embed Studio */
+[data-accent]:not([data-accent="mono"]):not([data-accent="blue"]) .wc-day-card.active {
+    border-color: var(--accent);
+}
+
+/* Subtle loading shimmer */
+.wc-shell.is-loading .wc-hero-icon {
+    opacity: 0.55;
+    animation: wcPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes wcPulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.9; }
+}
+
+/* ==========================================
+   EMBED / TRANSPARENT / CARDLESS ADAPTATION
+   ========================================== */
+body.is-embedded .wc-wrap {
+    max-width: 472px;
+}
+
+body.is-embedded .wc-shell {
+    margin: 0 auto;
+}
+
+body[data-card="cardless"] .wc-shell {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 4px;
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) .wc-shell {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .wc-shell {
+    background: rgba(12, 14, 13, 0.76);
+}
+
+/* Responsive compact screens */
+@media (max-width: 420px) {
+    body {
+        padding: 12px;
+    }
+    .wc-shell {
+        border-radius: 24px;
+        padding: 11px;
+        gap: 10px;
+    }
+    .wc-hero {
+        border-radius: 17px;
+        padding: 13px 12px 10px;
+        gap: 12px;
+    }
+    .wc-hero-main {
+        gap: 12px;
+        padding: 0 2px;
+    }
+    .wc-hero-icon {
+        width: 68px;
+        height: 62px;
+    }
+    .wc-sun-bar {
+        padding: 7px 10px;
+        font-size: 11px;
+        gap: 7px;
+    }
+    .wc-daylight {
+        font-size: 11px;
+    }
+    .wc-metrics {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0 2px;
+    }
+    .wc-metric-pill, .wc-metric-inline {
+        font-size: 11.5px;
+    }
+    .wc-forecast {
+        gap: 4px;
+    }
+    .wc-day-card {
+        border-radius: 13px;
+        padding: 9px 2px 8px;
+        min-height: 102px;
+        gap: 6px;
+    }
+    .wc-day-label {
+        font-size: 9.5px;
+    }
+    .wc-day-icon {
+        width: 26px;
+        height: 24px;
+    }
+    .wc-temp-hi {
+        font-size: 11px;
+    }
+    .wc-temp-lo {
+        font-size: 10px;
+    }
+}

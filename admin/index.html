@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Inbox — MadWidgets</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="adm-page">
+        <header class="adm-header">
+            <a href="../index.html" class="adm-brand">
+                <img src="../assets/img/logo.png" alt="MadWidgets" width="24" height="24">
+                <span>madwidgets · vault</span>
+            </a>
+            <div class="adm-header-right">
+                <button type="button" id="theme-toggle" class="adm-icon-btn theme-toggle" aria-label="Toggle theme">☾</button>
+                <button type="button" id="adm-signout-btn" class="mw-btn mw-btn-secondary" hidden>
+                    <i data-lucide="log-out"></i>
+                    <span>Sign out</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="adm-main">
+            <!-- Auth Gate: Loading -->
+            <section id="adm-loading" class="adm-gate">
+                <div class="adm-gate-card">
+                    <div class="adm-spinner"></div>
+                    <p>Checking session...</p>
+                </div>
+            </section>
+
+            <!-- Auth Gate: Sign In -->
+            <section id="adm-signin" class="adm-gate" hidden>
+                <div class="adm-gate-card">
+                    <div class="adm-gate-icon"><i data-lucide="lock"></i></div>
+                    <h1>Private Suggestion Inbox</h1>
+                    <p>Sign in with your authorized Google account to read and triage suggestions submitted from MadWidgets.</p>
+                    <button type="button" id="adm-google-btn" class="mw-btn mw-btn-primary adm-google-btn">
+                        <i data-lucide="shield-check"></i>
+                        <span>Continue with Google</span>
+                    </button>
+                    <p id="adm-auth-error" class="adm-error" hidden></p>
+                    <a href="../index.html" class="adm-back-link">← Back to widgets</a>
+                </div>
+            </section>
+
+            <!-- Auth Gate: Unauthorized Account -->
+            <section id="adm-denied" class="adm-gate" hidden>
+                <div class="adm-gate-card">
+                    <div class="adm-gate-icon is-danger"><i data-lucide="shield-alert"></i></div>
+                    <h1>Access Restricted</h1>
+                    <p id="adm-denied-msg">This Google account does not have permission to open the suggestion inbox.</p>
+                    <div class="adm-denied-actions">
+                        <button type="button" id="adm-switch-btn" class="mw-btn mw-btn-primary">Switch account</button>
+                        <a href="../index.html" class="mw-btn mw-btn-secondary">Back home</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard -->
+            <section id="adm-dashboard" class="adm-dashboard" hidden>
+                <div class="adm-top">
+                    <div>
+                        <h1>Suggestion Box</h1>
+                        <p id="adm-account-label">Signed in as admin</p>
+                    </div>
+                    <button type="button" id="adm-refresh-btn" class="mw-btn mw-btn-secondary">
+                        <i data-lucide="refresh-cw"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="adm-stats">
+                    <div class="adm-stat"><span>Total</span><strong id="stat-total" data-tabular>0</strong></div>
+                    <div class="adm-stat is-new"><span>New</span><strong id="stat-new" data-tabular>0</strong></div>
+                    <div class="adm-stat is-planned"><span>Planned</span><strong id="stat-planned" data-tabular>0</strong></div>
+                    <div class="adm-stat is-done"><span>Done</span><strong id="stat-done" data-tabular>0</strong></div>
+                </div>
+
+                <!-- Filters & Search -->
+                <div class="adm-toolbar">
+                    <div class="adm-tabs" id="adm-status-tabs">
+                        <button type="button" data-status="all" class="active">All</button>
+                        <button type="button" data-status="new">New</button>
+                        <button type="button" data-status="reviewed">Reviewed</button>
+                        <button type="button" data-status="planned">Planned</button>
+                        <button type="button" data-status="done">Done</button>
+                    </div>
+                    <div class="adm-filters-right">
+                        <select id="adm-cat-filter" aria-label="Filter by category">
+                            <option value="all">All categories</option>
+                            <option value="widget-idea">Widget idea</option>
+                            <option value="bug">Bug report</option>
+                            <option value="design">Design</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="adm-search">
+                            <i data-lucide="search"></i>
+                            <input type="search" id="adm-search-input" placeholder="Search suggestions...">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="adm-list" class="adm-list"></div>
+
+                <div id="adm-empty" class="adm-empty" hidden>
+                    <i data-lucide="inbox"></i>
+                    <strong>No suggestions found</strong>
+                    <span>New submissions will appear here automatically when you refresh.</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../assets/js/theme.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

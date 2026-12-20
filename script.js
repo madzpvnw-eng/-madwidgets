@@ -32,8 +32,36 @@ function previewMarkup(widget) {
             return `<div class="preview-stopwatch"><strong>00:24.18</strong><span>LAP 03 · FASTEST</span></div>`;
         case "flip":
             return `<div class="preview-flip"><b>10</b><b>32</b></div>`;
+        case "dial-clock": {
+            const now = new Date();
+            const hh = String(now.getHours() % 12 || 12).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            const ap = now.getHours() >= 12 ? "P" : "A";
+            return `<div class="preview-dial">
+                <div class="pd-pill"><span class="pd-h">${hh}</span><span class="pd-m">${mm}</span><i></i></div>
+                <span class="pd-ap">${ap}</span>
+                <svg class="pd-arc" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(38,38)">
+                        <line x1="0" y1="0" x2="34" y2="38" class="pd-hand"/>
+                        <line x1="8" y1="9" x2="29" y2="32" class="pd-inlay"/>
+                        <circle cx="0" cy="0" r="4" class="pd-hub"/>
+                        <line x1="52" y1="24" x2="62" y2="29" class="pd-tick"/>
+                        <line x1="40" y1="42" x2="48" y2="50" class="pd-tick"/>
+                        <line x1="22" y1="53" x2="26" y2="63" class="pd-tick"/>
+                    </g>
+                </svg>
+            </div>`;
+        }
         case "pomodoro":
-            return `<div class="preview-ring"><strong>25:00</strong><span class="mode-tag">FOCUS</span></div>`;
+            return `<div class="preview-pomo">
+                <div class="pp-head"><span>Deep Focus</span><i></i></div>
+                <svg class="pp-arc" viewBox="0 0 120 72" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 16 62 A 44 44 0 0 1 104 62" fill="none" class="pp-track"/>
+                    <path d="M 16 62 A 44 44 0 0 1 56 18.2" fill="none" class="pp-fill"/>
+                    <circle cx="56" cy="18.2" r="4" class="pp-knob"/>
+                </svg>
+                <div class="pp-orb"><strong>25</strong><small>:00</small></div>
+            </div>`;
         case "progress":
             return `<div class="preview-progress"><strong>Year 2026 progress</strong><div><i></i></div><span>68% completed</span></div>`;
         case "streak":
@@ -47,8 +75,72 @@ function previewMarkup(widget) {
             const wd = now.toLocaleDateString("en-US", { weekday: "long" });
             return `<div class="preview-daycal"><span class="pdc-month">${mon}</span><strong class="pdc-day">${day}</strong><span class="pdc-note">${wd}</span></div>`;
         }
+        case "clock-calendar": {
+            const now = new Date();
+            const mon = now.toLocaleDateString("en-US", { month: "short" });
+            const yr = now.getFullYear();
+            return `<div class="preview-cc">
+                <div class="pcc-cal">
+                    <strong>${mon}/${yr}</strong>
+                    <div class="pcc-grid"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><b class="is-today">9</b><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+                </div>
+                <svg class="pcc-clock" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 6 L46 10 L56 20 L58 32 L54 46 L44 56 L32 58 L18 54 L8 44 L6 32 L10 18 L20 8 Z" fill="#263241"/>
+                    <line x1="32" y1="32" x2="32" y2="17" stroke="#D1E5FD" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="32" y1="32" x2="44" y2="39" stroke="#7A8694" stroke-width="3.4" stroke-linecap="round"/>
+                    <line x1="32" y1="36" x2="21" y2="48" stroke="#F2D7DC" stroke-width="1.3" stroke-linecap="round"/>
+                    <circle cx="32" cy="32" r="2.2" fill="#F2D7DC"/>
+                </svg>
+            </div>`;
+        }
         case "weather":
             return `<div class="preview-weather"><strong>28°C</strong><span>Partly sunny · Jakarta</span></div>`;
+        case "weather-card":
+            return `<div class="preview-wc">
+                <div class="pwc-hero">
+                    <span class="pwc-icon">
+                        <svg viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="pwc_sun" cx="40%" cy="35%" r="60%">
+                                    <stop offset="0%" stop-color="#FFE169"/>
+                                    <stop offset="65%" stop-color="#FFA724"/>
+                                    <stop offset="100%" stop-color="#F07210"/>
+                                </radialGradient>
+                                <linearGradient id="pwc_cl" x1="20%" y1="10%" x2="75%" y2="95%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="70%" stop-color="#ECEEF1"/>
+                                    <stop offset="100%" stop-color="#B9C0C8"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="37" cy="21" r="11.5" fill="url(#pwc_sun)"/>
+                            <path d="M16 42h28a9.5 9.5 0 0 0 1.4-18.9A13.5 13.5 0 0 0 19.6 20a11 11 0 0 0-3.6 22Z" fill="url(#pwc_cl)"/>
+                        </svg>
+                    </span>
+                    <div class="pwc-text">
+                        <small>Tue, 11:56</small>
+                        <strong>Cloudy 10°C</strong>
+                        <span>Jakarta</span>
+                    </div>
+                </div>
+                <div class="pwc-days">
+                    <div class="is-hi"><b>Today</b><span>10°</span></div>
+                    <div><b>Wed</b><span>11°</span></div>
+                    <div><b>Thu</b><span>9°</span></div>
+                    <div><b>Fri</b><span>12°</span></div>
+                    <div><b>Sat</b><span>10°</span></div>
+                </div>
+            </div>`;
+        case "weather-mood":
+            return `<div class="preview-wm">
+                <i class="pwm-glow"></i>
+                <div class="pwm-top"><strong>28°</strong><span>AQI 28</span></div>
+                <div class="pwm-city">Jakarta · Sunny</div>
+                <div class="pwm-box">
+                    <div><b>+1h</b><span>29°</span></div>
+                    <div><b>+3h</b><span>27°</span></div>
+                    <div><b>Tmrw</b><span>30°</span></div>
+                </div>
+            </div>`;
         case "quote":
             return `<div class="preview-quote">“Make it simple, but significant.”<small>— Don Draper</small></div>`;
         case "world":
@@ -190,8 +282,36 @@ const WIDGET_OPTION_SCHEMAS = {
         { key: "format", label: "Time format", type: "select", options: [{ v: "24h", t: "24-hour" }, { v: "12h", t: "12-hour" }], default: "24h" },
         { key: "sec", label: "Seconds", type: "select", options: [{ v: "1", t: "Show seconds" }, { v: "0", t: "Hide seconds" }], default: "1" }
     ],
+    "dial-clock": [
+        { key: "format", label: "Time format", type: "select", options: [{ v: "12h", t: "12-hour (A/P)" }, { v: "24h", t: "24-hour" }], default: "12h" },
+        { key: "sec", label: "Seconds", type: "select", options: [{ v: "0", t: "Hide seconds" }, { v: "1", t: "Show seconds" }], default: "0" }
+    ],
+    "pomodoro": [
+        { key: "focus", label: "Focus (min)", type: "number", placeholder: "25", default: "25" },
+        { key: "short", label: "Short break (min)", type: "number", placeholder: "5", default: "5" },
+        { key: "long", label: "Long break (min)", type: "number", placeholder: "15", default: "15" }
+    ],
     "weather": [
         { key: "city", label: "Default city", type: "text", placeholder: "e.g. Jakarta, Tokyo, London", default: "" }
+    ],
+    "weather-card": [
+        { key: "city", label: "Default city", type: "text", placeholder: "e.g. Kyiv, Jakarta, Tokyo", default: "" },
+        { key: "unit", label: "Temperature unit", type: "select", options: [{ v: "c", t: "Celsius (°C)" }, { v: "f", t: "Fahrenheit (°F)" }], default: "c" }
+    ],
+    "weather-mood": [
+        { key: "city", label: "Default city", type: "text", placeholder: "e.g. Jakarta, Tokyo, London", default: "" },
+        { key: "unit", label: "Temperature unit", type: "select", options: [{ v: "c", t: "Celsius (°C)" }, { v: "f", t: "Fahrenheit (°F)" }], default: "c" },
+        { key: "mood", label: "Sky mood", type: "select", options: [
+            { v: "auto", t: "Live weather" },
+            { v: "sun", t: "Sunny" },
+            { v: "rain", t: "Rain" },
+            { v: "wind", t: "Windy" },
+            { v: "cloud", t: "Cloudy" },
+            { v: "snow", t: "Snow" },
+            { v: "fog", t: "Fog" },
+            { v: "storm", t: "Storm" },
+            { v: "night", t: "Night" }
+        ], default: "auto" }
     ],
     "prayer-time": [
         { key: "city", label: "City", type: "text", placeholder: "e.g. Jakarta, Bandung, London", default: "" }
@@ -211,6 +331,24 @@ const WIDGET_OPTION_SCHEMAS = {
     "day-calendar": [
         { key: "date", label: "Custom date (optional)", type: "date", default: "" },
         { key: "note", label: "Bottom caption", type: "text", placeholder: "e.g. Focus on what matters", default: "" }
+    ],
+    "clock-calendar": [
+        { key: "style", label: "Style preset", type: "select", options: [
+            { v: "outline", t: "Midnight Outline" },
+            { v: "scallop", t: "Pastel Scallop" },
+            { v: "octagon", t: "Teal Octagon" },
+            { v: "plum", t: "Plum Classic" },
+            { v: "mint", t: "Obsidian Mint" },
+            { v: "notion", t: "Notion Adaptive" }
+        ], default: "outline" },
+        { key: "week", label: "Week starts on", type: "select", options: [
+            { v: "sun", t: "Sunday" },
+            { v: "mon", t: "Monday" }
+        ], default: "sun" },
+        { key: "sec", label: "Seconds indicator", type: "select", options: [
+            { v: "1", t: "Show" },
+            { v: "0", t: "Hide" }
+        ], default: "1" }
     ]
 };
 
