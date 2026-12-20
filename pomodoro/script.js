@@ -262,6 +262,7 @@
             customMinutes[currentMode] = clamped;
             totalSeconds = clamped * 60;
             remainingSeconds = totalSeconds;
+            if (isDragging) window.playChime?.("tick");
             renderArcAndReadout();
         }
     }
@@ -319,7 +320,7 @@
     });
 
     function toggleRun() {
-        window.playChime?.("tick");
+        window.playChime?.("toggle");
         if (isRunning) {
             pauseTimer();
         } else {
@@ -337,7 +338,7 @@
     });
 
     resetBtn.addEventListener("click", () => {
-        window.playChime?.("tick");
+        window.playChime?.("reset");
         resetTimer();
     });
 

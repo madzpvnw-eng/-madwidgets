@@ -154,6 +154,7 @@
     timePillBtn.addEventListener("click", () => {
         showSec = !showSec;
         try { localStorage.setItem(STORAGE_SEC_KEY, showSec ? "1" : "0"); } catch (_) {}
+        window.playChime?.("toggle");
         updateClock();
         if (window.showToast) {
             window.showToast(showSec ? "Seconds shown" : "Seconds hidden", "clock");
@@ -163,6 +164,7 @@
     meridiemBtn.addEventListener("click", () => {
         is24h = !is24h;
         try { localStorage.setItem(STORAGE_FMT_KEY, is24h ? "24h" : "12h"); } catch (_) {}
+        window.playChime?.("toggle");
         updateClock();
         if (window.showToast) {
             window.showToast(is24h ? "24-hour format" : "12-hour format", "clock-3");

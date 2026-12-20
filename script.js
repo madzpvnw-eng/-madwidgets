@@ -378,8 +378,19 @@ const WIDGET_OPTION_SCHEMAS = {
             { v: "black", t: "Black" },
             { v: "orange", t: "Orange" },
             { v: "white", t: "White" },
-            { v: "gray", t: "Gray" }
+            { v: "gray", t: "Gray" },
+            { v: "calico", t: "Calico" },
+            { v: "lavender", t: "Lilac" }
         ], default: "black" },
+        { key: "hat", label: "Hat", type: "select", options: [
+            { v: "none", t: "None" },
+            { v: "crown", t: "Crown" },
+            { v: "beanie", t: "Beanie" },
+            { v: "wizard", t: "Wizard" },
+            { v: "sprout", t: "Sprout" },
+            { v: "party", t: "Party" },
+            { v: "bow", t: "Bow" }
+        ], default: "none" },
         { key: "screen", label: "LCD theme", type: "select", options: [
             { v: "sage", t: "Sage LCD" },
             { v: "cream", t: "Cream" },

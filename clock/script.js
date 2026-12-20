@@ -23,6 +23,7 @@ formatBtn.addEventListener("click", () => {
     localStorage.setItem("clock-24h", is24Hour);
     formatBtn.textContent = is24Hour ? "24H" : "12H";
     formatBtn.classList.toggle("active", is24Hour);
+    window.playChime?.("toggle");
     updateClock();
 });
 
@@ -30,6 +31,7 @@ secondsBtn.addEventListener("click", () => {
     showSeconds = !showSeconds;
     localStorage.setItem("clock-seconds", showSeconds);
     secondsBtn.classList.toggle("active", showSeconds);
+    window.playChime?.("toggle");
     updateClock();
 });
 

@@ -1,5 +1,6 @@
 (function () {
 const STORAGE_KEY = "madwidgets-theme";
+const SOUND_STORAGE_KEY = "madwidgets-sfx";
 const DEFAULT_THEME = "light";
 
 const ACCENT_PRESETS = {
@@ -159,7 +160,65 @@ function setTheme(theme, persist = true) {
 function toggleTheme() {
     const params = getUrlParams();
     const lockedByUrl = params.get("theme") === "light" || params.get("theme") === "dark";
-    return setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", !lockedByUrl);
+    const next = setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", !lockedByUrl);
+    playChime("toggle");
+    return next;
+}
+
+// ==========================================
+// SOUND PREFERENCE STATE & TOGGLE BUTTONS
+// ==========================================
+function isSoundEnabled() {
+    const params = getUrlParams();
+    const urlSound = (params.get("sound") || "").toLowerCase();
+    const urlMute = (params.get("mute") || "").toLowerCase();
+    if (urlSound === "0" || urlSound === "off" || urlSound === "false" || urlMute === "1" || urlMute === "true") {
+        return false;
+    }
+    if (urlSound === "1" || urlSound === "on" || urlSound === "true") {
+        return true;
+    }
+    try {
+        const saved = localStorage.getItem(SOUND_STORAGE_KEY);
+        if (saved === "0" || saved === "off") return false;
+        if (saved === "1" || saved === "on") return true;
+    } catch (_) {}
+    return true;
+}
+
+function updateSoundButtons(enabled = isSoundEnabled()) {
+    document.querySelectorAll(".sound-toggle").forEach((button) => {
+        const icon = enabled ? "volume-2" : "volume-x";
+        button.innerHTML = window.lucide
+            ? `<i data-lucide="${icon}" aria-hidden="true"></i>`
+            : (enabled ? "♪" : "✕");
+        button.classList.toggle("is-muted", !enabled);
+        button.setAttribute("aria-pressed", enabled ? "true" : "false");
+        button.setAttribute("aria-label", enabled ? "Mute sound effects" : "Enable sound effects");
+        button.setAttribute("title", enabled ? "Sound on" : "Sound off");
+    });
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+    }
+}
+
+function setSoundEnabled(enabled, persist = true) {
+    const safe = Boolean(enabled);
+    if (persist) {
+        try {
+            localStorage.setItem(SOUND_STORAGE_KEY, safe ? "on" : "off");
+        } catch (_) {}
+    }
+    updateSoundButtons(safe);
+    return safe;
+}
+
+function toggleSound() {
+    const next = setSoundEnabled(!isSoundEnabled(), true);
+    if (next) {
+        playChime("toggle", true);
+    }
+    return next;
 }
 
 // ==========================================
@@ -362,6 +421,7 @@ function showInputModal({
                 if (errMsg) {
                     errorEl.textContent = errMsg;
                     errorEl.hidden = false;
+                    playChime("error");
                     return;
                 }
             }
@@ -387,7 +447,7 @@ async function copyTextSafe(text, successMessage = "Copied to clipboard!") {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(text);
             showToast(successMessage, "check");
-            playChime("pop");
+            playChime("success");
             return true;
         }
     } catch (_) {}
@@ -405,7 +465,7 @@ async function copyTextSafe(text, successMessage = "Copied to clipboard!") {
         ta.remove();
         if (ok) {
             showToast(successMessage, "check");
-            playChime("pop");
+            playChime("success");
             return true;
         }
     } catch (_) {}
@@ -422,59 +482,137 @@ async function copyTextSafe(text, successMessage = "Copied to clipboard!") {
 }
 
 // ==========================================
-// WEB AUDIO SOUND SYNTHESIZER
+// WEB AUDIO MICRO-SFX SYNTHESIZER
+// Subtle, calm, low-pass filtered tones with smooth envelopes
 // ==========================================
 let audioCtx = null;
-function playChime(type = "bell") {
+let sfxMaster = null;
+let lastSfxTime = Object.create(null);
+
+function ensureAudioGraph() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return null;
+    if (!audioCtx) {
+        audioCtx = new AudioContext();
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 2600;
+        filter.Q.value = 0.7;
+
+        const master = audioCtx.createGain();
+        master.gain.value = 0.85;
+
+        filter.connect(master);
+        master.connect(audioCtx.destination);
+        sfxMaster = filter;
+    }
+    if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+}
+
+function playTone(ctx, dest, { type = "sine", fStart, fEnd = null, delay = 0, attack = 0.005, duration = 0.12, peak = 0.05 }) {
+    const t0 = ctx.currentTime + delay;
+    const tEnd = t0 + Math.max(duration, attack + 0.015);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(fStart, t0);
+    if (fEnd && fEnd !== fStart) {
+        osc.frequency.exponentialRampToValueAtTime(fEnd, tEnd);
+    }
+
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(peak, t0 + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, tEnd);
+
+    osc.connect(gain);
+    gain.connect(dest);
+    osc.start(t0);
+    osc.stop(tEnd + 0.02);
+}
+
+function playChime(type = "bell", force = false) {
     try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+        if (!force && !isSoundEnabled()) return;
 
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        // Lightweight anti-spam throttle for rapid taps/drags
+        const nowMs = Date.now();
+        const minGap = type === "tick" || type === "tap" ? 32 : 45;
+        if (lastSfxTime[type] && nowMs - lastSfxTime[type] < minGap) return;
+        lastSfxTime[type] = nowMs;
 
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        const ctx = ensureAudioGraph();
+        if (!ctx || !sfxMaster) return;
 
-        if (type === "bell") {
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(659.25, now);
-            osc.frequency.exponentialRampToValueAtTime(830.61, now + 0.15);
-            gain.gain.setValueAtTime(0.2, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-            osc.start(now);
-            osc.stop(now + 1.2);
-        } else if (type === "tick") {
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(800, now);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-            osc.start(now);
-            osc.stop(now + 0.04);
-        } else if (type === "pop") {
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(440, now);
-            osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
-            gain.gain.setValueAtTime(0.18, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-            osc.start(now);
-            osc.stop(now + 0.25);
-        } else if (type === "complete") {
-            [523.25, 659.25, 783.99].forEach((freq, idx) => {
-                const subOsc = audioCtx.createOscillator();
-                const subGain = audioCtx.createGain();
-                subOsc.connect(subGain);
-                subGain.connect(audioCtx.destination);
-                subOsc.type = "sine";
-                subOsc.frequency.setValueAtTime(freq, now + idx * 0.09);
-                subGain.gain.setValueAtTime(0.15, now + idx * 0.09);
-                subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-                subOsc.start(now + idx * 0.09);
-                subOsc.stop(now + 1.2);
-            });
+        switch (type) {
+            case "tick":
+            case "tap":
+                playTone(ctx, sfxMaster, { type: "triangle", fStart: 780, fEnd: 420, attack: 0.002, duration: 0.032, peak: 0.042 });
+                break;
+
+            case "toggle":
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 500, fEnd: 720, attack: 0.003, duration: 0.055, peak: 0.048 });
+                break;
+
+            case "check":
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 587.33, fEnd: 587.33, delay: 0, attack: 0.004, duration: 0.14, peak: 0.05 });
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 880, fEnd: 880, delay: 0.042, attack: 0.004, duration: 0.19, peak: 0.046 });
+                break;
+
+            case "pop":
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 460, fEnd: 780, attack: 0.004, duration: 0.12, peak: 0.055 });
+                break;
+
+            case "pet":
+                playTone(ctx, sfxMaster, { type: "triangle", fStart: 640, fEnd: 880, delay: 0, attack: 0.005, duration: 0.09, peak: 0.042 });
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 820, fEnd: 1046.5, delay: 0.055, attack: 0.005, duration: 0.13, peak: 0.038 });
+                break;
+
+            case "reset":
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 440, fEnd: 293.66, attack: 0.004, duration: 0.095, peak: 0.04 });
+                break;
+
+            case "error":
+                playTone(ctx, sfxMaster, { type: "triangle", fStart: 220, fEnd: 165, attack: 0.005, duration: 0.13, peak: 0.046 });
+                break;
+
+            case "bell":
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 659.25, fEnd: 659.25, delay: 0, attack: 0.008, duration: 0.85, peak: 0.068 });
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 987.77, fEnd: 987.77, delay: 0.02, attack: 0.008, duration: 0.6, peak: 0.028 });
+                break;
+
+            case "success":
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                    playTone(ctx, sfxMaster, {
+                        type: "sine",
+                        fStart: freq,
+                        delay: idx * 0.055,
+                        attack: 0.006,
+                        duration: 0.42,
+                        peak: idx === 2 ? 0.052 : 0.044
+                    });
+                });
+                break;
+
+            case "complete":
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    playTone(ctx, sfxMaster, {
+                        type: "sine",
+                        fStart: freq,
+                        delay: idx * 0.085,
+                        attack: 0.01,
+                        duration: 1.15,
+                        peak: idx === 3 ? 0.05 : 0.058
+                    });
+                });
+                break;
+
+            default:
+                playTone(ctx, sfxMaster, { type: "sine", fStart: 660, fEnd: 660, attack: 0.005, duration: 0.16, peak: 0.048 });
+                break;
         }
     } catch (_) {}
 }
@@ -547,10 +685,26 @@ function enhanceToolbar() {
         }
     }
 
+    // Add subtle Sound Toggle button right before Theme Toggle
+    if (!toolbar.querySelector(".sound-toggle")) {
+        const soundBtn = document.createElement("button");
+        soundBtn.type = "button";
+        soundBtn.className = "toolbar-btn sound-toggle";
+        soundBtn.dataset.sfxBound = "1";
+        soundBtn.addEventListener("click", toggleSound);
+        const themeBtnRef = toolbar.querySelector(".theme-toggle");
+        if (themeBtnRef && themeBtnRef.parentNode) {
+            themeBtnRef.parentNode.insertBefore(soundBtn, themeBtnRef);
+        } else {
+            rightSide.appendChild(soundBtn);
+        }
+    }
+
     const themeBtn = toolbar.querySelector(".theme-toggle");
     if (themeBtn && !themeBtn.classList.contains("toolbar-btn")) {
         themeBtn.classList.add("toolbar-btn");
     }
+    updateSoundButtons();
 
     const backLink = toolbar.querySelector(".widget-toolbar-left a");
     if (backLink) {
@@ -588,12 +742,34 @@ document.addEventListener("DOMContentLoaded", () => {
         button.addEventListener("click", toggleTheme);
     });
     enhanceToolbar();
+    updateSoundButtons();
+    document.querySelectorAll(".sound-toggle").forEach((button) => {
+        if (!button.dataset.sfxBound) {
+            button.dataset.sfxBound = "1";
+            button.addEventListener("click", toggleSound);
+        }
+    });
+
+    // Subtle delegated micro-feedback for catalog, studio, modal & tab controls
+    document.addEventListener("click", (e) => {
+        const target = e.target;
+        if (!target || !target.closest) return;
+        if (target.closest(".sound-toggle, .theme-toggle")) return;
+        if (target.closest(".filter, .studio-seg button, .studio-swatch, .suggest-cats button, .adm-tabs button, .mw-modal-chip, .mw-modal-close, .mw-modal-actions [data-action=\"cancel\"], #studio-close, #suggest-close, #suggest-cancel, #open-suggest-btn, .customize-btn")) {
+            playChime("tick");
+        } else if (target.closest("#studio-reset-btn")) {
+            playChime("reset");
+        }
+    });
 });
 
 // Expose globals for widgets
 window.ACCENT_PRESETS = ACCENT_PRESETS;
 window.getUrlParams = getUrlParams;
 window.playChime = playChime;
+window.isSoundEnabled = isSoundEnabled;
+window.setSoundEnabled = setSoundEnabled;
+window.toggleSound = toggleSound;
 window.showToast = showToast;
 window.showConfirmModal = showConfirmModal;
 window.showInputModal = showInputModal;

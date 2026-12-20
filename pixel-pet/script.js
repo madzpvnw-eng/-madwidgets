@@ -23,14 +23,116 @@
     const params = new URLSearchParams(window.location.search);
     const paramName = (params.get('name') || '').trim().slice(0, 12);
     const paramCat = (params.get('cat') || '').toLowerCase();
+    const paramHat = (params.get('hat') || '').toLowerCase();
     const paramScreen = (params.get('screen') || '').toLowerCase();
 
     const COATS = {
-        black:  { o: '#141210', f: '#2D2A27', s: '#211E1C', p: '#C97B7C', e: '#E7B46E', w: '#E8DFCF', b: '#D8827C' },
-        orange: { o: '#3B2214', f: '#DF8A43', s: '#C46828', p: '#E3A4A0', e: '#5D9B5E', w: '#FAF1E2', b: '#E59782' },
-        white:  { o: '#4B4842', f: '#F3EFE6', s: '#DCD5C6', p: '#E6A7AA', e: '#6CA2C9', w: '#FFFFFF', b: '#EBA8AA' },
-        gray:   { o: '#25272B', f: '#8D929A', s: '#6D727A', p: '#D9999B', e: '#E6C165', w: '#ECEFF2', b: '#DD9595' }
+        black:    { label: 'Black',  o: '#141210', f: '#2D2A27', s: '#211E1C', p: '#C97B7C', e: '#E7B46E', w: '#E8DFCF', b: '#D8827C' },
+        orange:   { label: 'Orange', o: '#3B2214', f: '#DF8A43', s: '#C46828', p: '#E3A4A0', e: '#5D9B5E', w: '#FAF1E2', b: '#E59782' },
+        white:    { label: 'White',  o: '#4B4842', f: '#F3EFE6', s: '#DCD5C6', p: '#E6A7AA', e: '#6CA2C9', w: '#FFFFFF', b: '#EBA8AA' },
+        gray:     { label: 'Gray',   o: '#25272B', f: '#8D929A', s: '#6D727A', p: '#D9999B', e: '#E6C165', w: '#ECEFF2', b: '#DD9595' },
+        calico:   { label: 'Calico', o: '#3C2B20', f: '#F4E4C8', s: '#C97A3E', p: '#E09794', e: '#5D9B6E', w: '#FFF9EE', b: '#DE8F87' },
+        lavender: { label: 'Lilac',  o: '#33293F', f: '#B8A6D6', s: '#9683B8', p: '#E5A3BD', e: '#F2C96B', w: '#F6F2FB', b: '#E08FA8' }
     };
+
+    const HAT_COLORS = {
+        k: '#1E1A18', // dark outline
+        g: '#F0C04A', // gold
+        d: '#C48A1E', // gold shade
+        r: '#D94B4B', // red / ruby
+        c: '#F5EFE2', // cream / pom
+        i: '#464C9E', // indigo wizard
+        l: '#2C306E', // wizard shade
+        t: '#4A8C4F', // sprout stem
+        n: '#74C062', // sprout leaf
+        m: '#5EC2B7', // party mint
+        y: '#F7D969', // yellow star/pom
+        p: '#EE7D9F', // bow pink
+        q: '#C85678'  // bow shade
+    };
+
+    // Compact pixel-art hats anchored to row 0 (centered over the cat head, drawn with per-pose offset)
+    const HATS = {
+        none: { label: 'None', grid: [] },
+        crown: {
+            label: 'Crown',
+            offsetY: 2,
+            grid: [
+                ".k...k...k.",
+                "kgk.kgk.kgk",
+                "kggkgggkkdk",
+                "kggrgggngdk",
+                "kddddddddd.",
+                ".kkkkkkkkk."
+            ]
+        },
+        beanie: {
+            label: 'Beanie',
+            offsetY: 0,
+            grid: [
+                ".....kk.....",
+                "....kcck....",
+                "...krrrrk...",
+                "..krrrrrrk..",
+                ".krrrrrrrrk.",
+                "kcccccccccck",
+                "kkkkkkkkkkkk"
+            ]
+        },
+        wizard: {
+            label: 'Wizard',
+            offsetY: -1,
+            grid: [
+                ".....kk.....",
+                "....kiik....",
+                "...kiyiik...",
+                "..kiiiiiik..",
+                "..kiggggik..",
+                ".klliiiillk.",
+                "kllllllllllk",
+                "kkkkkkkkkkkk"
+            ]
+        },
+        sprout: {
+            label: 'Sprout',
+            offsetY: 2,
+            grid: [
+                ".kkk...kkk.",
+                "knnnk.knnnk",
+                ".knnktknnk.",
+                "..kkkskkk..",
+                ".....tk....",
+                ".....tk...."
+            ]
+        },
+        party: {
+            label: 'Party',
+            offsetY: 0,
+            grid: [
+                "....kk....",
+                "...kyyk...",
+                "...kmmk...",
+                "..krmmrk..",
+                "..kmmmmk..",
+                ".kymmmmyk.",
+                "kkkkkkkkkk"
+            ]
+        },
+        bow: {
+            label: 'Bow',
+            offsetY: 3,
+            offsetX: 5,
+            grid: [
+                ".kk...kk.",
+                "kppkkkppk",
+                "kpqpqqqpk",
+                "kppkkkppk",
+                ".kk...kk."
+            ]
+        }
+    };
+    const HAT_KEYS = Object.keys(HATS);
+    const COAT_KEYS = Object.keys(COATS);
     const SCREENS = ['sage', 'cream', 'dark', 'auto'];
 
     // Crisp retro pixel icons (inline SVG, crispEdges)
@@ -152,6 +254,7 @@
         return {
             name: paramName || 'Mochi',
             cat: COATS[paramCat] ? paramCat : 'black',
+            hat: HATS[paramHat] ? paramHat : 'none',
             createdAt: Date.now(),
             lastUpdatedAt: Date.now(),
             sleeping: false,
@@ -175,6 +278,7 @@
                 ...parsed,
                 name: paramName || parsed.name || 'Mochi',
                 cat: COATS[paramCat] ? paramCat : (COATS[parsed.cat] ? parsed.cat : 'black'),
+                hat: HATS[paramHat] ? paramHat : (HATS[parsed.hat] ? parsed.hat : 'none'),
                 stats: {
                     food: clamp(parsed.stats.food ?? 90),
                     mood: clamp(parsed.stats.mood ?? 90),
@@ -236,22 +340,47 @@
         return { key: 'happy', label: 'HAPPY' };
     }
 
-    function drawSprite(grid, palette, bobY = 0, shiftTail = false) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function drawHat(targetCtx, hatKey, isSleep, bobY = 0) {
+        const hat = HATS[hatKey];
+        if (!hat || !hat.grid || hat.grid.length === 0) return;
+        const rows = hat.grid;
+        const cols = rows[0].length;
+        const headCenterX = isSleep ? 13 : 15;
+        const startX = Math.round(headCenterX - cols / 2) + (hat.offsetX || 0);
+        // Cat sprite sits +4px lower on 32x30 canvas; sleep ears sit ~6px lower than standing ears
+        const baseTopY = isSleep ? 6 : 0;
+        const startY = Math.max(0, baseTopY + (hat.offsetY || 0) + bobY);
+
+        for (let y = 0; y < rows.length; y++) {
+            const row = rows[y];
+            for (let x = 0; x < row.length; x++) {
+                const ch = row[x];
+                if (ch === '.') continue;
+                const col = ch === 's' ? HAT_COLORS.t : HAT_COLORS[ch];
+                if (!col) continue;
+                targetCtx.fillStyle = col;
+                targetCtx.fillRect(startX + x, startY + y, 1, 1);
+            }
+        }
+    }
+
+    function drawSpriteTo(targetCtx, targetCanvas, grid, palette, hatKey, isSleep, bobY = 0, shiftTail = false) {
+        const SPRITE_OFFSET_Y = 4;
+        targetCtx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
         for (let y = 0; y < grid.length; y++) {
             const row = grid[y];
             for (let x = 0; x < row.length; x++) {
                 const ch = row[x];
                 if (ch === '.' || !palette[ch]) continue;
                 let drawX = x;
-                // Subtle wag on the right-side tail pixels
                 if (shiftTail && x >= 22 && y >= 13 && y <= 20) {
                     drawX += 1;
                 }
-                ctx.fillStyle = palette[ch];
-                ctx.fillRect(drawX, y + bobY, 1, 1);
+                targetCtx.fillStyle = palette[ch];
+                targetCtx.fillRect(drawX, y + SPRITE_OFFSET_Y + bobY, 1, 1);
             }
         }
+        drawHat(targetCtx, hatKey, isSleep, bobY);
     }
 
     function renderCat() {
@@ -263,9 +392,10 @@
         else if (petState.key === 'hungry') sprite = SPRITE_HUNGRY;
         else if (blinkFrame) sprite = SPRITE_BLINK;
 
-        const bob = (petState.key === 'sleep') ? 0 : (tailTick % 2 === 0 ? 0 : 1);
+        const isSleep = petState.key === 'sleep';
+        const bob = isSleep ? 0 : (tailTick % 2 === 0 ? 0 : 1);
         const wag = tailTick % 2 === 1;
-        drawSprite(sprite, palette, bob, wag && petState.key !== 'sleep');
+        drawSpriteTo(ctx, canvas, sprite, palette, state.hat || 'none', isSleep, bob, wag && !isSleep);
     }
 
     function renderUI() {
@@ -318,7 +448,7 @@
         saveState();
         boopCat();
         spawnFx('+YUM');
-        window.playChime?.('pop');
+        window.playChime?.('pet');
         renderUI();
     }
 
@@ -329,7 +459,7 @@
         saveState();
         boopCat();
         spawnFx('♥', true);
-        window.playChime?.('pop');
+        window.playChime?.('pet');
         renderUI();
     }
 
@@ -344,7 +474,7 @@
         state.lastUpdatedAt = Date.now();
         saveState();
         boopCat();
-        window.playChime?.('tick');
+        window.playChime?.('toggle');
         renderUI();
     }
 
@@ -355,7 +485,7 @@
         saveState();
         boopCat();
         spawnFx('★');
-        window.playChime?.('pop');
+        window.playChime?.('check');
         renderUI();
     }
 
@@ -365,27 +495,189 @@
     btnEnergy.addEventListener('click', actToggleSleep);
     btnHealth.addEventListener('click', actCare);
 
-    nameBtn.addEventListener('click', async () => {
-        if (!window.showInputModal) return;
-        const result = await window.showInputModal({
-            title: 'Customize Pet',
-            message: 'Rename your cat or pick a coat color (black, orange, white, gray).',
-            submitText: 'Save',
-            fields: [
-                { name: 'name', label: 'Pet name', value: state.name, placeholder: 'e.g. Mochi', required: true },
-                { name: 'coat', label: 'Coat color', value: state.cat, placeholder: 'black, orange, white, gray' }
-            ],
-            chips: ['Mochi', 'Justin', 'Luna', 'Boba', 'Nori'],
-            validate: (vals) => (!vals.name || !vals.name.trim()) ? 'Please enter a name.' : ''
+    // ==========================================
+    // CUSTOMIZE MODAL: COAT COLOR PICKER & HAT SELECTOR
+    // ==========================================
+    const modalBackdrop = document.getElementById('pp-custom-modal');
+    const modalClose = document.getElementById('pp-modal-close');
+    const modalCancel = document.getElementById('pp-modal-cancel');
+    const customForm = document.getElementById('pp-custom-form');
+    const nameInput = document.getElementById('pp-name-input');
+    const nameChips = document.getElementById('pp-name-chips');
+    const coatGrid = document.getElementById('pp-coat-grid');
+    const hatGrid = document.getElementById('pp-hat-grid');
+    const previewCanvas = document.getElementById('pp-preview-canvas');
+    const previewCtx = previewCanvas.getContext('2d');
+    const previewMeta = document.getElementById('pp-preview-meta');
+    const modalError = document.getElementById('pp-modal-error');
+
+    let draftCat = state.cat;
+    let draftHat = state.hat || 'none';
+
+    function renderModalPreview() {
+        const palette = COATS[draftCat] || COATS.black;
+        const hatObj = HATS[draftHat] || HATS.none;
+        const displayName = (nameInput.value || state.name || 'Mochi').trim().slice(0, 12);
+        drawSpriteTo(previewCtx, previewCanvas, SPRITE_HAPPY, palette, draftHat, false, 0, false);
+        const hatSuffix = draftHat !== 'none' ? ` · ${hatObj.label}` : '';
+        previewMeta.textContent = `${displayName} · ${palette.label}${hatSuffix}`;
+    }
+
+    function syncPickerActive() {
+        coatGrid.querySelectorAll('.pp-coat-option').forEach((btn) => {
+            const active = btn.dataset.coat === draftCat;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-checked', active ? 'true' : 'false');
         });
-        if (result) {
-            state.name = result.name.trim().slice(0, 12);
-            const coatVal = (result.coat || '').trim().toLowerCase();
-            if (COATS[coatVal]) state.cat = coatVal;
-            saveState();
-            renderUI();
-            window.showToast?.(`Saved ${state.name}!`, 'check');
+        hatGrid.querySelectorAll('.pp-hat-option').forEach((btn) => {
+            const active = btn.dataset.hat === draftHat;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+        renderModalPreview();
+    }
+
+    function buildPickerOptions() {
+        // Coat Color Swatches
+        coatGrid.innerHTML = '';
+        COAT_KEYS.forEach((key) => {
+            const coat = COATS[key];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pp-coat-option';
+            btn.dataset.coat = key;
+            btn.setAttribute('role', 'radio');
+            btn.innerHTML = `<span class="pp-coat-dot" style="--coat-fur:${coat.f};--coat-outline:${coat.o}"></span><span>${coat.label}</span>`;
+            btn.addEventListener('click', () => {
+                draftCat = key;
+                window.playChime?.('tick');
+                syncPickerActive();
+            });
+            coatGrid.appendChild(btn);
+        });
+
+        // Pixel Hat Selector Buttons
+        hatGrid.innerHTML = '';
+        HAT_KEYS.forEach((key) => {
+            const hat = HATS[key];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pp-hat-option';
+            btn.dataset.hat = key;
+            btn.setAttribute('role', 'radio');
+
+            if (key === 'none') {
+                const ph = document.createElement('span');
+                ph.className = 'pp-hat-none';
+                ph.textContent = '∅';
+                btn.appendChild(ph);
+            } else {
+                const iconCanvas = document.createElement('canvas');
+                iconCanvas.width = 14;
+                iconCanvas.height = 10;
+                const ictx = iconCanvas.getContext('2d');
+                const rows = hat.grid;
+                const cols = rows[0].length;
+                const ox = Math.floor((14 - cols) / 2);
+                const oy = Math.floor((10 - rows.length) / 2);
+                for (let y = 0; y < rows.length; y++) {
+                    for (let x = 0; x < rows[y].length; x++) {
+                        const ch = rows[y][x];
+                        if (ch === '.') continue;
+                        const col = ch === 's' ? HAT_COLORS.t : HAT_COLORS[ch];
+                        if (!col) continue;
+                        ictx.fillStyle = col;
+                        ictx.fillRect(ox + x, oy + y, 1, 1);
+                    }
+                }
+                btn.appendChild(iconCanvas);
+            }
+
+            const label = document.createElement('span');
+            label.textContent = hat.label;
+            btn.appendChild(label);
+
+            btn.addEventListener('click', () => {
+                draftHat = key;
+                window.playChime?.('tick');
+                syncPickerActive();
+            });
+            hatGrid.appendChild(btn);
+        });
+    }
+
+    function openCustomizeModal() {
+        draftCat = COATS[state.cat] ? state.cat : 'black';
+        draftHat = HATS[state.hat] ? state.hat : 'none';
+        nameInput.value = state.name;
+        modalError.hidden = true;
+        syncPickerActive();
+        modalBackdrop.hidden = false;
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        if (window.lucide) window.lucide.createIcons();
+        window.playChime?.('tick');
+        requestAnimationFrame(() => modalBackdrop.classList.add('open'));
+        setTimeout(() => nameInput.focus(), 60);
+    }
+
+    function closeCustomizeModal() {
+        modalBackdrop.classList.remove('open');
+        setTimeout(() => {
+            modalBackdrop.hidden = true;
+            modalBackdrop.setAttribute('aria-hidden', 'true');
+        }, 180);
+    }
+
+    buildPickerOptions();
+
+    nameBtn.addEventListener('click', openCustomizeModal);
+    modalClose.addEventListener('click', () => {
+        window.playChime?.('tick');
+        closeCustomizeModal();
+    });
+    modalCancel.addEventListener('click', () => {
+        window.playChime?.('tick');
+        closeCustomizeModal();
+    });
+    modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeCustomizeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalBackdrop.hidden) closeCustomizeModal();
+    });
+
+    nameInput.addEventListener('input', () => {
+        if (!modalError.hidden) modalError.hidden = true;
+        renderModalPreview();
+    });
+
+    nameChips.querySelectorAll('button').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            nameInput.value = chip.dataset.name;
+            modalError.hidden = true;
+            window.playChime?.('tick');
+            renderModalPreview();
+        });
+    });
+
+    customForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nextName = nameInput.value.trim().slice(0, 12);
+        if (!nextName) {
+            modalError.textContent = 'Please enter a pet name.';
+            modalError.hidden = false;
+            window.playChime?.('error');
+            nameInput.focus();
+            return;
         }
+        state.name = nextName;
+        state.cat = COATS[draftCat] ? draftCat : 'black';
+        state.hat = HATS[draftHat] ? draftHat : 'none';
+        saveState();
+        renderUI();
+        closeCustomizeModal();
+        window.playChime?.('success');
+        window.showToast?.(`Saved ${state.name}!`, 'check');
     });
 
     dayBtn.addEventListener('click', async () => {
@@ -399,11 +691,14 @@
         if (!ok) return;
         const keepName = state.name;
         const keepCat = state.cat;
+        const keepHat = state.hat;
         state = defaultState();
         state.name = keepName;
         state.cat = keepCat;
+        state.hat = keepHat;
         saveState();
         renderUI();
+        window.playChime?.('reset');
         window.showToast?.('Pet reset to DAY 01', 'rotate-ccw');
     });
 

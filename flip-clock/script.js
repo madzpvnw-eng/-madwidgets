@@ -56,6 +56,7 @@ ampmToggle.addEventListener("click", () => {
     localStorage.setItem("flip-24h", is24Hour);
     ampmToggle.textContent = is24Hour ? "24H" : "12H";
     ampmToggle.classList.toggle("active", is24Hour);
+    window.playChime?.("toggle");
     updateFlipClock();
 });
 
@@ -65,6 +66,7 @@ secToggle.addEventListener("click", () => {
     secToggle.classList.toggle("active", showSeconds);
     secUnit.style.display = showSeconds ? "flex" : "none";
     secDots.style.display = showSeconds ? "block" : "none";
+    window.playChime?.("toggle");
     updateFlipClock();
 });
 

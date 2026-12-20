@@ -330,6 +330,7 @@
                 </span>
             `;
             btn.addEventListener("click", () => {
+                window.playChime?.("tick");
                 selectedDayIdx = i;
                 renderWeather();
             });
@@ -339,7 +340,7 @@
         if (window.lucide) window.lucide.createIcons();
     }
 
-    async function loadWeather(cityQuery) {
+    async function loadWeather(cityQuery, notify = false) {
         shellEl.classList.add("is-loading");
         try {
             const geoRes = await fetch(
@@ -380,12 +381,14 @@
             }, 30000);
 
             renderWeather();
+            if (notify) window.playChime?.("success");
         } catch (err) {
             conditionEl.textContent = "Not found";
             tempEl.textContent = `--°${unit.toUpperCase()}`;
             datetimeEl.textContent = "Try another city";
             heroIconEl.innerHTML = buildWeatherSvg("cloud", "err");
             rainIconEl.innerHTML = buildWeatherSvg("rain", "err_rain");
+            if (notify) window.playChime?.("error");
             if (window.showToast) {
                 window.showToast(`Could not find "${cityQuery}"`, "alert-circle");
             }
@@ -398,6 +401,7 @@
     unitToggleBtn.addEventListener("click", () => {
         unit = unit === "c" ? "f" : "c";
         try { localStorage.setItem(STORAGE_UNIT_KEY, unit); } catch (_) {}
+        window.playChime?.("toggle");
         renderWeather();
         if (window.showToast) {
             window.showToast(`Switched to °${unit.toUpperCase()}`, "thermometer");
@@ -427,7 +431,7 @@
         if (result && result.city && result.city.trim()) {
             currentCity = result.city.trim();
             try { localStorage.setItem(STORAGE_CITY_KEY, currentCity); } catch (_) {}
-            loadWeather(currentCity);
+            loadWeather(currentCity, true);
         }
     });
 

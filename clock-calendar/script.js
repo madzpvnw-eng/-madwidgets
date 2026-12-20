@@ -319,23 +319,27 @@
 
     styleBar.querySelectorAll(".cc-swatch").forEach((sw) => {
         sw.addEventListener("click", () => {
+            window.playChime?.("toggle");
             applyStyle(sw.dataset.style, true);
         });
     });
 
     prevBtn.addEventListener("click", () => {
+        window.playChime?.("tick");
         viewMonth--;
         if (viewMonth < 0) { viewMonth = 11; viewYear--; }
         renderCalendar();
     });
 
     nextBtn.addEventListener("click", () => {
+        window.playChime?.("tick");
         viewMonth++;
         if (viewMonth > 11) { viewMonth = 0; viewYear++; }
         renderCalendar();
     });
 
     monthTitleEl.addEventListener("click", () => {
+        window.playChime?.("check");
         viewYear = today.getFullYear();
         viewMonth = today.getMonth();
         renderCalendar();

@@ -101,6 +101,7 @@ if (form) {
         if (message.length < 5) {
             errorEl.textContent = 'Please write at least 5 characters.';
             errorEl.hidden = false;
+            window.playChime?.('error');
             return;
         }
 
@@ -122,10 +123,12 @@ if (form) {
             });
             if (charCountEl) charCountEl.textContent = '0/1000';
             closeModal();
+            window.playChime?.('success');
             window.showToast?.('Thank you! Your suggestion has been sent.', 'check');
         } catch (err) {
             errorEl.textContent = 'Could not send right now. Please try again.';
             errorEl.hidden = false;
+            window.playChime?.('error');
         } finally {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalLabel;

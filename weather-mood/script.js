@@ -244,7 +244,7 @@
         if (window.lucide) window.lucide.createIcons();
     }
 
-    async function fetchWeather(cityQuery) {
+    async function fetchWeather(cityQuery, notify = false) {
         try {
             condEl.textContent = "Loading...";
             const geoRes = await fetch(
@@ -292,6 +292,7 @@
         } catch (err) {
             condEl.textContent = "City not found";
             tempEl.textContent = "--";
+            if (notify) window.playChime?.("error");
             if (window.showToast) {
                 window.showToast(`Could not find "${cityQuery}"`, "alert-circle");
             }
@@ -300,6 +301,7 @@
 
     // Cycle weather mood preview (Live -> Sunny -> Rain -> Windy -> Cloudy -> Snow -> Fog -> Storm -> Night)
     moodBtn.addEventListener("click", () => {
+        window.playChime?.("tick");
         const nextIdx = (MOOD_CYCLE.indexOf(moodOverride) + 1) % MOOD_CYCLE.length;
         moodOverride = MOOD_CYCLE[nextIdx];
         if (weatherState) {
@@ -314,6 +316,7 @@
     unitBtn.addEventListener("click", () => {
         unit = unit === "c" ? "f" : "c";
         try { localStorage.setItem(STORAGE_UNIT_KEY, unit); } catch (_) {}
+        window.playChime?.("toggle");
         render();
         if (window.showToast) {
             window.showToast(`Switched to °${unit.toUpperCase()}`, "thermometer");
@@ -343,7 +346,7 @@
         if (result && result.city && result.city.trim()) {
             currentCity = result.city.trim();
             try { localStorage.setItem(STORAGE_CITY_KEY, currentCity); } catch (_) {}
-            fetchWeather(currentCity);
+            fetchWeather(currentCity, true);
         }
     });
 

@@ -203,12 +203,17 @@ body:hover .widget-toolbar:focus-within {
     transform: translateY(0);
 }
 
-.toolbar-btn.theme-toggle {
+.toolbar-btn.theme-toggle,
+.toolbar-btn.sound-toggle {
     width: 26px;
     height: 26px;
     padding: 0;
     justify-content: center;
     border-radius: var(--radius-full);
+}
+
+.toolbar-btn.sound-toggle.is-muted {
+    opacity: 0.52;
 }
 
 .toolbar-btn svg {

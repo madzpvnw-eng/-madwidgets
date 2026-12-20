@@ -39,7 +39,7 @@
             <!-- Center Pixel Art Cat Stage -->
             <section class="pp-stage" aria-live="polite">
                 <button type="button" id="pp-cat-btn" class="pp-cat-btn" title="Click to pet!" aria-label="Pet your cat">
-                    <canvas id="pp-canvas" width="32" height="26"></canvas>
+                    <canvas id="pp-canvas" width="32" height="30"></canvas>
                 </button>
                 <div class="pp-fx" id="pp-fx" aria-hidden="true"></div>
                 <div class="pp-mood-text" id="pp-mood-text">HAPPY</div>
@@ -66,6 +66,54 @@
             </footer>
         </article>
     </main>
+
+    <!-- Customize Pet Modal: Name, Coat Color Picker & Hat Selector -->
+    <div id="pp-custom-modal" class="pp-modal-backdrop" hidden aria-hidden="true">
+        <div class="pp-modal" role="dialog" aria-modal="true" aria-labelledby="pp-modal-title">
+            <div class="pp-modal-head">
+                <h2 id="pp-modal-title">Customize Pet</h2>
+                <button type="button" id="pp-modal-close" class="pp-modal-close" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="pp-preview-box">
+                <canvas id="pp-preview-canvas" width="32" height="30" aria-label="Live pet preview"></canvas>
+                <span class="pp-preview-meta" id="pp-preview-meta">Mochi · Black</span>
+            </div>
+
+            <form id="pp-custom-form" class="pp-custom-form">
+                <div class="pp-field">
+                    <label for="pp-name-input">Pet name</label>
+                    <input type="text" id="pp-name-input" maxlength="12" placeholder="e.g. Mochi" autocomplete="off">
+                    <div class="pp-chips" id="pp-name-chips">
+                        <button type="button" data-name="Mochi">Mochi</button>
+                        <button type="button" data-name="Justin">Justin</button>
+                        <button type="button" data-name="Luna">Luna</button>
+                        <button type="button" data-name="Boba">Boba</button>
+                        <button type="button" data-name="Nori">Nori</button>
+                    </div>
+                </div>
+
+                <div class="pp-field">
+                    <span class="pp-field-label">Coat color</span>
+                    <div class="pp-coat-grid" id="pp-coat-grid" role="radiogroup" aria-label="Coat color"></div>
+                </div>
+
+                <div class="pp-field">
+                    <span class="pp-field-label">Hat</span>
+                    <div class="pp-hat-grid" id="pp-hat-grid" role="radiogroup" aria-label="Hat style"></div>
+                </div>
+
+                <p id="pp-modal-error" class="pp-modal-error" hidden></p>
+
+                <div class="pp-modal-actions">
+                    <button type="button" id="pp-modal-cancel" class="mw-btn mw-btn-secondary">Cancel</button>
+                    <button type="submit" class="mw-btn mw-btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script src="script.js"></script>
     <script src="../assets/js/theme.js"></script>

@@ -168,8 +168,8 @@ body {
 }
 
 #pp-canvas {
-    width: 138px;
-    height: 112px;
+    width: 132px;
+    height: 124px;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
     display: block;
@@ -296,6 +296,292 @@ html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) 
     background: rgba(35, 39, 33, 0.84);
 }
 
+/* Customize Pet Modal (Coat Color Picker & Hat Selector) */
+.pp-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.pp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    background: rgba(15, 15, 15, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.pp-modal-backdrop.open {
+    opacity: 1;
+}
+
+.pp-modal {
+    width: min(360px, 100%);
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: "Manrope", sans-serif;
+    transform: translateY(8px) scale(0.985);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pp-modal-backdrop.open .pp-modal {
+    transform: translateY(0) scale(1);
+}
+
+.pp-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pp-modal-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pp-modal-close {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    display: grid;
+    place-items: center;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.pp-modal-close:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.pp-modal-close svg {
+    width: 15px;
+    height: 15px;
+}
+
+.pp-preview-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 12px 9px;
+    border-radius: 14px;
+    background-color: var(--pp-bg);
+    background-image:
+        linear-gradient(to right, var(--pp-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pp-grid) 1px, transparent 1px);
+    background-size: 4px 4px;
+    border: 1px solid var(--pp-border);
+}
+
+#pp-preview-canvas {
+    width: 96px;
+    height: 90px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+.pp-preview-meta {
+    font-family: "Silkscreen", monospace;
+    font-size: 9px;
+    color: var(--pp-ink);
+    letter-spacing: 0.03em;
+    opacity: 0.85;
+}
+
+.pp-custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pp-field label,
+.pp-field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pp-field input {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pp-field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+}
+
+.pp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.pp-chips button {
+    height: 24px;
+    padding: 0 9px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.pp-chips button:hover {
+    color: var(--text);
+    border-color: var(--border-hover);
+    background: var(--hover);
+}
+
+.pp-coat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.pp-coat-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.pp-coat-option:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+}
+
+.pp-coat-option.active {
+    border-color: var(--text);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
+
+.pp-coat-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid var(--coat-outline, #222);
+    background: var(--coat-fur, #333);
+    box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.14);
+}
+
+.pp-hat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.pp-hat-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.pp-hat-option:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+}
+
+.pp-hat-option.active {
+    border-color: var(--text);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
+
+.pp-hat-option canvas {
+    width: 30px;
+    height: 22px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+.pp-hat-none {
+    width: 30px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+    font-family: "Silkscreen", monospace;
+    font-size: 12px;
+}
+
+.pp-modal-error[hidden] {
+    display: none !important;
+}
+
+.pp-modal-error {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--danger);
+}
+
+.pp-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 2px;
+}
+
 @media (max-width: 250px) {
     .pp-card {
         border-radius: 28px;
@@ -305,7 +591,7 @@ html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) 
         font-size: 16px;
     }
     #pp-canvas {
-        width: 112px;
-        height: 92px;
+        width: 108px;
+        height: 101px;
     }
 }

@@ -122,6 +122,7 @@ changeLocBtn.addEventListener("click", async () => {
     currentCity = result.city.trim();
     try { localStorage.setItem(STORAGE_CITY_KEY, currentCity); } catch (_) {}
     fetchPrayerTimes(currentCity);
+    window.playChime?.("success");
     window.showToast?.(`Updated to ${currentCity}`, "map-pin");
 });
 

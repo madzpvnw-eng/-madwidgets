@@ -155,8 +155,10 @@ function renderList() {
                     allItems[idx].adminNote = noteInput.value.trim();
                 }
                 updateStats();
+                window.playChime?.('success');
                 window.showToast?.('Suggestion updated', 'check');
             } catch (err) {
+                window.playChime?.('error');
                 window.showToast?.('Could not update suggestion', 'alert-circle');
             } finally {
                 saveBtn.disabled = false;
@@ -180,8 +182,10 @@ function renderList() {
                 allItems = allItems.filter((x) => x.id !== id);
                 updateStats();
                 renderList();
+                window.playChime?.('reset');
                 window.showToast?.('Suggestion deleted', 'trash-2');
             } catch (err) {
+                window.playChime?.('error');
                 window.showToast?.('Could not delete suggestion', 'alert-circle');
             }
         });
@@ -240,6 +244,7 @@ async function handleSignIn() {
         await signInAdmin();
     } catch (err) {
         console.error('Admin sign-in error:', err);
+        window.playChime?.('error');
         authErrorEl.textContent = formatAuthError(err);
         authErrorEl.hidden = false;
         showView('signin');

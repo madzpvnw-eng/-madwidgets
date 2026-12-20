@@ -107,6 +107,7 @@ searchForm.addEventListener("submit", (e) => {
     const q = cityInput.value.trim();
     if (q) {
         try { localStorage.setItem(WEATHER_CITY_KEY, q); } catch (_) {}
+        window.playChime?.("check");
         getWeather(q);
     }
 });
@@ -115,6 +116,7 @@ cityChips.forEach(chip => {
     chip.addEventListener("click", () => {
         cityInput.value = chip.dataset.city;
         try { localStorage.setItem(WEATHER_CITY_KEY, chip.dataset.city); } catch (_) {}
+        window.playChime?.("tick");
         getWeather(chip.dataset.city);
     });
 });

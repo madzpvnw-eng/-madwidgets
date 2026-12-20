@@ -56,6 +56,7 @@ function renderHabits() {
                 habit.name = result.name.trim();
                 saveHabits();
                 renderHabits();
+                window.playChime?.("success");
             }
         });
 
@@ -72,7 +73,12 @@ function renderHabits() {
             btn.addEventListener("click", () => {
                 habit.checks[dIdx] = !habit.checks[dIdx];
                 saveHabits();
-                window.playChime?.(habit.checks[dIdx] ? "pop" : "tick");
+                const allDone = habits.length > 0 && habits.every(h => h.checks.every(Boolean));
+                if (habit.checks[dIdx] && allDone) {
+                    window.playChime?.("complete");
+                } else {
+                    window.playChime?.(habit.checks[dIdx] ? "check" : "tick");
+                }
                 renderHabits();
             });
 
@@ -110,7 +116,7 @@ addHabitBtn.addEventListener("click", async () => {
         habits.push({ name: result.name.trim(), checks: [false, false, false, false, false, false, false] });
         saveHabits();
         renderHabits();
-        window.playChime?.("pop");
+        window.playChime?.("success");
         window.showToast?.("Habit added!", "check");
     }
 });
@@ -126,7 +132,7 @@ resetWeekBtn.addEventListener("click", async () => {
         habits.forEach(h => h.checks.fill(false));
         saveHabits();
         renderHabits();
-        window.playChime?.("tick");
+        window.playChime?.("reset");
         window.showToast?.("Week reset", "check");
     }
 });
