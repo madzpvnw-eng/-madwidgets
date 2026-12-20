@@ -38,7 +38,8 @@ let cached = null;
 
 async function ensureInit() {
     if (cached) return cached;
-    const res = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
+    const configUrl = new URL('../../firebase-applet-config.json', import.meta.url);
+    const res = await fetch(configUrl, { cache: 'no-store' });
     if (!res.ok) {
         throw new Error('Unable to load Firebase configuration.');
     }
@@ -104,9 +105,12 @@ export async function observeAuth(callback) {
     return onAuthStateChanged(auth, (user) => callback(user));
 }
 
-export async function signInAdmin() {
-    const { auth, googleProvider } = await ensureInit();
-    return signInWithPopup(auth, googleProvider);
+export function signInAdmin() {
+    // Preserve synchronous user gesture whenever Firebase is already initialized
+    if (cached) {
+        return signInWithPopup(cached.auth, cached.googleProvider);
+    }
+    return ensureInit().then(({ auth, googleProvider }) => signInWithPopup(auth, googleProvider));
 }
 
 export async function signOutAdmin() {

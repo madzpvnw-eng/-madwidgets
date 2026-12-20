@@ -203,23 +203,55 @@ async function loadData() {
     }
 }
 
+function formatAuthError(err) {
+    const code = err?.code || '';
+    const host = window.location.hostname || 'this domain';
+    switch (code) {
+        case 'auth/popup-closed-by-user':
+            return 'Sign-in popup was closed before completing login.';
+        case 'auth/cancelled-popup-request':
+            return 'Another sign-in popup was already open. Please try again.';
+        case 'auth/popup-blocked':
+            return 'Popup was blocked by your browser. Allow popups for this site or open this page in a new tab.';
+        case 'auth/unauthorized-domain':
+            return `Domain "${host}" is not authorized in Firebase Auth. Add it in Firebase Console → Authentication → Settings → Authorized domains.`;
+        case 'auth/operation-not-allowed':
+            return 'Google Sign-In is disabled in Firebase Authentication settings.';
+        case 'auth/network-request-failed':
+            return 'Network error while reaching Google Sign-In. Check your connection and try again.';
+        case 'auth/web-storage-unsupported':
+            return 'Browser storage is blocked. Try opening this page in a regular tab instead of an embedded frame.';
+        default:
+            return code
+                ? `Unable to sign in (${code}). Please try again.`
+                : `Unable to sign in right now (${err?.message || 'unknown error'}).`;
+    }
+}
+
+let isSigningIn = false;
+
 async function handleSignIn() {
+    if (isSigningIn) return;
+    isSigningIn = true;
     authErrorEl.hidden = true;
+    googleBtn.disabled = true;
+    switchBtn.disabled = true;
     try {
         await signInAdmin();
     } catch (err) {
-        authErrorEl.textContent = err?.code === 'auth/popup-closed-by-user'
-            ? 'Sign-in popup was closed.'
-            : 'Unable to sign in right now. Please try again.';
+        console.error('Admin sign-in error:', err);
+        authErrorEl.textContent = formatAuthError(err);
         authErrorEl.hidden = false;
+        showView('signin');
+    } finally {
+        isSigningIn = false;
+        googleBtn.disabled = false;
+        switchBtn.disabled = false;
     }
 }
 
 googleBtn.addEventListener('click', handleSignIn);
-switchBtn.addEventListener('click', async () => {
-    await signOutAdmin().catch(() => {});
-    handleSignIn();
-});
+switchBtn.addEventListener('click', handleSignIn);
 signoutBtn.addEventListener('click', () => signOutAdmin().catch(() => {}));
 refreshBtn.addEventListener('click', loadData);
 
