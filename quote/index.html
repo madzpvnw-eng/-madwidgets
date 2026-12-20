@@ -6,7 +6,7 @@
     <title>Daily Quote — Notion Widget</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="../assets/css/theme.css">
     <link rel="stylesheet" href="style.css">
@@ -17,6 +17,12 @@
             <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
         </div>
         <div class="widget-toolbar-right">
+            <div class="toolbar-swatches qn-swatches" role="group" aria-label="Note paper style">
+                <button type="button" class="qn-sw" data-note="cream" style="--sw:#F6F3EB;--sw-ink:#1D6A43" title="Cream Folder" aria-label="Cream Folder"></button>
+                <button type="button" class="qn-sw" data-note="yellow" style="--sw:#F6EF91;--sw-ink:#2B2B26" title="Butter Yellow Memo" aria-label="Butter Yellow Memo"></button>
+                <button type="button" class="qn-sw" data-note="blue" style="--sw:#C9DEE8;--sw-ink:#19324A" title="Powder Blue Memo" aria-label="Powder Blue Memo"></button>
+                <button type="button" class="qn-sw" data-note="amber" style="--sw:#EAB145;--sw-ink:#2B2118" title="Amber Folder" aria-label="Amber Folder"></button>
+            </div>
             <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
                 <i data-lucide="share-2"></i>
                 <span class="label-text">Copy Embed</span>
@@ -25,30 +31,75 @@
         </div>
     </div>
 
-    <main class="quote-container">
-        <div class="quote-card">
-            <div class="quote-header">
-                <div class="quote-tag">
-                    <i data-lucide="quote"></i>
-                    <span id="quote-category">INSPIRATION</span>
+    <main class="qn-stage">
+        <article class="qn-note" id="qn-note" data-note="cream" data-layout="folder" aria-label="Daily Quote sticky note">
+            <!-- Subtle paper grain overlay -->
+            <div class="qn-grain" aria-hidden="true"></div>
+            <!-- Realistic top-right paper curl (shown on blue memo note) -->
+            <div class="qn-curl" aria-hidden="true"></div>
+
+            <!-- FOLDER VARIANT HEADER & SVG OUTLINE (cream / amber) -->
+            <div class="qn-folder-chrome" aria-hidden="true">
+                <svg class="qn-folder-svg" viewBox="0 0 320 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Main outer folder silhouette -->
+                    <path d="M 22 44 L 204 44 L 214 31 L 270 31 L 280 44 L 298 44 L 298 258 L 22 258 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                    <!-- Stacked back folder tabs at bottom -->
+                    <path d="M 22 232 L 42 232 L 50 220 L 98 220 L 106 232 L 298 232" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M 22 242 L 104 242 L 114 228 L 166 228 L 176 242 L 298 242" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M 22 250 L 108 250 L 117 237 L 171 237 L 180 250 L 298 250" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <!-- Front folder pocket box -->
+                    <path d="M 20 258 L 300 258 L 296 292 L 24 292 Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                    <line x1="21" y1="268" x2="299" y2="268" stroke="currentColor" stroke-width="1.15"/>
+                </svg>
+                <span class="qn-folder-label">MY REMINDER TO...</span>
+            </div>
+
+            <!-- MEMO VARIANT HEADER (yellow / blue) -->
+            <header class="qn-memo-head">
+                <div class="qn-memo-top">
+                    <div class="qn-date-block">
+                        <span class="qn-memo-label">DATE:</span>
+                        <span class="qn-date-val" id="qn-date-val"></span>
+                    </div>
+                    <div class="qn-week-strip" id="qn-week-strip" aria-label="Day of week"></div>
                 </div>
-                <div class="quote-controls">
-                    <button id="copy-quote-btn" class="icon-btn" title="Copy quote text" aria-label="Copy quote">
-                        <i data-lucide="copy"></i>
-                    </button>
-                    <button id="new-quote" class="icon-btn" title="Get new quote" aria-label="New quote">
-                        <i data-lucide="shuffle"></i>
-                    </button>
+                <div class="qn-memo-rule" aria-hidden="true"></div>
+                <span class="qn-memo-label qn-note-lbl">NOTE:</span>
+            </header>
+
+            <!-- Quote body -->
+            <div class="qn-body" id="quote-box">
+                <p id="quote" class="qn-text">“Success is the sum of small efforts repeated day after day.”</p>
+                <div class="qn-meta">
+                    <span id="author" class="qn-author">— Robert Collier</span>
+                    <span id="quote-category" class="qn-cat">HABIT</span>
                 </div>
             </div>
 
-            <div class="quote-content" id="quote-box">
-                <p id="quote" class="quote-text">“Success is the sum of small efforts repeated day after day.”</p>
-                <div class="quote-footer">
-                    <span id="author" class="quote-author">— Robert Collier</span>
-                </div>
+            <!-- Folder "SAVE THIS" interactive tab (copies quote) -->
+            <button type="button" id="save-tab-btn" class="qn-save-tab" title="Copy quote to clipboard">
+                <span id="save-tab-label">SAVE THIS</span>
+            </button>
+
+            <!-- Memo bottom copy button (yellow / blue) -->
+            <div class="qn-memo-foot">
+                <button type="button" id="copy-quote-btn" class="qn-action-btn" title="Copy quote" aria-label="Copy quote">
+                    <i data-lucide="copy"></i>
+                    <span>Copy</span>
+                </button>
+                <button type="button" id="memo-new-btn" class="qn-action-btn" title="Next quote" aria-label="Next quote">
+                    <i data-lucide="shuffle"></i>
+                    <span>Next</span>
+                </button>
             </div>
-        </div>
+
+            <!-- Subtle hover shuffle control for folder layout -->
+            <div class="qn-controls">
+                <button type="button" id="new-quote" class="qn-shuffle-btn" title="New quote" aria-label="New quote">
+                    <i data-lucide="shuffle"></i>
+                </button>
+            </div>
+        </article>
     </main>
 
     <script src="script.js"></script>

@@ -29,7 +29,7 @@ service cloud.firestore {
     }
 
     function isValidCategory(val) {
-      return val is string && val in ['widget-idea', 'bug', 'design', 'other'];
+      return val is string && val in ['widget-idea', 'quote', 'bug', 'design', 'other'];
     }
 
     function isValidStatus(val) {
@@ -58,14 +58,44 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
+    function isValidQuoteCreate(data) {
+      return data.keys().hasAll(['text', 'author', 'category', 'active', 'createdAt'])
+        && data.keys().hasOnly(['text', 'author', 'category', 'active', 'createdAt'])
+        && data.text is string && data.text.size() >= 3 && data.text.size() <= 280
+        && data.author is string && data.author.size() <= 80
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 30
+        && data.active is bool
+        && data.createdAt == request.time;
+    }
+
+    function isValidQuoteUpdate(data) {
+      return data.keys().hasAll(['text', 'author', 'category', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['text', 'author', 'category', 'active', 'createdAt', 'updatedAt'])
+        && data.text is string && data.text.size() >= 3 && data.text.size() <= 280
+        && data.author is string && data.author.size() <= 80
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 30
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidWidgetConfig(data) {
+      return data.keys().hasAll(['disabledSlugs', 'updatedAt'])
+        && data.keys().hasOnly(['disabledSlugs', 'updatedAt'])
+        && data.disabledSlugs is list
+        && data.disabledSlugs.size() <= 60
+        && (data.disabledSlugs.size() == 0 || data.disabledSlugs[0] is string)
+        && data.updatedAt == request.time;
+    }
+
     match /suggestions/{suggestionId} {
       // Admin-only single-document read
       allow get: if isValidId(suggestionId) && isAdmin();
 
-      // Admin-only collection listing (no client delegation)
+      // Admin-only collection listing
       allow list: if isAdmin();
 
-      // Public suggestion submission (no login required for visitors/Notion embeds)
+      // Public suggestion & quote submission (no login required)
       allow create: if isValidId(suggestionId) && isValidSuggestionCreate(incoming());
 
       // Admin-only triage updates; immutable sender fields protected
@@ -79,6 +109,49 @@ service cloud.firestore {
 
       // Admin-only deletion
       allow delete: if isAdmin() && isValidId(suggestionId);
+    }
+
+    match /quotes/{quoteId} {
+      // Public read of active quotes; admin can read all
+      allow get: if isValidId(quoteId) && (existing().active == true || isAdmin());
+
+      // Public list restricted to active quotes only; admin can list all
+      allow list: if existing().active == true || isAdmin();
+
+      // Admin-only creation
+      allow create: if isAdmin()
+        && isValidId(quoteId)
+        && isValidQuoteCreate(incoming());
+
+      // Admin-only update; immutable createdAt protected
+      allow update: if isAdmin()
+        && isValidId(quoteId)
+        && isValidQuoteUpdate(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['text', 'author', 'category', 'active', 'updatedAt'])
+        && incoming().createdAt == existing().createdAt;
+
+      // Admin-only deletion
+      allow delete: if isAdmin() && isValidId(quoteId);
+    }
+
+    match /siteConfig/{configId} {
+      // Single public config document storing disabled widget slugs (no PII, no list)
+      allow get: if isValidId(configId) && configId == 'widgets';
+      allow list: if false;
+
+      // Admin-only create/update on exact widgets config doc
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && configId == 'widgets'
+        && isValidWidgetConfig(incoming());
+
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && configId == 'widgets'
+        && isValidWidgetConfig(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['disabledSlugs', 'updatedAt']);
+
+      allow delete: if false;
     }
   }
 }

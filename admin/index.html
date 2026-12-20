@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Admin Inbox — MadWidgets</title>
+    <title>Admin Console — MadWidgets</title>
     <link rel="icon" type="image/png" href="../assets/img/logo.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,8 +43,8 @@
             <section id="adm-signin" class="adm-gate" hidden>
                 <div class="adm-gate-card">
                     <div class="adm-gate-icon"><i data-lucide="lock"></i></div>
-                    <h1>Private Suggestion Inbox</h1>
-                    <p>Sign in with your authorized Google account to read and triage suggestions submitted from MadWidgets.</p>
+                    <h1>Private Admin Console</h1>
+                    <p>Sign in with your authorized Google account to manage suggestions, Daily Quote entries, and widget visibility.</p>
                     <button type="button" id="adm-google-btn" class="mw-btn mw-btn-primary adm-google-btn">
                         <i data-lucide="shield-check"></i>
                         <span>Continue with Google</span>
@@ -59,7 +59,7 @@
                 <div class="adm-gate-card">
                     <div class="adm-gate-icon is-danger"><i data-lucide="shield-alert"></i></div>
                     <h1>Access Restricted</h1>
-                    <p id="adm-denied-msg">This Google account does not have permission to open the suggestion inbox.</p>
+                    <p id="adm-denied-msg">This Google account does not have permission to open the admin console.</p>
                     <div class="adm-denied-actions">
                         <button type="button" id="adm-switch-btn" class="mw-btn mw-btn-primary">Switch account</button>
                         <a href="../index.html" class="mw-btn mw-btn-secondary">Back home</a>
@@ -71,7 +71,7 @@
             <section id="adm-dashboard" class="adm-dashboard" hidden>
                 <div class="adm-top">
                     <div>
-                        <h1>Suggestion Box</h1>
+                        <h1>Admin Console</h1>
                         <p id="adm-account-label">Signed in as admin</p>
                     </div>
                     <button type="button" id="adm-refresh-btn" class="mw-btn mw-btn-secondary">
@@ -80,50 +80,113 @@
                     </button>
                 </div>
 
-                <!-- Summary Stats -->
-                <div class="adm-stats">
-                    <div class="adm-stat"><span>Total</span><strong id="stat-total" data-tabular>0</strong></div>
-                    <div class="adm-stat is-new"><span>New</span><strong id="stat-new" data-tabular>0</strong></div>
-                    <div class="adm-stat is-planned"><span>Planned</span><strong id="stat-planned" data-tabular>0</strong></div>
-                    <div class="adm-stat is-done"><span>Done</span><strong id="stat-done" data-tabular>0</strong></div>
-                </div>
+                <!-- Primary Console Tabs -->
+                <nav class="adm-main-tabs" id="adm-main-tabs" aria-label="Admin sections">
+                    <button type="button" data-section="suggestions" class="active">
+                        <i data-lucide="inbox"></i>
+                        <span>Suggestions</span>
+                    </button>
+                    <button type="button" data-section="quotes">
+                        <i data-lucide="quote"></i>
+                        <span>Quotes</span>
+                    </button>
+                    <button type="button" data-section="widgets">
+                        <i data-lucide="layout-grid"></i>
+                        <span>Widgets</span>
+                    </button>
+                </nav>
 
-                <!-- Filters & Search -->
-                <div class="adm-toolbar">
-                    <div class="adm-tabs" id="adm-status-tabs">
-                        <button type="button" data-status="all" class="active">All</button>
-                        <button type="button" data-status="new">New</button>
-                        <button type="button" data-status="reviewed">Reviewed</button>
-                        <button type="button" data-status="planned">Planned</button>
-                        <button type="button" data-status="done">Done</button>
+                <!-- SECTION 1: SUGGESTIONS -->
+                <div id="sec-suggestions" class="adm-section">
+                    <div class="adm-stats">
+                        <div class="adm-stat"><span>Total</span><strong id="stat-total" data-tabular>0</strong></div>
+                        <div class="adm-stat is-new"><span>New</span><strong id="stat-new" data-tabular>0</strong></div>
+                        <div class="adm-stat is-planned"><span>Planned</span><strong id="stat-planned" data-tabular>0</strong></div>
+                        <div class="adm-stat is-done"><span>Done</span><strong id="stat-done" data-tabular>0</strong></div>
                     </div>
-                    <div class="adm-filters-right">
-                        <select id="adm-cat-filter" aria-label="Filter by category">
-                            <option value="all">All categories</option>
-                            <option value="widget-idea">Widget idea</option>
-                            <option value="bug">Bug report</option>
-                            <option value="design">Design</option>
-                            <option value="other">Other</option>
-                        </select>
-                        <div class="adm-search">
-                            <i data-lucide="search"></i>
-                            <input type="search" id="adm-search-input" placeholder="Search suggestions...">
+
+                    <div class="adm-toolbar">
+                        <div class="adm-tabs" id="adm-status-tabs">
+                            <button type="button" data-status="all" class="active">All</button>
+                            <button type="button" data-status="new">New</button>
+                            <button type="button" data-status="reviewed">Reviewed</button>
+                            <button type="button" data-status="planned">Planned</button>
+                            <button type="button" data-status="done">Done</button>
+                        </div>
+                        <div class="adm-filters-right">
+                            <select id="adm-cat-filter" aria-label="Filter by category">
+                                <option value="all">All categories</option>
+                                <option value="widget-idea">Widget idea</option>
+                                <option value="quote">Quote</option>
+                                <option value="bug">Bug report</option>
+                                <option value="design">Design</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="adm-search">
+                                <i data-lucide="search"></i>
+                                <input type="search" id="adm-search-input" placeholder="Search suggestions...">
+                            </div>
                         </div>
                     </div>
+
+                    <div id="adm-list" class="adm-list"></div>
+
+                    <div id="adm-empty" class="adm-empty" hidden>
+                        <i data-lucide="inbox"></i>
+                        <strong>No suggestions found</strong>
+                        <span>New submissions will appear here when you refresh.</span>
+                    </div>
                 </div>
 
-                <div id="adm-list" class="adm-list"></div>
+                <!-- SECTION 2: QUOTES MANAGER -->
+                <div id="sec-quotes" class="adm-section" hidden>
+                    <form id="adm-quote-form" class="adm-item adm-quote-form">
+                        <div class="adm-item-head">
+                            <strong>Add Quote to Daily Quote Widget</strong>
+                            <span id="adm-q-source-tag" class="adm-cat-badge" data-cat="quote" hidden>From Suggestion</span>
+                        </div>
+                        <textarea id="adm-q-text" class="adm-textarea" rows="2" maxlength="280" placeholder="Write the quote text (without outer quotes)..." required></textarea>
+                        <div class="adm-quote-fields">
+                            <input type="text" id="adm-q-author" class="adm-note-input" maxlength="80" placeholder="Author (e.g. James Clear)">
+                            <input type="text" id="adm-q-cat" class="adm-note-input" maxlength="30" placeholder="Tag (e.g. FOCUS)" value="INSPIRE">
+                            <button type="submit" id="adm-q-submit" class="mw-btn mw-btn-primary">
+                                <i data-lucide="plus"></i>
+                                <span>Publish Quote</span>
+                            </button>
+                        </div>
+                        <p id="adm-q-error" class="adm-error" hidden></p>
+                    </form>
 
-                <div id="adm-empty" class="adm-empty" hidden>
-                    <i data-lucide="inbox"></i>
-                    <strong>No suggestions found</strong>
-                    <span>New submissions will appear here automatically when you refresh.</span>
+                    <div class="adm-toolbar">
+                        <span class="adm-sub-info" id="adm-q-count">0 custom quotes published (merged with 15 built-in quotes)</span>
+                    </div>
+
+                    <div id="adm-quotes-list" class="adm-list"></div>
+
+                    <div id="adm-quotes-empty" class="adm-empty" hidden>
+                        <i data-lucide="quote"></i>
+                        <strong>No custom quotes yet</strong>
+                        <span>Add one above or click “Add to Quotes” on a visitor’s quote suggestion.</span>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: WIDGET VISIBILITY -->
+                <div id="sec-widgets" class="adm-section" hidden>
+                    <div class="adm-toolbar">
+                        <span class="adm-sub-info" id="adm-w-count">All widgets active</span>
+                        <div class="adm-search">
+                            <i data-lucide="search"></i>
+                            <input type="search" id="adm-w-search" placeholder="Search widgets...">
+                        </div>
+                    </div>
+                    <div id="adm-widgets-grid" class="adm-widgets-grid"></div>
                 </div>
             </section>
         </main>
     </div>
 
     <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/widgets.js"></script>
     <script type="module" src="script.js"></script>
 </body>
 </html>

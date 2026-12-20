@@ -11,18 +11,21 @@ import {
     collection,
     doc,
     addDoc,
+    setDoc,
+    getDoc,
     getDocs,
     getDocFromServer,
     updateDoc,
     deleteDoc,
     query,
+    where,
     orderBy,
     limit,
     serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
 export const ADMIN_EMAIL = 'madzpvnw@gmail.com';
-export const ALLOWED_CATEGORIES = ['widget-idea', 'bug', 'design', 'other'];
+export const ALLOWED_CATEGORIES = ['widget-idea', 'quote', 'bug', 'design', 'other'];
 export const ALLOWED_STATUSES = ['new', 'reviewed', 'planned', 'done'];
 
 export const OperationType = Object.freeze({
@@ -53,7 +56,6 @@ async function ensureInit() {
 
     cached = { app, db, auth, googleProvider, cfg };
 
-    // Startup connection check (canonical pattern)
     if (typeof window !== 'undefined') {
         testConnection(db);
     }
@@ -118,6 +120,9 @@ export async function signOutAdmin() {
     return signOut(auth);
 }
 
+// ==========================================
+// SUGGESTIONS
+// ==========================================
 export async function submitSuggestion({ name = '', category = 'widget-idea', message = '' }) {
     const { db, auth } = await ensureInit();
 
@@ -196,5 +201,152 @@ export async function deleteSuggestionById(id) {
         await deleteDoc(doc(db, 'suggestions', id));
     } catch (error) {
         handleFirestoreError(error, OperationType.DELETE, path, auth);
+    }
+}
+
+// ==========================================
+// CURATED QUOTES (Public read active / Admin CRUD)
+// ==========================================
+export async function fetchActiveQuotes(maxItems = 100) {
+    const { db, auth } = await ensureInit();
+    const path = 'quotes';
+    try {
+        const q = query(
+            collection(db, path),
+            where('active', '==', true),
+            limit(Math.min(150, Math.max(1, maxItems)))
+        );
+        const snap = await getDocs(q);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch (error) {
+        console.warn('Could not load custom quotes:', error?.message || error);
+        return [];
+    }
+}
+
+export async function fetchAllQuotes(maxItems = 150) {
+    const { db, auth } = await ensureInit();
+    if (!isVerifiedAdmin(auth.currentUser)) {
+        throw new Error('Admin access required.');
+    }
+    const path = 'quotes';
+    try {
+        const q = query(
+            collection(db, path),
+            orderBy('createdAt', 'desc'),
+            limit(Math.min(200, Math.max(1, maxItems)))
+        );
+        const snap = await getDocs(q);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch (error) {
+        handleFirestoreError(error, OperationType.LIST, path, auth);
+    }
+}
+
+export async function createQuote({ text = '', author = 'Anonymous', category = 'INSPIRE', active = true }) {
+    const { db, auth } = await ensureInit();
+    if (!isVerifiedAdmin(auth.currentUser)) {
+        throw new Error('Admin access required.');
+    }
+    const cleanText = String(text || '').replace(/^[“”"']+|[“”"']+$/g, '').trim().slice(0, 280);
+    if (cleanText.length < 3) {
+        throw new Error('Quote text must be at least 3 characters.');
+    }
+    const cleanAuthor = String(author || 'Anonymous').trim().slice(0, 80) || 'Anonymous';
+    const cleanCategory = String(category || 'INSPIRE').trim().toUpperCase().slice(0, 30) || 'INSPIRE';
+
+    const path = 'quotes';
+    try {
+        const ref = await addDoc(collection(db, path), {
+            text: cleanText,
+            author: cleanAuthor,
+            category: cleanCategory,
+            active: Boolean(active),
+            createdAt: serverTimestamp()
+        });
+        return ref.id;
+    } catch (error) {
+        handleFirestoreError(error, OperationType.CREATE, path, auth);
+    }
+}
+
+export async function updateQuote(id, { text, author, category, active }) {
+    const { db, auth } = await ensureInit();
+    if (!isVerifiedAdmin(auth.currentUser)) {
+        throw new Error('Admin access required.');
+    }
+    const cleanText = String(text || '').replace(/^[“”"']+|[“”"']+$/g, '').trim().slice(0, 280);
+    if (cleanText.length < 3) {
+        throw new Error('Quote text must be at least 3 characters.');
+    }
+    const cleanAuthor = String(author || 'Anonymous').trim().slice(0, 80) || 'Anonymous';
+    const cleanCategory = String(category || 'INSPIRE').trim().toUpperCase().slice(0, 30) || 'INSPIRE';
+
+    const path = `quotes/${id}`;
+    try {
+        await updateDoc(doc(db, 'quotes', id), {
+            text: cleanText,
+            author: cleanAuthor,
+            category: cleanCategory,
+            active: Boolean(active),
+            updatedAt: serverTimestamp()
+        });
+    } catch (error) {
+        handleFirestoreError(error, OperationType.UPDATE, path, auth);
+    }
+}
+
+export async function deleteQuoteById(id) {
+    const { db, auth } = await ensureInit();
+    if (!isVerifiedAdmin(auth.currentUser)) {
+        throw new Error('Admin access required.');
+    }
+    const path = `quotes/${id}`;
+    try {
+        await deleteDoc(doc(db, 'quotes', id));
+    } catch (error) {
+        handleFirestoreError(error, OperationType.DELETE, path, auth);
+    }
+}
+
+// ==========================================
+// WIDGET VISIBILITY CONFIG (Single doc: siteConfig/widgets)
+// ==========================================
+export async function getDisabledWidgets() {
+    const { db } = await ensureInit();
+    try {
+        const snap = await getDoc(doc(db, 'siteConfig', 'widgets'));
+        if (!snap.exists()) return [];
+        const data = snap.data();
+        if (!Array.isArray(data?.disabledSlugs)) return [];
+        return data.disabledSlugs.filter((s) => typeof s === 'string' && s.trim().length > 0).slice(0, 60);
+    } catch (error) {
+        console.warn('Could not load widget visibility config:', error?.message || error);
+        return [];
+    }
+}
+
+export async function saveDisabledWidgets(disabledSlugs = []) {
+    const { db, auth } = await ensureInit();
+    if (!isVerifiedAdmin(auth.currentUser)) {
+        throw new Error('Admin access required.');
+    }
+    const cleanList = Array.from(
+        new Set(
+            disabledSlugs
+                .map((s) => String(s || '').trim())
+                .filter((s) => s.length > 0 && s.length <= 64)
+        )
+    ).slice(0, 60);
+
+    const path = 'siteConfig/widgets';
+    try {
+        await setDoc(doc(db, 'siteConfig', 'widgets'), {
+            disabledSlugs: cleanList,
+            updatedAt: serverTimestamp()
+        });
+        return cleanList;
+    } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, path, auth);
     }
 }

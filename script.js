@@ -3,6 +3,35 @@ const searchInput = document.getElementById("widget-search");
 const count = document.getElementById("widget-count");
 const emptyState = document.getElementById("empty-state");
 let activeCategory = "all";
+const DISABLED_CACHE_KEY = "madwidgets-disabled-v1";
+let disabledWidgetSlugs = new Set();
+try {
+    const rawDisabled = sessionStorage.getItem(DISABLED_CACHE_KEY);
+    if (rawDisabled) {
+        const parsed = JSON.parse(rawDisabled);
+        if (Array.isArray(parsed)) {
+            disabledWidgetSlugs = new Set(parsed.filter((s) => typeof s === "string"));
+        }
+    }
+} catch (_) {}
+
+function updateTotalHeroBadge() {
+    const enabledTotal = widgets.filter((w) => !disabledWidgetSlugs.has(getWidgetSlug(w))).length;
+    const badgeEl = document.querySelector(".hero-badge");
+    if (badgeEl) {
+        badgeEl.innerHTML = `<i></i> ${enabledTotal} Aesthetic Notion Widget${enabledTotal === 1 ? "" : "s"} · Live & Embeddable`;
+    }
+}
+
+window.setDisabledWidgets = function (slugs) {
+    const list = Array.isArray(slugs) ? slugs.filter((s) => typeof s === "string") : [];
+    disabledWidgetSlugs = new Set(list);
+    try {
+        sessionStorage.setItem(DISABLED_CACHE_KEY, JSON.stringify(list));
+    } catch (_) {}
+    updateTotalHeroBadge();
+    renderWidgets();
+};
 
 function refreshIcons() {
     if (window.lucide && typeof window.lucide.createIcons === "function") {
@@ -165,7 +194,17 @@ function previewMarkup(widget) {
                 </div>
             </div>`;
         case "quote":
-            return `<div class="preview-quote">“Make it simple, but significant.”<small>— Don Draper</small></div>`;
+            return `<div class="preview-quote">
+                <svg class="pq-folder" viewBox="0 0 140 136" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M 10 22 L 86 22 L 91 15 L 118 15 L 123 22 L 130 22 L 130 112 L 10 112 Z" fill="none" stroke="#1D6A43" stroke-width="1"/>
+                    <path d="M 10 102 L 42 102 L 47 96 L 72 96 L 77 102 L 130 102" fill="none" stroke="#1D6A43" stroke-width="0.9"/>
+                    <path d="M 9 112 L 131 112 L 129 126 L 11 126 Z" fill="none" stroke="#1D6A43" stroke-width="1"/>
+                </svg>
+                <span class="pq-lbl">MY REMINDER TO...</span>
+                <p>“Make it simple, but significant.”</p>
+                <small>— Don Draper</small>
+                <b class="pq-tab">SAVE THIS</b>
+            </div>`;
         case "world":
             return `<div class="preview-world"><div><strong>Jakarta</strong><span>${timeStr}</span></div><div><strong>Tokyo</strong><span>+2h</span></div><div><strong>London</strong><span>-7h</span></div></div>`;
         case "day":
@@ -180,6 +219,12 @@ function previewMarkup(widget) {
             return `<div class="preview-words"><strong>342</strong><span>words · 1.4 min read</span></div>`;
         case "case":
             return `<div class="preview-case"><b>Title Case</b><span>camelCase · snake_case</span></div>`;
+        case "translator":
+            return `<div class="preview-translator">
+                <i class="ptr-glow"></i>
+                <div class="ptr-pair"><span>ID</span><b>⇄</b><span>EN</span></div>
+                <div class="ptr-box"><small>Halo dunia</small><strong>Hello world</strong></div>
+            </div>`;
         case "age":
             return `<div class="preview-age"><strong>22 yrs</strong><span>8,036 days on Earth</span></div>`;
         case "date":
@@ -250,10 +295,12 @@ function createCard(widget) {
 function renderWidgets() {
     const query = searchInput.value.trim().toLowerCase();
     const filtered = widgets.filter((widget) => {
+        if (disabledWidgetSlugs.has(getWidgetSlug(widget))) return false;
         const categoryMatch = activeCategory === "all" || widget.category === activeCategory;
         const queryMatch = !query || `${widget.title} ${widget.description} ${widget.label}`.toLowerCase().includes(query);
         return categoryMatch && queryMatch;
     });
+    updateTotalHeroBadge();
 
     grid.innerHTML = filtered.map(createCard).join("");
     count.textContent = `${filtered.length} widget${filtered.length === 1 ? "" : "s"}`;
@@ -373,6 +420,14 @@ const WIDGET_OPTION_SCHEMAS = {
     "streak-tracker": [
         { key: "habit", label: "Habit name", type: "text", placeholder: "e.g. Deep Work", default: "" }
     ],
+    "quote": [
+        { key: "note", label: "Paper style", type: "select", options: [
+            { v: "cream", t: "Cream Folder" },
+            { v: "yellow", t: "Butter Yellow Memo" },
+            { v: "blue", t: "Powder Blue Memo" },
+            { v: "amber", t: "Amber Folder" }
+        ], default: "cream" }
+    ],
     "day-calendar": [
         { key: "date", label: "Custom date (optional)", type: "date", default: "" },
         { key: "note", label: "Bottom caption", type: "text", placeholder: "e.g. Focus on what matters", default: "" }
@@ -437,6 +492,78 @@ const WIDGET_OPTION_SCHEMAS = {
             { v: "dark", t: "Dark LCD" },
             { v: "auto", t: "Auto" }
         ], default: "sage" }
+    ],
+    "translator": [
+        { key: "from", label: "Source language", type: "select", options: [
+            { v: "autodetect", t: "Auto Detect" },
+            { v: "id", t: "Indonesian" },
+            { v: "en", t: "English" },
+            { v: "ja", t: "Japanese" },
+            { v: "ko", t: "Korean" },
+            { v: "zh-CN", t: "Chinese (Simplified)" },
+            { v: "zh-TW", t: "Chinese (Traditional)" },
+            { v: "ar", t: "Arabic" },
+            { v: "ms", t: "Malay" },
+            { v: "su", t: "Sundanese" },
+            { v: "th", t: "Thai" },
+            { v: "vi", t: "Vietnamese" },
+            { v: "tl", t: "Filipino" },
+            { v: "hi", t: "Hindi" },
+            { v: "fa", t: "Persian" },
+            { v: "tr", t: "Turkish" },
+            { v: "fr", t: "French" },
+            { v: "de", t: "German" },
+            { v: "es", t: "Spanish" },
+            { v: "it", t: "Italian" },
+            { v: "pt", t: "Portuguese" },
+            { v: "nl", t: "Dutch" },
+            { v: "ru", t: "Russian" },
+            { v: "sv", t: "Swedish" },
+            { v: "pl", t: "Polish" },
+            { v: "el", t: "Greek" },
+            { v: "he", t: "Hebrew" },
+            { v: "la", t: "Latin" }
+        ], default: "id" },
+        { key: "to", label: "Target language", type: "select", options: [
+            { v: "en", t: "English" },
+            { v: "id", t: "Indonesian" },
+            { v: "ja", t: "Japanese" },
+            { v: "ko", t: "Korean" },
+            { v: "zh-CN", t: "Chinese (Simplified)" },
+            { v: "zh-TW", t: "Chinese (Traditional)" },
+            { v: "ar", t: "Arabic" },
+            { v: "ms", t: "Malay" },
+            { v: "su", t: "Sundanese" },
+            { v: "th", t: "Thai" },
+            { v: "vi", t: "Vietnamese" },
+            { v: "tl", t: "Filipino" },
+            { v: "hi", t: "Hindi" },
+            { v: "fa", t: "Persian" },
+            { v: "tr", t: "Turkish" },
+            { v: "fr", t: "French" },
+            { v: "de", t: "German" },
+            { v: "es", t: "Spanish" },
+            { v: "it", t: "Italian" },
+            { v: "pt", t: "Portuguese" },
+            { v: "nl", t: "Dutch" },
+            { v: "ru", t: "Russian" },
+            { v: "sv", t: "Swedish" },
+            { v: "pl", t: "Polish" },
+            { v: "el", t: "Greek" },
+            { v: "he", t: "Hebrew" },
+            { v: "la", t: "Latin" }
+        ], default: "en" },
+        { key: "style", label: "Card style", type: "select", options: [
+            { v: "glass", t: "Aura Glass" },
+            { v: "minimal", t: "Minimal" }
+        ], default: "glass" },
+        { key: "aura", label: "Aura palette", type: "select", options: [
+            { v: "sunset", t: "Sunset" },
+            { v: "ocean", t: "Ocean" },
+            { v: "sage", t: "Sage" },
+            { v: "twilight", t: "Twilight" },
+            { v: "mono", t: "Mono" }
+        ], default: "sunset" }
     ]
 };
 

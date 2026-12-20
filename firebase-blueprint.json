@@ -2,7 +2,7 @@
   "entities": {
     "Suggestion": {
       "title": "Suggestion",
-      "description": "Public feedback or widget request submitted by visitors and reviewed privately by the admin.",
+      "description": "Public feedback, widget request, or quote submission sent by visitors and reviewed privately by the admin.",
       "type": "object",
       "properties": {
         "name": {
@@ -12,14 +12,14 @@
         },
         "category": {
           "type": "string",
-          "enum": ["widget-idea", "bug", "design", "other"],
+          "enum": ["widget-idea", "quote", "bug", "design", "other"],
           "description": "Feedback category."
         },
         "message": {
           "type": "string",
           "minLength": 5,
           "maxLength": 1000,
-          "description": "Suggestion message text."
+          "description": "Suggestion message or proposed quote text."
         },
         "status": {
           "type": "string",
@@ -43,12 +43,75 @@
         }
       },
       "required": ["category", "message", "status", "createdAt"]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Curated daily quote added by the admin and displayed publicly inside the Daily Quote widget.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 280,
+          "description": "Quote text."
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Quote attribution author."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Short uppercase theme tag (e.g. FOCUS, HABIT, WISDOM)."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the quote is visible in the public Daily Quote widget."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the quote was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the quote was last modified."
+        }
+      },
+      "required": ["text", "author", "category", "active", "createdAt"]
+    },
+    "WidgetConfig": {
+      "title": "WidgetConfig",
+      "description": "Single public catalog config document listing widget slugs disabled by the admin.",
+      "type": "object",
+      "properties": {
+        "disabledSlugs": {
+          "type": "array",
+          "description": "Bounded list (<= 60) of disabled widget folder slugs."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the widget visibility config was last updated."
+        }
+      },
+      "required": ["disabledSlugs", "updatedAt"]
     }
   },
   "firestore": {
     "/suggestions/{suggestionId}": {
       "schema": { "$ref": "#/entities/Suggestion" },
-      "description": "Public write-only suggestion box; read, triage updates, and deletion restricted strictly to verified admin."
+      "description": "Public write-only suggestion box (including quote suggestions); read, triage updates, and deletion restricted strictly to verified admin."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Publicly readable quotes curated exclusively by verified admin for the Daily Quote widget."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/WidgetConfig" },
+      "description": "Single public read-only doc (/siteConfig/widgets) storing disabled widget slugs managed strictly by verified admin."
     }
   }
 }

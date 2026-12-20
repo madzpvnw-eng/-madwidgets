@@ -1,4 +1,4 @@
-import { submitSuggestion } from './firebase-client.js';
+import { submitSuggestion, getDisabledWidgets } from './firebase-client.js';
 
 const openBtn = document.getElementById('open-suggest-btn');
 const backdrop = document.getElementById('suggest-modal');
@@ -75,15 +75,33 @@ if (secretTrigger) {
     });
 }
 
+const CAT_PLACEHOLDERS = {
+    'widget-idea': "Describe the widget or improvement you'd love to see...",
+    'quote': 'Write a quote and optionally the author (e.g. "Stay curious." — Author)...',
+    'bug': 'Tell us what went wrong and which widget it happened on...',
+    'design': 'Share a style, color, or layout idea...',
+    'other': 'Share any thought or feedback with MadWidgets...'
+};
+
 if (catGroup) {
     catGroup.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
             catGroup.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
             selectedCategory = btn.dataset.cat;
+            if (msgInput && CAT_PLACEHOLDERS[selectedCategory]) {
+                msgInput.placeholder = CAT_PLACEHOLDERS[selectedCategory];
+            }
         });
     });
 }
+
+// Fetch admin-disabled widgets once per catalog load (1 Firestore read)
+getDisabledWidgets().then((slugs) => {
+    if (typeof window.setDisabledWidgets === 'function') {
+        window.setDisabledWidgets(slugs);
+    }
+}).catch(() => {});
 
 if (msgInput && charCountEl) {
     msgInput.addEventListener('input', () => {

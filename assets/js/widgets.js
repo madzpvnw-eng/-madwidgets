@@ -15,7 +15,7 @@ const widgets = [
     { title: "Aura Calendar", description: "Frosted glass calendar with curved weekly arc, monthly grid, smooth date scroll, and aura themes.", icon: "calendar-heart", category: "planner", label: "Planner", link: "aura-calendar/index.html", preview: "aura-calendar" },
     { title: "Habit Tracker", description: "Multi-habit daily check-in with streak counter.", icon: "check-circle-2", category: "productivity", label: "Habit", link: "habit-tracker/index.html", preview: "habit" },
     { title: "Water Tracker", description: "Visual hydration cups and daily intake goal.", icon: "droplets", category: "productivity", label: "Health", link: "water-tracker/index.html", preview: "water" },
-    { title: "Daily Quote", description: "Inspiring curated quote card with copy and refresh.", icon: "quote", category: "inspiration", label: "Inspiration", link: "quote/index.html", preview: "quote" },
+    { title: "Daily Quote", description: "Sticky-note quote card in 4 stationery styles (Folder & Memo pads) with copy and shuffle.", icon: "quote", category: "inspiration", label: "Inspiration", link: "quote/index.html", preview: "quote" },
     { title: "Quick Notes", description: "Instant auto-saving scratchpad with word stats.", icon: "sticky-note", category: "utility", label: "Notes", link: "notes/index.html", preview: "notes" },
     { title: "Streak Tracker", description: "Motivational streak counter with flame animation.", icon: "flame", category: "productivity", label: "Habit", link: "streak-tracker/index.html", preview: "streak" },
     { title: "Day Progress", description: "Live percentage of today passed with time elapsed.", icon: "sun-medium", category: "productivity", label: "Progress", link: "day-progress/index.html", preview: "day" },
@@ -26,6 +26,7 @@ const widgets = [
     { title: "Timezone Converter", description: "Convert and compare hours between world cities.", icon: "globe", category: "time", label: "Time", link: "timezone-converter/index.html", preview: "timezone" },
     { title: "Word Counter", description: "Real-time words, characters, lines, and reading time.", icon: "text-cursor-input", category: "utility", label: "Writing", link: "word-counter/index.html", preview: "words" },
     { title: "Text Case Converter", description: "Convert uppercase, lowercase, title case, camelCase, snake_case.", icon: "case-sensitive", category: "utility", label: "Writing", link: "text-case/index.html", preview: "case" },
+    { title: "Translator", description: "Live translator with Aura Glass & Minimal modes, 27 languages, voice playback, and swap.", icon: "languages", category: "utility", label: "Utility", link: "translator/index.html", preview: "translator" },
     { title: "Age Calculator", description: "Calculate exact age in years, months, and total days.", icon: "cake", category: "utility", label: "Utility", link: "age-calculator/index.html", preview: "age" },
     { title: "Date Difference", description: "Days, weeks, and business days between two dates.", icon: "calendar-range", category: "planner", label: "Planner", link: "date-difference/index.html", preview: "date" },
     { title: "Pixel Pet", description: "Retro LCD virtual pixel cat with live needs, moods, and care actions.", icon: "cat", category: "inspiration", label: "Pet", link: "pixel-pet/index.html", preview: "pixel-pet" }

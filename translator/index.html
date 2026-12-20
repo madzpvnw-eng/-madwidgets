@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translator — Notion Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-toolbar">
+        <div class="widget-toolbar-left">
+            <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
+        </div>
+        <div class="widget-toolbar-right">
+            <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
+                <i data-lucide="share-2"></i>
+                <span class="label-text">Copy Embed</span>
+            </button>
+            <button id="theme-toggle" class="toolbar-btn theme-toggle" aria-label="Switch theme">☾</button>
+        </div>
+    </div>
+
+    <main class="tr-wrap">
+        <article class="tr-card" id="tr-card" data-style="glass" data-aura="sunset" aria-label="Translator">
+            <!-- Ambient aura orbs (visible in Glass mode) -->
+            <div class="tr-aura-layer" aria-hidden="true">
+                <i class="tr-orb tr-orb-1"></i>
+                <i class="tr-orb tr-orb-2"></i>
+                <i class="tr-orb tr-orb-3"></i>
+            </div>
+
+            <!-- Header: Title + Style switch (Glass / Minimal) + Settings gear -->
+            <header class="tr-header">
+                <div class="tr-brand">
+                    <span class="tr-brand-icon" aria-hidden="true">
+                        <i data-lucide="languages"></i>
+                    </span>
+                    <span class="tr-brand-title">Translate</span>
+                </div>
+                <div class="tr-header-right">
+                    <button type="button" id="tr-settings-btn" class="tr-icon-btn" title="Translator settings" aria-label="Translator settings">
+                        <i data-lucide="settings"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Language pair selector bar -->
+            <section class="tr-lang-bar" aria-label="Language pair">
+                <label class="tr-select-wrap">
+                    <span class="tr-sr-only">Source language</span>
+                    <select id="tr-from-select" class="tr-select" aria-label="Source language"></select>
+                </label>
+                <button type="button" id="tr-swap-btn" class="tr-swap-btn" title="Swap languages" aria-label="Swap languages">
+                    <i data-lucide="arrow-left-right"></i>
+                </button>
+                <label class="tr-select-wrap">
+                    <span class="tr-sr-only">Target language</span>
+                    <select id="tr-to-select" class="tr-select" aria-label="Target language"></select>
+                </label>
+            </section>
+
+            <!-- Source input pane -->
+            <section class="tr-pane tr-source-pane">
+                <textarea
+                    id="tr-source-input"
+                    class="tr-textarea"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Type or paste text to translate..."
+                    aria-label="Text to translate"
+                ></textarea>
+                <div class="tr-pane-bar">
+                    <div class="tr-meta-left">
+                        <span id="tr-char-count" class="tr-count" data-tabular>0/500</span>
+                        <span id="tr-detected-badge" class="tr-detected" hidden></span>
+                    </div>
+                    <div class="tr-pane-actions">
+                        <button type="button" id="tr-speak-src" class="tr-mini-btn" title="Listen to source text" aria-label="Listen to source text" disabled>
+                            <i data-lucide="volume-2"></i>
+                        </button>
+                        <button type="button" id="tr-clear-btn" class="tr-mini-btn" title="Clear text" aria-label="Clear text" disabled>
+                            <i data-lucide="x"></i>
+                        </button>
+                        <button type="button" id="tr-go-btn" class="tr-go-btn" title="Translate now (Ctrl+Enter)">
+                            <span>Translate</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Output translation pane -->
+            <section class="tr-pane tr-output-pane" id="tr-output-pane">
+                <div class="tr-output-area">
+                    <p id="tr-output-text" class="tr-output-text is-placeholder" aria-live="polite">Translation appears here...</p>
+                    <div id="tr-loading" class="tr-loading" hidden aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div id="tr-alt-row" class="tr-alt-row" hidden></div>
+                <div class="tr-pane-bar">
+                    <span id="tr-status-msg" class="tr-status-msg"></span>
+                    <div class="tr-pane-actions">
+                        <button type="button" id="tr-speak-out" class="tr-mini-btn" title="Listen to translation" aria-label="Listen to translation" disabled>
+                            <i data-lucide="volume-2"></i>
+                        </button>
+                        <button type="button" id="tr-copy-btn" class="tr-copy-btn" title="Copy translation" disabled>
+                            <i data-lucide="copy"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="tr-settings-modal" class="tr-modal-backdrop" hidden aria-hidden="true">
+        <div class="tr-modal" role="dialog" aria-modal="true" aria-labelledby="tr-settings-title">
+            <div class="tr-modal-head">
+                <h2 id="tr-settings-title">Translator Settings</h2>
+                <button type="button" id="tr-settings-close" class="tr-modal-close" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="tr-modal-body">
+                <div class="tr-field">
+                    <span class="tr-field-label">Card Style</span>
+                    <div class="tr-opt-seg" id="tr-modal-style-seg">
+                        <button type="button" data-style="glass">Aura Glass</button>
+                        <button type="button" data-style="minimal">Minimal</button>
+                    </div>
+                </div>
+                <div class="tr-field" id="tr-aura-field">
+                    <span class="tr-field-label">Aura Palette</span>
+                    <div class="tr-aura-grid" id="tr-aura-grid"></div>
+                </div>
+                <div class="tr-field">
+                    <span class="tr-field-label">Auto-translate while typing</span>
+                    <div class="tr-opt-seg" id="tr-auto-seg">
+                        <button type="button" data-auto="1">On</button>
+                        <button type="button" data-auto="0">Manual</button>
+                    </div>
+                </div>
+                <div class="tr-modal-actions">
+                    <button type="button" id="tr-settings-done" class="mw-btn mw-btn-primary">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+</body>
+</html>
