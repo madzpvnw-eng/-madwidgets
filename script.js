@@ -93,6 +93,29 @@ function previewMarkup(widget) {
                 </svg>
             </div>`;
         }
+        case "aura-calendar": {
+            const now = new Date();
+            const mon = now.toLocaleDateString("en-US", { month: "long" });
+            const day = now.getDate();
+            const offsets = [-3, -2, -1, 0, 1, 2, 3];
+            const arcDays = offsets.map((off) => {
+                const d = new Date(now);
+                d.setDate(now.getDate() + off);
+                const wd = d.toLocaleDateString("en-US", { weekday: "short" });
+                const num = d.getDate();
+                const lift = Math.round(off * off * 1.15);
+                return `<div class="pa-day${off === 0 ? " is-active" : ""}" style="transform:translateY(${lift}px)"><b>${wd}</b><span>${num}</span></div>`;
+            }).join("");
+            return `<div class="preview-aura">
+                <i class="pa-glow"></i>
+                <div class="pa-top">
+                    <div class="pa-seg"><span class="active">Weekly</span><span>Monthly</span></div>
+                    <i class="pa-gear"></i>
+                </div>
+                <div class="pa-title"><strong>${mon}</strong><span>${day}</span></div>
+                <div class="pa-ribbon">${arcDays}</div>
+            </div>`;
+        }
         case "weather":
             return `<div class="preview-weather"><strong>28°C</strong><span>Partly sunny · Jakarta</span></div>`;
         case "weather-card":
@@ -371,6 +394,23 @@ const WIDGET_OPTION_SCHEMAS = {
             { v: "1", t: "Show" },
             { v: "0", t: "Hide" }
         ], default: "1" }
+    ],
+    "aura-calendar": [
+        { key: "view", label: "Default view", type: "select", options: [
+            { v: "weekly", t: "Weekly arc" },
+            { v: "monthly", t: "Monthly grid" }
+        ], default: "weekly" },
+        { key: "aura", label: "Aura theme", type: "select", options: [
+            { v: "sunset", t: "Sunset" },
+            { v: "ocean", t: "Ocean" },
+            { v: "sage", t: "Sage" },
+            { v: "twilight", t: "Twilight" },
+            { v: "mono", t: "Mono" }
+        ], default: "sunset" },
+        { key: "week", label: "Week starts on", type: "select", options: [
+            { v: "sun", t: "Sunday" },
+            { v: "mon", t: "Monday" }
+        ], default: "sun" }
     ],
     "pixel-pet": [
         { key: "name", label: "Pet name", type: "text", placeholder: "e.g. Mochi, Justin", default: "Mochi" },

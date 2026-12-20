@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Calendar — Notion Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-toolbar">
+        <div class="widget-toolbar-left">
+            <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
+        </div>
+        <div class="widget-toolbar-right">
+            <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
+                <i data-lucide="share-2"></i>
+                <span class="label-text">Copy Embed</span>
+            </button>
+            <button id="theme-toggle" class="toolbar-btn theme-toggle" aria-label="Switch theme">☾</button>
+        </div>
+    </div>
+
+    <main class="ac-wrap">
+        <article class="ac-card" id="ac-card" data-aura="sunset" data-view="weekly" aria-label="Aura Calendar">
+            <!-- Soft ambient aura mesh layers -->
+            <div class="ac-aura-layer" aria-hidden="true">
+                <i class="ac-orb ac-orb-1"></i>
+                <i class="ac-orb ac-orb-2"></i>
+                <i class="ac-orb ac-orb-3"></i>
+            </div>
+
+            <!-- Top Controls: Segmented Switch + Gear Settings -->
+            <header class="ac-topbar">
+                <div class="ac-seg" role="tablist" aria-label="Calendar view">
+                    <span class="ac-seg-thumb" aria-hidden="true"></span>
+                    <button type="button" class="ac-seg-btn active" role="tab" aria-selected="true" data-view="weekly">Weekly</button>
+                    <button type="button" class="ac-seg-btn" role="tab" aria-selected="false" data-view="monthly">Monthly</button>
+                </div>
+                <button type="button" id="ac-settings-btn" class="ac-gear-btn" title="Calendar settings" aria-label="Calendar settings">
+                    <i data-lucide="settings"></i>
+                </button>
+            </header>
+
+            <!-- Hero Month & Day / Year Readout (vertical roll slots) -->
+            <section class="ac-hero">
+                <button type="button" id="ac-today-btn" class="ac-hero-title" title="Click to jump to today">
+                    <span class="ac-roll-slot ac-roll-month" id="ac-hero-month-slot">
+                        <span class="ac-roll-curr" id="ac-hero-month">August</span>
+                    </span>
+                    <span class="ac-roll-slot ac-roll-num" id="ac-hero-num-slot">
+                        <span class="ac-roll-curr" id="ac-hero-num" data-tabular>23</span>
+                    </span>
+                </button>
+                <div class="ac-nav-pair" id="ac-month-nav" hidden>
+                    <button type="button" id="ac-prev-btn" class="ac-nav-btn" aria-label="Previous month">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button type="button" id="ac-next-btn" class="ac-nav-btn" aria-label="Next month">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Weekly Curved Ribbon View (supports click, scroll wheel, swipe & arrows) -->
+            <section class="ac-weekly" id="ac-weekly-view">
+                <button type="button" id="ac-week-prev" class="ac-edge-arrow is-left" aria-label="Previous day">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button type="button" id="ac-week-next" class="ac-edge-arrow is-right" aria-label="Next day">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+                <svg class="ac-ribbon-svg" viewBox="0 0 380 86" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M -6 34 Q 190 2 386 34 L 386 78 Q 190 46 -6 78 Z" class="ac-ribbon-fill"/>
+                    <path d="M -6 34 Q 190 2 386 34" fill="none" class="ac-ribbon-edge"/>
+                    <path d="M -6 78 Q 190 46 386 78" fill="none" class="ac-ribbon-edge"/>
+                </svg>
+                <div class="ac-arc-viewport" id="ac-arc-viewport">
+                    <div class="ac-arc-days" id="ac-arc-days" role="listbox" aria-label="Weekly dates"></div>
+                </div>
+            </section>
+
+            <!-- Monthly Grid View -->
+            <section class="ac-monthly" id="ac-monthly-view" hidden>
+                <div class="ac-weekdays" id="ac-weekdays"></div>
+                <div class="ac-month-viewport">
+                    <div class="ac-month-grid" id="ac-month-grid"></div>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="ac-settings-modal" class="ac-modal-backdrop" hidden aria-hidden="true">
+        <div class="ac-modal" role="dialog" aria-modal="true" aria-labelledby="ac-settings-title">
+            <div class="ac-modal-head">
+                <h2 id="ac-settings-title">Calendar Style</h2>
+                <button type="button" id="ac-settings-close" class="ac-modal-close" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="ac-modal-body">
+                <div class="ac-field">
+                    <span class="ac-field-label">Aura Theme</span>
+                    <div class="ac-aura-grid" id="ac-aura-grid"></div>
+                </div>
+                <div class="ac-field">
+                    <span class="ac-field-label">Week Starts On</span>
+                    <div class="ac-opt-seg" id="ac-weekstart-seg">
+                        <button type="button" data-week="sun">Sunday</button>
+                        <button type="button" data-week="mon">Monday</button>
+                    </div>
+                </div>
+                <div class="ac-modal-actions">
+                    <button type="button" id="ac-jump-today" class="mw-btn mw-btn-secondary">Jump to Today</button>
+                    <button type="button" id="ac-settings-done" class="mw-btn mw-btn-primary">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+</body>
+</html>
