@@ -1,0 +1,763 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 52px 16px 28px;
+    background: var(--bg);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body.is-embedded {
+    padding: 12px;
+}
+
+/* Header color swatches inside subtle top toolbar */
+.hc-toolbar-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    background: var(--surface-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.hc-sw {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--sw);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hc-sw:hover {
+    transform: scale(1.18);
+}
+
+.hc-sw.active {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 2.7px var(--text);
+}
+
+.hc-stage {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Card palettes */
+.hc-card {
+    --hc-header: #2C6B82;
+    --hc-header-soft: #357A93;
+    --hc-header-ink: #FFFFFF;
+    --hc-sheet: #FFFFFF;
+    --hc-ink: #1C232A;
+    --hc-muted: #58636E;
+    --hc-rule: rgba(28, 35, 42, 0.08);
+    --hc-hover: rgba(44, 107, 130, 0.06);
+    --hc-fast-sk: #FFA860;
+    --hc-fast-sk-ink: #2B1808;
+    --hc-fast-sk-sub: rgba(43, 24, 8, 0.78);
+    --hc-fast-ab: #FFE266;
+    --hc-fast-ab-ink: #2A2204;
+    --hc-fast-sp: #84D9BA;
+    --hc-fast-sp-ink: #0D3024;
+    --hc-ramadan-bg: rgba(44, 107, 130, 0.06);
+    --hc-event: #E04B5A;
+    --hc-forbidden: #C44E38;
+    --hc-forbidden-bg: rgba(196, 78, 56, 0.12);
+    --hc-detail-accent: #256178;
+    --hc-shadow: 0 20px 44px -20px rgba(24, 52, 66, 0.3), 0 4px 14px -6px rgba(0, 0, 0, 0.08);
+
+    width: 100%;
+    border-radius: 28px;
+    background: var(--hc-header);
+    box-shadow: var(--hc-shadow);
+    overflow: hidden;
+    user-select: none;
+    transition: background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.hc-card[data-color="emerald"] {
+    --hc-header: #246A56;
+    --hc-header-soft: #2D7D66;
+    --hc-hover: rgba(36, 106, 86, 0.06);
+    --hc-ramadan-bg: rgba(36, 106, 86, 0.065);
+    --hc-detail-accent: #1F5E4C;
+}
+
+.hc-card[data-color="indigo"] {
+    --hc-header: #354C82;
+    --hc-header-soft: #405A96;
+    --hc-hover: rgba(53, 76, 130, 0.06);
+    --hc-ramadan-bg: rgba(53, 76, 130, 0.065);
+    --hc-detail-accent: #2E4476;
+}
+
+.hc-card[data-color="sand"] {
+    --hc-header: #8C6239;
+    --hc-header-soft: #9E7044;
+    --hc-hover: rgba(140, 98, 57, 0.07);
+    --hc-ramadan-bg: rgba(140, 98, 57, 0.065);
+    --hc-detail-accent: #7A522C;
+}
+
+[data-theme="dark"] .hc-card {
+    --hc-sheet: #1B2025;
+    --hc-ink: #EEF2F5;
+    --hc-muted: #9FAAB5;
+    --hc-rule: rgba(255, 255, 255, 0.085);
+    --hc-hover: rgba(255, 255, 255, 0.06);
+    --hc-fast-sk: #F49852;
+    --hc-fast-sk-ink: #1F1105;
+    --hc-fast-sk-sub: rgba(31, 17, 5, 0.84);
+    --hc-fast-ab: #F5D352;
+    --hc-fast-ab-ink: #221B02;
+    --hc-fast-sp: #5DC4A1;
+    --hc-fast-sp-ink: #082319;
+    --hc-ramadan-bg: rgba(114, 186, 212, 0.085);
+    --hc-forbidden: #EF7862;
+    --hc-forbidden-bg: rgba(239, 120, 98, 0.16);
+    --hc-detail-accent: #7DC4DD;
+    --hc-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.68), 0 4px 16px -4px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .hc-card[data-color="emerald"] { --hc-detail-accent: #74D4B5; }
+[data-theme="dark"] .hc-card[data-color="indigo"] { --hc-detail-accent: #95AEEB; }
+[data-theme="dark"] .hc-card[data-color="sand"] { --hc-detail-accent: #E5B685; }
+
+body[data-card="cardless"] .hc-card {
+    box-shadow: none;
+}
+
+/* Top colored banner header */
+.hc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 22px 24px 32px;
+    color: var(--hc-header-ink);
+    background: linear-gradient(155deg, var(--hc-header-soft) 0%, var(--hc-header) 68%);
+}
+
+.hc-month-title {
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(26px, 6.8vw, 32px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--hc-header-ink);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    text-align: left;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+    cursor: pointer;
+}
+
+.hc-month-title.is-long {
+    font-size: clamp(21px, 5.4vw, 25px);
+}
+
+.hc-month-title:hover {
+    transform: translateY(-1px);
+    opacity: 0.94;
+}
+
+.hc-month-title:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.hc-head-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 0;
+}
+
+.hc-year-line {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.96);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    padding-right: 4px;
+}
+
+.hc-range-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hc-date-range {
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    text-align: center;
+    min-width: 96px;
+}
+
+.hc-nav-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.92);
+    transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.hc-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.hc-nav-btn:active {
+    transform: scale(0.92);
+}
+
+.hc-nav-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 1px;
+}
+
+.hc-nav-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.5;
+}
+
+/* Main overlapping white sheet */
+.hc-sheet {
+    margin-top: -16px;
+    padding: 20px 16px 18px;
+    border-radius: 26px 26px 24px 24px;
+    background: var(--hc-sheet);
+    color: var(--hc-ink);
+    position: relative;
+    z-index: 2;
+    transition: background 0.24s ease, color 0.24s ease;
+}
+
+/* Weekday header row */
+.hc-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.hc-weekdays span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--hc-ink);
+    letter-spacing: 0.01em;
+    padding: 2px 0;
+}
+
+.hc-weekdays span:first-child {
+    color: var(--hc-event);
+}
+
+/* Grid viewport with smooth slide animation */
+.hc-grid-viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.hc-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 2px;
+    column-gap: 0;
+    will-change: transform, opacity;
+}
+
+.hc-grid.is-ramadan {
+    background: var(--hc-ramadan-bg);
+    border-radius: 16px;
+    padding: 4px 2px;
+}
+
+.hc-grid.anim-next {
+    animation: hc-slide-in-next 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hc-grid.anim-prev {
+    animation: hc-slide-in-prev 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hc-slide-in-next {
+    from { opacity: 0.2; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hc-slide-in-prev {
+    from { opacity: 0.2; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Calendar cell — exact pixel geometry so capsules dead-center numerals */
+.hc-cell {
+    --hc-dot-ring: var(--hc-sheet);
+    position: relative;
+    height: 58px;
+    display: block;
+    background: transparent;
+    color: var(--hc-ink);
+    cursor: pointer;
+    padding: 0;
+    border: none;
+}
+
+.hc-cell.is-empty {
+    pointer-events: none;
+    cursor: default;
+}
+
+.hc-cell:not(.is-empty):hover .hc-cell-inner {
+    background: var(--hc-hover);
+}
+
+.hc-cell:focus-visible {
+    outline: none;
+}
+
+.hc-cell:focus-visible .hc-cell-inner {
+    box-shadow: inset 0 0 0 2px var(--hc-header);
+}
+
+/* Highlight capsule layer (::before sits cleanly behind numerals) */
+.hc-cell::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    transition: background 0.18s ease;
+}
+
+/* Orange vertical capsule for Puasa Senin-Kamis */
+.hc-cell.sk-solo { --hc-dot-ring: var(--hc-fast-sk); }
+.hc-cell.sk-top,
+.hc-cell.sk-mid,
+.hc-cell.sk-bot { --hc-dot-ring: var(--hc-fast-sk); }
+
+.hc-cell.sk-solo::before {
+    width: 34px;
+    height: 30px;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: var(--hc-fast-sk);
+}
+
+.hc-cell.sk-top::before {
+    width: 44px;
+    top: 4px;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px 999px 0 0;
+    background: var(--hc-fast-sk);
+}
+
+.hc-cell.sk-mid::before {
+    width: 44px;
+    top: -2px;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0;
+    background: var(--hc-fast-sk);
+}
+
+.hc-cell.sk-bot::before {
+    width: 44px;
+    top: -2px;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 999px 999px;
+    background: var(--hc-fast-sk);
+}
+
+/* Yellow horizontal capsule for Puasa Ayyamul Bidh (13-15) — dead-center on Hijri number */
+.hc-cell.ab-solo,
+.hc-cell.ab-left,
+.hc-cell.ab-mid,
+.hc-cell.ab-right { --hc-dot-ring: var(--hc-fast-ab); }
+
+.hc-cell.ab-solo::before {
+    height: 30px;
+    left: 6px;
+    right: 6px;
+    top: 4px;
+    border-radius: 999px;
+    background: var(--hc-fast-ab);
+}
+
+.hc-cell.ab-left::before {
+    height: 30px;
+    left: 6px;
+    right: 0;
+    top: 4px;
+    border-radius: 999px 0 0 999px;
+    background: var(--hc-fast-ab);
+}
+
+.hc-cell.ab-mid::before {
+    height: 30px;
+    left: 0;
+    right: 0;
+    top: 4px;
+    border-radius: 0;
+    background: var(--hc-fast-ab);
+}
+
+.hc-cell.ab-right::before {
+    height: 30px;
+    left: 0;
+    right: 6px;
+    top: 4px;
+    border-radius: 0 999px 999px 0;
+    background: var(--hc-fast-ab);
+}
+
+/* Soft emerald capsule for Special Sunnah (Tasu'a, Asyura, Dzulhijjah, Arafah) */
+.hc-cell.sp-solo,
+.hc-cell.sp-left,
+.hc-cell.sp-mid,
+.hc-cell.sp-right { --hc-dot-ring: var(--hc-fast-sp); }
+
+.hc-cell.sp-solo::before {
+    height: 30px;
+    left: 6px;
+    right: 6px;
+    top: 4px;
+    border-radius: 999px;
+    background: var(--hc-fast-sp);
+}
+
+.hc-cell.sp-left::before {
+    height: 30px;
+    left: 6px;
+    right: 0;
+    top: 4px;
+    border-radius: 999px 0 0 999px;
+    background: var(--hc-fast-sp);
+}
+
+.hc-cell.sp-mid::before {
+    height: 30px;
+    left: 0;
+    right: 0;
+    top: 4px;
+    border-radius: 0;
+    background: var(--hc-fast-sp);
+}
+
+.hc-cell.sp-right::before {
+    height: 30px;
+    left: 0;
+    right: 6px;
+    top: 4px;
+    border-radius: 0 999px 999px 0;
+    background: var(--hc-fast-sp);
+}
+
+/* Forbidden fasting days (Idulfitri, Iduladha, Hari Tasyrik) */
+.hc-cell.is-forbidden { --hc-dot-ring: var(--hc-sheet); }
+.hc-cell.is-forbidden::before {
+    width: 34px;
+    height: 30px;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: var(--hc-forbidden-bg);
+}
+
+/* Foreground typography inside cell — locked to exact y-coordinates matching 4px..34px capsule */
+.hc-cell-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 4px;
+    border-radius: 14px;
+    transition: background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hc-hijri {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 30px;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--hc-ink);
+    border-radius: 999px;
+}
+
+.hc-cell.sk-solo .hc-hijri,
+.hc-cell.sk-top .hc-hijri,
+.hc-cell.sk-mid .hc-hijri,
+.hc-cell.sk-bot .hc-hijri {
+    color: var(--hc-fast-sk-ink);
+}
+
+.hc-cell.ab-solo .hc-hijri,
+.hc-cell.ab-left .hc-hijri,
+.hc-cell.ab-mid .hc-hijri,
+.hc-cell.ab-right .hc-hijri {
+    color: var(--hc-fast-ab-ink);
+}
+
+.hc-cell.sp-solo .hc-hijri,
+.hc-cell.sp-left .hc-hijri,
+.hc-cell.sp-mid .hc-hijri,
+.hc-cell.sp-right .hc-hijri {
+    color: var(--hc-fast-sp-ink);
+}
+
+.hc-cell.is-forbidden .hc-hijri {
+    color: var(--hc-forbidden);
+}
+
+.hc-greg {
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-top: 3px;
+    color: var(--hc-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.hc-cell.sk-top .hc-greg,
+.hc-cell.sk-mid .hc-greg,
+.hc-cell.sk-bot .hc-greg {
+    color: var(--hc-fast-sk-sub);
+    font-weight: 700;
+}
+
+/* Muslim Event Marker Dot — ring matches underlying capsule cleanly */
+.hc-ev-dot {
+    position: absolute;
+    top: 3px;
+    right: -3px;
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: var(--hc-event);
+    box-shadow: 0 0 0 1.5px var(--hc-dot-ring);
+}
+
+.hc-cell.is-forbidden .hc-ev-dot {
+    background: var(--hc-forbidden);
+}
+
+/* Today ring — sleek rounded pill hugging the Hijri date, readable over every capsule */
+.hc-cell.is-today .hc-hijri {
+    box-shadow: 0 0 0 2px var(--hc-header);
+    padding: 0 5px;
+    color: var(--hc-header);
+}
+
+.hc-cell.is-today.sk-solo .hc-hijri,
+.hc-cell.is-today.sk-top .hc-hijri,
+.hc-cell.is-today.sk-mid .hc-hijri,
+.hc-cell.is-today.sk-bot .hc-hijri {
+    box-shadow: 0 0 0 2px var(--hc-fast-sk-ink);
+    color: var(--hc-fast-sk-ink);
+}
+
+.hc-cell.is-today.ab-solo .hc-hijri,
+.hc-cell.is-today.ab-left .hc-hijri,
+.hc-cell.is-today.ab-mid .hc-hijri,
+.hc-cell.is-today.ab-right .hc-hijri {
+    box-shadow: 0 0 0 2px var(--hc-fast-ab-ink);
+    color: var(--hc-fast-ab-ink);
+}
+
+.hc-cell.is-today.sp-solo .hc-hijri,
+.hc-cell.is-today.sp-left .hc-hijri,
+.hc-cell.is-today.sp-mid .hc-hijri,
+.hc-cell.is-today.sp-right .hc-hijri {
+    box-shadow: 0 0 0 2px var(--hc-fast-sp-ink);
+    color: var(--hc-fast-sp-ink);
+}
+
+.hc-cell.is-today.is-forbidden .hc-hijri {
+    box-shadow: 0 0 0 2px var(--hc-forbidden);
+    color: var(--hc-forbidden);
+}
+
+[data-theme="dark"] .hc-cell.is-today:not([class*="sk-"]):not([class*="ab-"]):not([class*="sp-"]):not(.is-forbidden) .hc-hijri {
+    box-shadow: 0 0 0 2px var(--hc-detail-accent);
+    color: var(--hc-detail-accent);
+}
+
+/* Subtle selection feedback for non-today clicked dates */
+.hc-cell.is-selected:not(.is-today) .hc-cell-inner {
+    background: var(--hc-hover);
+}
+
+/* Footer: Legend + Selected Day Detail */
+.hc-footer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hc-rule);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 7px 14px;
+}
+
+.hc-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--hc-muted);
+    white-space: nowrap;
+}
+
+.hc-leg-item strong {
+    font-weight: 800;
+    color: var(--hc-ink);
+}
+
+.hc-leg-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.hc-leg-swatch.is-sk { background: var(--hc-fast-sk); }
+.hc-leg-swatch.is-ab { background: var(--hc-fast-ab); }
+.hc-leg-swatch.is-sp { background: var(--hc-fast-sp); }
+.hc-leg-swatch.is-ev { width: 8px; height: 8px; background: var(--hc-event); }
+.hc-leg-swatch.is-fb { background: var(--hc-forbidden-bg); border: 1.5px solid var(--hc-forbidden); }
+
+/* Clean unboxed detail strip */
+.hc-detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px 6px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--hc-muted);
+    padding: 0 4px;
+}
+
+.hc-detail-date {
+    font-weight: 700;
+    color: var(--hc-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.hc-detail-sep {
+    opacity: 0.4;
+}
+
+.hc-detail-text {
+    font-weight: 600;
+    color: var(--hc-detail-accent);
+}
+
+/* Respect hide-legend option */
+body[data-legend="hide"] .hc-legend {
+    display: none;
+}
+
+body[data-legend="hide"] .hc-footer {
+    margin-top: 8px;
+    padding-top: 10px;
+}
+
+@media (max-width: 400px) {
+    .hc-head {
+        padding: 18px 16px 28px;
+    }
+    .hc-sheet {
+        padding: 16px 10px 14px;
+    }
+    .hc-cell {
+        height: 54px;
+    }
+    .hc-hijri {
+        font-size: 15.5px;
+        height: 28px;
+    }
+    .hc-greg {
+        font-size: 8.5px;
+    }
+    .hc-cell.sk-solo::before,
+    .hc-cell.is-forbidden::before {
+        width: 30px;
+        height: 28px;
+    }
+    .hc-cell.sk-top::before,
+    .hc-cell.sk-mid::before,
+    .hc-cell.sk-bot::before {
+        width: 39px;
+    }
+    .hc-cell.ab-solo::before,
+    .hc-cell.ab-left::before,
+    .hc-cell.ab-mid::before,
+    .hc-cell.ab-right::before,
+    .hc-cell.sp-solo::before,
+    .hc-cell.sp-left::before,
+    .hc-cell.sp-mid::before,
+    .hc-cell.sp-right::before {
+        height: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hc-grid.anim-next,
+    .hc-grid.anim-prev {
+        animation: none;
+    }
+}

@@ -673,6 +673,92 @@ div:nth-of-type(1) > header:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type
 .studio-footer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .studio-footer-actions svg { width: 13px; height: 13px; }
 
+/* Hijri Calendar catalog preview */
+.preview-hijri {
+    width: 158px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #2C6B82;
+    box-shadow: 0 8px 20px -10px rgba(24, 52, 66, 0.35);
+    display: flex;
+    flex-direction: column;
+}
+.phj-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 12px;
+    color: #fff;
+}
+.phj-head strong {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.phj-head span {
+    font-size: 8px;
+    font-weight: 600;
+    opacity: 0.88;
+}
+.phj-sheet {
+    margin-top: -6px;
+    background: #fff;
+    border-radius: 12px 12px 13px 13px;
+    padding: 7px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+[data-theme="dark"] .phj-sheet {
+    background: #1E2429;
+}
+.phj-days, .phj-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    align-items: center;
+}
+.phj-days span {
+    font-size: 7px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+.phj-days span:first-child {
+    color: #DF4B5A;
+}
+.phj-grid b {
+    position: relative;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 18px;
+    height: 18px;
+    color: var(--text);
+}
+.phj-grid b.is-sk {
+    background: #FFA860;
+    color: #2B1808;
+    border-radius: 999px;
+    margin: 0 2px;
+}
+.phj-grid b.sk-t { border-radius: 999px 999px 0 0; }
+.phj-grid b.sk-b { border-radius: 0 0 999px 999px; }
+.phj-grid b.is-ab {
+    background: #FFE266;
+    color: #2A2204;
+}
+.phj-grid b.ab-l { border-radius: 999px 0 0 999px; }
+.phj-grid b.ab-r { border-radius: 0 999px 999px 0; }
+.phj-grid b.is-ev::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #DF4B5A;
+}
+
 @media (max-width: 960px) {
     .widget-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about { grid-template-columns: 1fr; gap: 16px; }

@@ -145,6 +145,21 @@ function previewMarkup(widget) {
                 <div class="pa-ribbon">${arcDays}</div>
             </div>`;
         }
+        case "hijri-calendar":
+            return `<div class="preview-hijri">
+                <div class="phj-head">
+                    <strong>Rajab</strong>
+                    <span>1448 H / 2026</span>
+                </div>
+                <div class="phj-sheet">
+                    <div class="phj-days"><span>A</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
+                    <div class="phj-grid">
+                        <b></b><b></b><b>1</b><b>2</b><b class="is-sk sk-t">3</b><b>4</b><b>5</b>
+                        <b>6</b><b class="is-sk">7</b><b>8</b><b>9</b><b class="is-sk sk-b">10</b><b>11</b><b>12</b>
+                        <b class="is-ab ab-l">13</b><b class="is-ab ab-m">14</b><b class="is-ab ab-r">15</b><b>16</b><b>17</b><b>18</b><b class="is-ev">19</b>
+                    </div>
+                </div>
+            </div>`;
         case "weather":
             return `<div class="preview-weather"><strong>28°C</strong><span>Partly sunny · Jakarta</span></div>`;
         case "weather-card":
@@ -466,6 +481,18 @@ const WIDGET_OPTION_SCHEMAS = {
             { v: "sun", t: "Sunday" },
             { v: "mon", t: "Monday" }
         ], default: "sun" }
+    ],
+    "hijri-calendar": [
+        { key: "color", label: "Header color", type: "select", options: [
+            { v: "teal", t: "Ocean Teal" },
+            { v: "emerald", t: "Emerald" },
+            { v: "indigo", t: "Indigo" },
+            { v: "sand", t: "Warm Sand" }
+        ], default: "teal" },
+        { key: "legend", label: "Fasting legend", type: "select", options: [
+            { v: "show", t: "Show legend" },
+            { v: "hide", t: "Hide legend" }
+        ], default: "show" }
     ],
     "pixel-pet": [
         { key: "name", label: "Pet name", type: "text", placeholder: "e.g. Mochi, Justin", default: "Mochi" },

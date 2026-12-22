@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hijri Calendar — Notion Widget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-toolbar">
+        <div class="widget-toolbar-left">
+            <a href="../index.html" class="toolbar-btn">← MadWidgets</a>
+        </div>
+        <div class="widget-toolbar-right">
+            <div class="hc-toolbar-swatches" role="group" aria-label="Header color">
+                <button type="button" class="hc-sw" data-color="teal" style="--sw:#2C6B82" title="Ocean Teal" aria-label="Ocean Teal"></button>
+                <button type="button" class="hc-sw" data-color="emerald" style="--sw:#246A56" title="Emerald" aria-label="Emerald"></button>
+                <button type="button" class="hc-sw" data-color="indigo" style="--sw:#354C82" title="Indigo" aria-label="Indigo"></button>
+                <button type="button" class="hc-sw" data-color="sand" style="--sw:#8C6239" title="Warm Sand" aria-label="Warm Sand"></button>
+            </div>
+            <button class="toolbar-btn copy-embed-btn" onclick="copyNotionEmbedUrl()">
+                <i data-lucide="share-2"></i>
+                <span class="label-text">Copy Embed</span>
+            </button>
+            <button id="theme-toggle" class="toolbar-btn theme-toggle" aria-label="Switch theme">☾</button>
+        </div>
+    </div>
+
+    <main class="hc-stage">
+        <article class="hc-card" id="hc-card" data-color="teal" aria-label="Kalender Hijriyah Indonesia">
+            <!-- Top Colored Banner Header -->
+            <header class="hc-head">
+                <button type="button" id="hc-today-btn" class="hc-month-title" title="Kembali ke hari ini">
+                    <span id="hc-month-name">Rajab</span>
+                </button>
+                <div class="hc-head-meta">
+                    <div class="hc-year-line" id="hc-year-line" data-tabular>1448 H / 2026</div>
+                    <div class="hc-range-nav">
+                        <button type="button" id="hc-prev-btn" class="hc-nav-btn" aria-label="Bulan Hijriyah sebelumnya" title="Bulan sebelumnya">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <span id="hc-date-range" class="hc-date-range" data-tabular>10 Des – 8 Jan</span>
+                        <button type="button" id="hc-next-btn" class="hc-nav-btn" aria-label="Bulan Hijriyah berikutnya" title="Bulan berikutnya">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overlapping Rounded White Calendar Sheet -->
+            <section class="hc-sheet">
+                <div class="hc-weekdays" aria-hidden="true">
+                    <span>Ahd</span>
+                    <span>Sen</span>
+                    <span>Sel</span>
+                    <span>Rab</span>
+                    <span>Kam</span>
+                    <span>Jum</span>
+                    <span>Sab</span>
+                </div>
+
+                <div class="hc-grid-viewport" id="hc-grid-viewport">
+                    <div class="hc-grid" id="hc-grid" role="grid" aria-label="Tanggal Hijriyah dan Masehi"></div>
+                </div>
+
+                <!-- Compact Legend -->
+                <footer class="hc-footer" id="hc-footer">
+                    <div class="hc-legend" id="hc-legend"></div>
+                    <div class="hc-detail" id="hc-detail" aria-live="polite">
+                        <span class="hc-detail-date" id="hc-detail-date"></span>
+                        <span class="hc-detail-sep" id="hc-detail-sep" aria-hidden="true">·</span>
+                        <span class="hc-detail-text" id="hc-detail-text"></span>
+                    </div>
+                </footer>
+            </section>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="../assets/js/theme.js"></script>
+</body>
+</html>
