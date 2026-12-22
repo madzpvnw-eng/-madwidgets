@@ -657,7 +657,8 @@ function syncStudioControls() {
         b.classList.toggle("active", b.dataset.toolbar === studioState.toolbar);
     });
     studioBackdrop.querySelectorAll("#studio-canvas-toggle button").forEach((b) => {
-        b.classList.toggle("active", b.dataset.canvas === studioState.canvas);
+        const active = b.dataset.canvas === studioState.canvas || (b.dataset.canvas === "grid" && studioState.canvas === "grid-dark");
+        b.classList.toggle("active", active);
     });
     studioBackdrop.querySelectorAll("#studio-width-toggle button").forEach((b) => {
         b.classList.toggle("active", b.dataset.width === studioState.width);
@@ -772,7 +773,9 @@ studioBackdrop.querySelectorAll("#studio-theme-group button").forEach((btn) => {
         studioState.theme = btn.dataset.themeVal;
         if (studioState.theme === "light") studioState.canvas = "light";
         if (studioState.theme === "dark") studioState.canvas = "dark";
-        if (studioState.theme === "transparent") studioState.canvas = "grid";
+        if (studioState.theme === "transparent") {
+            studioState.canvas = studioState.tone === "dark" ? "grid-dark" : "grid";
+        }
         syncStudioControls();
         updateStudioPreview(false);
     });
@@ -781,6 +784,9 @@ studioBackdrop.querySelectorAll("#studio-theme-group button").forEach((btn) => {
 studioBackdrop.querySelectorAll("#studio-tone-controls button").forEach((btn) => {
     btn.addEventListener("click", () => {
         studioState.tone = btn.dataset.tone;
+        if (studioState.theme === "transparent") {
+            studioState.canvas = studioState.tone === "dark" ? "grid-dark" : "grid";
+        }
         syncStudioControls();
         updateStudioPreview(false);
     });

@@ -135,7 +135,79 @@ body.is-embedded {
 [data-theme="dark"] .hc-card[data-color="sand"] { --hc-detail-accent: #E5B685; }
 
 body[data-card="cardless"] .hc-card {
-    box-shadow: none;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body[data-card="cardless"] .hc-head,
+body[data-card="cardless"] .hc-sheet {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body[data-card="cardless"] .hc-head {
+    padding: 8px 10px 18px;
+}
+
+body[data-card="cardless"] .hc-sheet {
+    margin-top: 0;
+    padding: 6px 8px 10px;
+}
+
+/* On cardless + light theme (dark text), header text switches to crisp dark ink */
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-month-title,
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-year-line,
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-date-range,
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-nav-btn {
+    color: var(--hc-ink);
+    text-shadow: none;
+}
+
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-nav-btn:hover {
+    background: rgba(28, 35, 42, 0.08);
+}
+
+/* Frosted Clear (transparent background with card surface kept) */
+html[data-bg="transparent"] body:not([data-card="cardless"]) .hc-card {
+    background: color-mix(in srgb, var(--hc-header) 74%, transparent) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) .hc-head {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.05) 100%);
+}
+
+html[data-bg="transparent"] body:not([data-card="cardless"]) .hc-sheet {
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .hc-card {
+    background: color-mix(in srgb, var(--hc-header) 52%, transparent) !important;
+}
+
+html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .hc-sheet {
+    background: rgba(24, 29, 34, 0.62);
+}
+
+/* Pure Clear + Light text: crisp light ink on dark transparent canvas */
+html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-month-title,
+html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-year-line,
+html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-date-range,
+html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-nav-btn {
+    color: #F5F7FA;
+}
+
+html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-ev-dot {
+    box-shadow: 0 0 0 1.5px rgba(24, 29, 34, 0.65);
 }
 
 /* Top colored banner header */
@@ -202,7 +274,7 @@ body[data-card="cardless"] .hc-card {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.94);
 }
 
 .hc-date-range {
@@ -223,7 +295,7 @@ body[data-card="cardless"] .hc-card {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.95);
     transition: background 0.16s ease, transform 0.16s ease;
 }
 
