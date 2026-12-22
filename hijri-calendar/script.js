@@ -33,8 +33,7 @@
 
     /*
      * Tanggal awal bulan Hijriah resmi Indonesia (Kemenag RI / MABIMS).
-     * Seluruh rentang 1446 H – 1448 H telah diverifikasi panjang bulan 29/30 hari.
-     * Di luar rentang ini menggunakan perhitungan fallback kalender lunar.
+     * Rentang 1446 H – 1448 H telah diverifikasi panjang bulan 29/30 hari.
      */
     const KEMENAG_MONTH_STARTS = {
         "1446-1": "2024-07-07",
@@ -79,40 +78,37 @@
     };
 
     const ISLAMIC_EVENTS = {
-        "1-1": "Tahun Baru Islam",
-        "1-9": "Puasa Tasu'a",
-        "1-10": "Puasa Asyura",
-        "3-12": "Maulid Nabi Muhammad SAW",
-        "7-27": "Isra Mikraj Nabi Muhammad SAW",
-        "8-15": "Nisfu Sya'ban",
-        "9-1": "Awal Ramadan",
-        "9-17": "Nuzulul Qur'an",
-        "9-21": "Malam Ganjil Lailatul Qadar",
-        "9-23": "Malam Ganjil Lailatul Qadar",
-        "9-25": "Malam Ganjil Lailatul Qadar",
-        "9-27": "Malam Ganjil Lailatul Qadar",
-        "9-29": "Malam Ganjil Lailatul Qadar",
-        "10-1": "Hari Raya Idulfitri (Haram Puasa)",
-        "12-9": "Hari Arafah (Puasa Arafah)",
-        "12-10": "Hari Raya Iduladha (Haram Puasa)",
-        "12-11": "Hari Tasyrik (Haram Puasa)",
-        "12-12": "Hari Tasyrik (Haram Puasa)",
-        "12-13": "Hari Tasyrik (Haram Puasa)"
+        "1-1": { label: "Tahun Baru Islam", kind: "ev" },
+        "1-9": { label: "Puasa Tasu'a", kind: "sp" },
+        "1-10": { label: "Puasa Asyura", kind: "sp" },
+        "3-12": { label: "Maulid Nabi Muhammad SAW", kind: "ev" },
+        "7-27": { label: "Isra Mikraj Nabi Muhammad SAW", kind: "ev" },
+        "8-15": { label: "Nisfu Sya'ban", kind: "ev" },
+        "9-1": { label: "Awal Ramadan", kind: "ev" },
+        "9-17": { label: "Nuzulul Qur'an", kind: "ev" },
+        "10-1": { label: "Hari Raya Idulfitri", kind: "fb" },
+        "12-9": { label: "Hari Arafah (Puasa Arafah)", kind: "sp" },
+        "12-10": { label: "Hari Raya Iduladha", kind: "fb" },
+        "12-11": { label: "Hari Tasyrik (Haram Puasa)", kind: "fb" },
+        "12-12": { label: "Hari Tasyrik (Haram Puasa)", kind: "fb" },
+        "12-13": { label: "Hari Tasyrik (Haram Puasa)", kind: "fb" }
     };
 
     const cardEl = document.getElementById("hc-card");
     const monthNameEl = document.getElementById("hc-month-name");
     const yearLineEl = document.getElementById("hc-year-line");
     const dateRangeEl = document.getElementById("hc-date-range");
+    const sourceLabelEl = document.getElementById("hc-source-label");
     const prevBtn = document.getElementById("hc-prev-btn");
     const nextBtn = document.getElementById("hc-next-btn");
     const todayBtn = document.getElementById("hc-today-btn");
+    const jumpTodayBtn = document.getElementById("hc-jump-today");
     const gridEl = document.getElementById("hc-grid");
     const gridViewportEl = document.getElementById("hc-grid-viewport");
     const legendEl = document.getElementById("hc-legend");
     const detailDateEl = document.getElementById("hc-detail-date");
-    const detailSepEl = document.getElementById("hc-detail-sep");
     const detailTextEl = document.getElementById("hc-detail-text");
+    const eventsListEl = document.getElementById("hc-events-list");
     const swatches = document.querySelectorAll(".hc-sw");
 
     function parseUtcIso(iso) {
@@ -142,7 +138,6 @@
         return { hYear: y, hMonth: m };
     }
 
-    // Fallback converter using built-in Islamic Umm al-Qura calendar for far dates
     const umalquraFmt = (() => {
         try {
             return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
@@ -176,13 +171,9 @@
             }
             const curTotal = h.hYear * 12 + h.hMonth;
             const tgtTotal = targetYear * 12 + targetMonth;
-            if (curTotal < tgtTotal) {
-                probe = addUtcDays(probe, 1);
-            } else if (curTotal > tgtTotal) {
-                probe = addUtcDays(probe, -1);
-            } else {
-                probe = addUtcDays(probe, 1 - h.hDay);
-            }
+            if (curTotal < tgtTotal) probe = addUtcDays(probe, 1);
+            else if (curTotal > tgtTotal) probe = addUtcDays(probe, -1);
+            else probe = addUtcDays(probe, 1 - h.hDay);
         }
         return probe;
     }
@@ -191,16 +182,12 @@
         const key = `${hYear}-${hMonth}`;
         const next = shiftHijriMonth(hYear, hMonth, 1);
         const nextKey = `${next.hYear}-${next.hMonth}`;
-
         const startIso = KEMENAG_MONTH_STARTS[key];
         const nextIso = KEMENAG_MONTH_STARTS[nextKey];
-
         const startDate = startIso ? parseUtcIso(startIso) : findFallbackMonthStart(hYear, hMonth);
         const nextDate = nextIso ? parseUtcIso(nextIso) : findFallbackMonthStart(next.hYear, next.hMonth);
-
         let length = Math.round((nextDate.getTime() - startDate.getTime()) / 86400000);
         if (length !== 29 && length !== 30) length = 30;
-
         return { hYear, hMonth, startDate, length, isOfficial: Boolean(startIso) };
     }
 
@@ -224,8 +211,7 @@
                 };
             }
         }
-        const fb = readFallbackHijri(todayUtc);
-        return fb || { hYear: 1448, hMonth: 7, hDay: 12 };
+        return readFallbackHijri(todayUtc) || { hYear: 1448, hMonth: 7, hDay: 12 };
     }
 
     function isForbiddenFasting(hMonth, hDay) {
@@ -262,21 +248,19 @@
 
     function getDayNotes(hMonth, hDay, weekday) {
         const notes = [];
-        const evKey = `${hMonth}-${hDay}`;
-        if (ISLAMIC_EVENTS[evKey]) {
-            notes.push(ISLAMIC_EVENTS[evKey]);
-        }
+        const ev = ISLAMIC_EVENTS[`${hMonth}-${hDay}`];
+        if (ev) notes.push(ev.label);
+
         if (hMonth === 9) {
             notes.push("Puasa Ramadan");
+            if (hDay >= 21 && hDay % 2 === 1) notes.push("Malam Ganjil");
         } else if (!isForbiddenFasting(hMonth, hDay)) {
-            if (isAyyamulBidh(hMonth, hDay)) notes.push("Puasa Ayyamul Bidh");
-            if (hMonth === 12 && hDay >= 1 && hDay <= 8) notes.push("Puasa Sunnah Dzulhijjah");
+            if (isAyyamulBidh(hMonth, hDay)) notes.push("Ayyamul Bidh");
+            if (hMonth === 12 && hDay >= 1 && hDay <= 8) notes.push("Puasa Dzulhijjah");
             if (isSeninKamis(hMonth, hDay, weekday)) {
                 notes.push(weekday === 1 ? "Puasa Senin" : "Puasa Kamis");
             }
-            if (hMonth === 10 && hDay >= 2 && hDay <= 7) {
-                notes.push("Anjuran Puasa Syawal");
-            }
+            if (hMonth === 10 && hDay >= 2 && hDay <= 7) notes.push("Anjuran Puasa Syawal");
         }
         return notes;
     }
@@ -314,7 +298,6 @@
     function updateDetail(dayObj) {
         if (!dayObj) {
             detailDateEl.textContent = "";
-            detailSepEl.hidden = true;
             detailTextEl.textContent = "";
             return;
         }
@@ -323,13 +306,15 @@
         const gLabel = `${wd}, ${g.getUTCDate()} ${GREG_MONTHS_LONG[g.getUTCMonth()]} ${g.getUTCFullYear()}`;
         detailDateEl.textContent = `${dayObj.hDay} ${HIJRI_MONTHS[viewMonth - 1]} · ${gLabel}`;
         const notes = getDayNotes(viewMonth, dayObj.hDay, dayObj.weekday);
-        if (notes.length > 0) {
-            detailSepEl.hidden = false;
-            detailTextEl.textContent = notes.join(" · ");
-        } else {
-            detailSepEl.hidden = false;
-            detailTextEl.textContent = dayObj.isOfficial ? "Resmi Kemenag RI" : "Kalender Hijriyah";
-        }
+        detailTextEl.textContent = notes.length > 0 ? notes.join(" · ") : "Tidak ada agenda khusus";
+    }
+
+    function selectDayElement(dayObj) {
+        selectedDay = dayObj.hDay;
+        gridEl.querySelectorAll(".hc-cell.is-selected").forEach((el) => el.classList.remove("is-selected"));
+        const target = gridEl.querySelector(`.hc-cell[data-day="${dayObj.hDay}"]`);
+        if (target) target.classList.add("is-selected");
+        updateDetail(dayObj);
     }
 
     function render(direction = 0) {
@@ -338,32 +323,35 @@
         const startYear = data.startDate.getUTCFullYear();
         const endYear = endDate.getUTCFullYear();
 
-        const monthTitle = HIJRI_MONTHS[viewMonth - 1];
-        monthNameEl.textContent = monthTitle;
-        monthNameEl.classList.toggle("is-long", monthTitle.length >= 11);
-        yearLineEl.textContent = startYear === endYear
-            ? `${viewYear} H / ${startYear}`
-            : `${viewYear} H / ${startYear}–${endYear}`;
-        dateRangeEl.textContent = `${data.startDate.getUTCDate()} ${GREG_MONTHS_SHORT[data.startDate.getUTCMonth()]} – ${endDate.getUTCDate()} ${GREG_MONTHS_SHORT[endDate.getUTCMonth()]}`;
+        monthNameEl.textContent = HIJRI_MONTHS[viewMonth - 1];
+        yearLineEl.textContent = `${viewYear} H`;
+        dateRangeEl.textContent = startYear === endYear
+            ? `${data.startDate.getUTCDate()} ${GREG_MONTHS_SHORT[data.startDate.getUTCMonth()]} – ${endDate.getUTCDate()} ${GREG_MONTHS_SHORT[endDate.getUTCMonth()]} ${endYear}`
+            : `${data.startDate.getUTCDate()} ${GREG_MONTHS_SHORT[data.startDate.getUTCMonth()]} ${startYear} – ${endDate.getUTCDate()} ${GREG_MONTHS_SHORT[endDate.getUTCMonth()]} ${endYear}`;
+        sourceLabelEl.textContent = data.isOfficial ? "Kemenag RI" : "Perkiraan Lunar";
+
+        const isViewingCurrentMonth = viewYear === todayHijri.hYear && viewMonth === todayHijri.hMonth;
+        jumpTodayBtn.hidden = isViewingCurrentMonth;
 
         const leadBlanks = data.startDate.getUTCDay();
         const days = [];
+        const monthEvents = [];
+
         for (let i = 1; i <= data.length; i++) {
             const greg = addUtcDays(data.startDate, i - 1);
             const weekday = greg.getUTCDay();
             const type = getHighlightType(viewMonth, i, weekday);
-            const hasEvent = Boolean(ISLAMIC_EVENTS[`${viewMonth}-${i}`]);
-            const isMajorEvent = hasEvent && !["Puasa Tasu'a", "Puasa Asyura", "Hari Arafah (Puasa Arafah)"].includes(ISLAMIC_EVENTS[`${viewMonth}-${i}`]);
-            days.push({
+            const ev = ISLAMIC_EVENTS[`${viewMonth}-${i}`] || null;
+            const dObj = {
                 hDay: i,
                 greg,
                 weekday,
                 type,
-                hasEvent,
-                isMajorEvent,
-                isToday: sameLocalDate(greg, todayLocal),
-                isOfficial: data.isOfficial
-            });
+                ev,
+                isToday: sameLocalDate(greg, todayLocal)
+            };
+            days.push(dObj);
+            if (ev) monthEvents.push(dObj);
         }
 
         const byDay = new Map(days.map((d) => [d.hDay, d]));
@@ -378,7 +366,7 @@
             if (d.type === "ab") hasAb = true;
             if (d.type === "sp") hasSp = true;
             if (d.type === "fb") hasFb = true;
-            if (d.isMajorEvent) hasEv = true;
+            if (d.ev && d.ev.kind === "ev") hasEv = true;
         });
 
         gridEl.classList.toggle("is-ramadan", viewMonth === 9);
@@ -395,29 +383,10 @@
             const btn = document.createElement("button");
             btn.type = "button";
             const classes = ["hc-cell"];
+            if (d.weekday === 0) classes.push("is-sun");
+            if (d.type) classes.push(`is-${d.type}`);
             if (d.isToday) classes.push("is-today");
             if (d.hDay === selectedDay) classes.push("is-selected");
-
-            if (d.type === "sk") {
-                const prevSame = byDay.get(d.hDay - 7)?.type === "sk";
-                const nextSame = byDay.get(d.hDay + 7)?.type === "sk";
-                if (prevSame && nextSame) classes.push("sk-mid");
-                else if (prevSame) classes.push("sk-bot");
-                else if (nextSame) classes.push("sk-top");
-                else classes.push("sk-solo");
-            } else if (d.type === "ab" || d.type === "sp") {
-                const pfx = d.type;
-                const prev = byDay.get(d.hDay - 1);
-                const next = byDay.get(d.hDay + 1);
-                const linkPrev = prev && prev.type === pfx && prev.weekday !== 6;
-                const linkNext = next && next.type === pfx && next.weekday !== 0;
-                if (linkPrev && linkNext) classes.push(`${pfx}-mid`);
-                else if (linkPrev) classes.push(`${pfx}-right`);
-                else if (linkNext) classes.push(`${pfx}-left`);
-                else classes.push(`${pfx}-solo`);
-            } else if (d.type === "fb") {
-                classes.push("is-forbidden");
-            }
 
             btn.className = classes.join(" ");
             btn.setAttribute("data-day", String(d.hDay));
@@ -426,45 +395,76 @@
             btn.setAttribute("aria-label", `${d.hDay} ${HIJRI_MONTHS[viewMonth - 1]} (${gShort})${dayNotes.length ? " — " + dayNotes.join(", ") : ""}`);
             if (dayNotes.length) btn.title = dayNotes.join(" · ");
 
-            const dotHtml = d.isMajorEvent ? `<i class="hc-ev-dot" aria-hidden="true"></i>` : "";
-            btn.innerHTML = `<span class="hc-cell-inner"><span class="hc-hijri">${d.hDay}${dotHtml}</span><span class="hc-greg">${gShort}</span></span>`;
+            const evDot = d.ev && d.ev.kind === "ev" ? `<i class="hc-ev-dot" aria-hidden="true"></i>` : "";
+            const tileBar = d.type ? `<i class="hc-tile-bar" aria-hidden="true"></i>` : "";
+            btn.innerHTML = `${evDot}<span class="hc-hijri">${d.hDay}</span><span class="hc-greg">${gShort}</span>${tileBar}`;
 
             btn.addEventListener("click", () => {
-                selectedDay = d.hDay;
-                gridEl.querySelectorAll(".hc-cell.is-selected").forEach((el) => el.classList.remove("is-selected"));
-                btn.classList.add("is-selected");
-                updateDetail(d);
+                selectDayElement(d);
                 window.playChime?.("tick");
             });
 
             gridEl.appendChild(btn);
         });
 
-        // Build context-aware compact legend
+        // Clean single-line semantic legend
         const legParts = [];
-        if (viewMonth === 9) {
-            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-swatch" style="background:var(--hc-header)"></i>Bulan Ramadan</span>`);
-        }
-        if (hasSk) {
-            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-swatch is-sk"></i>Puasa Senin-Kamis</span>`);
-        }
+        if (hasSk) legParts.push(`<span class="hc-leg-item"><i class="hc-leg-chip is-sk"></i>Senin–Kamis</span>`);
         if (hasAb) {
-            const abRange = viewMonth === 12 ? "14–15" : "13–15";
-            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-swatch is-ab"></i><strong>${abRange}</strong> Ayyamul Bidh</span>`);
+            const lbl = viewMonth === 12 ? "Ayyamul Bidh (14–15)" : "Ayyamul Bidh (13–15)";
+            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-chip is-ab"></i>${lbl}</span>`);
         }
         if (hasSp) {
-            const spLabel = viewMonth === 1 ? "Tasu'a & Asyura" : "Dzulhijjah & Arafah";
-            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-swatch is-sp"></i>${spLabel}</span>`);
+            const lbl = viewMonth === 1 ? "Tasu'a & Asyura" : "Dzulhijjah & Arafah";
+            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-chip is-sp"></i>${lbl}</span>`);
         }
-        if (hasEv) {
-            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-swatch is-ev"></i>Event Muslim</span>`);
-        }
-        if (hasFb) {
-            legParts.push(`<span class="hc-leg-item"><i class="hc-leg-swatch is-fb"></i>Haram Puasa</span>`);
-        }
+        if (hasEv) legParts.push(`<span class="hc-leg-item"><i class="hc-leg-chip is-ev"></i>Event Muslim</span>`);
+        if (hasFb) legParts.push(`<span class="hc-leg-item"><i class="hc-leg-chip is-fb"></i>Haram Puasa</span>`);
         legendEl.innerHTML = legParts.join("");
 
-        // Show detail for selected day (or today if in view, otherwise day 1)
+        // Clickable month highlights list (consolidate consecutive Hari Tasyrik nicely)
+        const displayEvents = [];
+        monthEvents.forEach((d) => {
+            if (viewMonth === 12 && d.hDay >= 11 && d.hDay <= 13) {
+                if (d.hDay === 11) {
+                    const end = byDay.get(13);
+                    displayEvents.push({
+                        dayObj: d,
+                        dateLabel: "11–13 Dzul",
+                        name: `Hari Tasyrik (${d.greg.getUTCDate()}–${end ? end.greg.getUTCDate() : d.greg.getUTCDate() + 2} ${GREG_MONTHS_SHORT[d.greg.getUTCMonth()]}) · Haram Puasa`,
+                        kind: "fb"
+                    });
+                }
+                return;
+            }
+            displayEvents.push({
+                dayObj: d,
+                dateLabel: `${d.hDay} ${HIJRI_MONTHS[viewMonth - 1].slice(0, 3)}`,
+                name: `${d.ev.label} (${d.greg.getUTCDate()} ${GREG_MONTHS_SHORT[d.greg.getUTCMonth()]})`,
+                kind: d.ev.kind
+            });
+        });
+
+        if (displayEvents.length > 0) {
+            eventsListEl.hidden = false;
+            eventsListEl.innerHTML = "";
+            displayEvents.forEach((item) => {
+                const row = document.createElement("button");
+                row.type = "button";
+                row.className = "hc-ev-row";
+                const dotCls = item.kind === "sp" ? " is-sp" : item.kind === "fb" ? " is-fb" : "";
+                row.innerHTML = `<i class="hc-ev-row-dot${dotCls}" aria-hidden="true"></i><span class="hc-ev-row-date">${item.dateLabel}</span><span class="hc-ev-row-name">${item.name}</span>`;
+                row.addEventListener("click", () => {
+                    selectDayElement(item.dayObj);
+                    window.playChime?.("tick");
+                });
+                eventsListEl.appendChild(row);
+            });
+        } else {
+            eventsListEl.hidden = true;
+            eventsListEl.innerHTML = "";
+        }
+
         const targetDayObj = byDay.get(selectedDay) || days.find((d) => d.isToday) || days[0];
         if (targetDayObj) {
             selectedDay = targetDayObj.hDay;
@@ -489,17 +489,19 @@
         render(delta);
     }
 
-    prevBtn.addEventListener("click", () => changeMonth(-1));
-    nextBtn.addEventListener("click", () => changeMonth(1));
-
-    todayBtn.addEventListener("click", () => {
+    function jumpToday() {
         const changed = viewYear !== todayHijri.hYear || viewMonth !== todayHijri.hMonth;
         viewYear = todayHijri.hYear;
         viewMonth = todayHijri.hMonth;
         selectedDay = todayHijri.hDay;
         window.playChime?.("success");
         render(changed ? 1 : 0);
-    });
+    }
+
+    prevBtn.addEventListener("click", () => changeMonth(-1));
+    nextBtn.addEventListener("click", () => changeMonth(1));
+    todayBtn.addEventListener("click", jumpToday);
+    jumpTodayBtn.addEventListener("click", jumpToday);
 
     swatches.forEach((sw) => {
         sw.addEventListener("click", () => {
@@ -510,7 +512,6 @@
         });
     });
 
-    // Swipe & gentle wheel navigation
     let touchStartX = null;
     gridViewportEl.addEventListener("touchstart", (e) => {
         touchStartX = e.touches[0]?.clientX ?? null;
@@ -519,9 +520,7 @@
         if (touchStartX === null) return;
         const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
         touchStartX = null;
-        if (Math.abs(dx) > 48) {
-            changeMonth(dx < 0 ? 1 : -1);
-        }
+        if (Math.abs(dx) > 48) changeMonth(dx < 0 ? 1 : -1);
     }, { passive: true });
 
     let wheelLock = false;

@@ -149,14 +149,14 @@ function previewMarkup(widget) {
             return `<div class="preview-hijri">
                 <div class="phj-head">
                     <strong>Rajab</strong>
-                    <span>1448 H / 2026</span>
+                    <span>1448 H</span>
                 </div>
                 <div class="phj-sheet">
                     <div class="phj-days"><span>A</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span></div>
                     <div class="phj-grid">
-                        <b></b><b></b><b>1</b><b>2</b><b class="is-sk sk-t">3</b><b>4</b><b>5</b>
-                        <b>6</b><b class="is-sk">7</b><b>8</b><b>9</b><b class="is-sk sk-b">10</b><b>11</b><b>12</b>
-                        <b class="is-ab ab-l">13</b><b class="is-ab ab-m">14</b><b class="is-ab ab-r">15</b><b>16</b><b>17</b><b>18</b><b class="is-ev">19</b>
+                        <b></b><b></b><b></b><b></b><b class="is-sk">1</b><b>2</b><b>3</b>
+                        <b>4</b><b class="is-sk">5</b><b>6</b><b>7</b><b class="is-sk">8</b><b>9</b><b>10</b>
+                        <b>11</b><b class="is-today">12</b><b class="is-ab">13</b><b class="is-ab">14</b><b class="is-ab">15</b><b>16</b><b class="is-ev">27</b>
                     </div>
                 </div>
             </div>`;

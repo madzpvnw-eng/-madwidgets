@@ -6,7 +6,7 @@
     <title>Hijri Calendar — Notion Widget</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="../assets/css/theme.css">
     <link rel="stylesheet" href="style.css">
@@ -33,26 +33,33 @@
 
     <main class="hc-stage">
         <article class="hc-card" id="hc-card" data-color="teal" aria-label="Kalender Hijriyah Indonesia">
-            <!-- Top Colored Banner Header -->
+            <!-- Balanced Header -->
             <header class="hc-head">
-                <button type="button" id="hc-today-btn" class="hc-month-title" title="Kembali ke hari ini">
-                    <span id="hc-month-name">Rajab</span>
-                </button>
-                <div class="hc-head-meta">
-                    <div class="hc-year-line" id="hc-year-line" data-tabular>1448 H / 2026</div>
-                    <div class="hc-range-nav">
-                        <button type="button" id="hc-prev-btn" class="hc-nav-btn" aria-label="Bulan Hijriyah sebelumnya" title="Bulan sebelumnya">
+                <div class="hc-head-main">
+                    <div class="hc-title-group">
+                        <button type="button" id="hc-today-btn" class="hc-month-title" title="Kembali ke hari ini">
+                            <span id="hc-month-name">Rajab</span>
+                        </button>
+                        <span class="hc-year-label" id="hc-year-line" data-tabular>1448 H</span>
+                    </div>
+                    <div class="hc-nav-group">
+                        <button type="button" id="hc-jump-today" class="hc-jump-btn" hidden>Hari ini</button>
+                        <button type="button" id="hc-prev-btn" class="hc-nav-btn" aria-label="Bulan sebelumnya" title="Bulan sebelumnya">
                             <i data-lucide="chevron-left"></i>
                         </button>
-                        <span id="hc-date-range" class="hc-date-range" data-tabular>10 Des – 8 Jan</span>
-                        <button type="button" id="hc-next-btn" class="hc-nav-btn" aria-label="Bulan Hijriyah berikutnya" title="Bulan berikutnya">
+                        <button type="button" id="hc-next-btn" class="hc-nav-btn" aria-label="Bulan berikutnya" title="Bulan berikutnya">
                             <i data-lucide="chevron-right"></i>
                         </button>
                     </div>
                 </div>
+                <div class="hc-head-sub">
+                    <span id="hc-date-range" data-tabular>10 Des 2026 – 8 Jan 2027</span>
+                    <span class="hc-sep" aria-hidden="true">·</span>
+                    <span id="hc-source-label">Kemenag RI</span>
+                </div>
             </header>
 
-            <!-- Overlapping Rounded White Calendar Sheet -->
+            <!-- Clean Spaced Calendar Grid -->
             <section class="hc-sheet">
                 <div class="hc-weekdays" aria-hidden="true">
                     <span>Ahd</span>
@@ -68,14 +75,16 @@
                     <div class="hc-grid" id="hc-grid" role="grid" aria-label="Tanggal Hijriyah dan Masehi"></div>
                 </div>
 
-                <!-- Compact Legend -->
+                <!-- Clear, Calm Legend -->
+                <div class="hc-legend" id="hc-legend"></div>
+
+                <!-- Selected Date Info -->
                 <footer class="hc-footer" id="hc-footer">
-                    <div class="hc-legend" id="hc-legend"></div>
                     <div class="hc-detail" id="hc-detail" aria-live="polite">
                         <span class="hc-detail-date" id="hc-detail-date"></span>
-                        <span class="hc-detail-sep" id="hc-detail-sep" aria-hidden="true">·</span>
                         <span class="hc-detail-text" id="hc-detail-text"></span>
                     </div>
+                    <div class="hc-events-list" id="hc-events-list" hidden></div>
                 </footer>
             </section>
         </article>

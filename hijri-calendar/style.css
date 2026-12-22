@@ -37,10 +37,7 @@ body.is-embedded {
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.hc-sw:hover {
-    transform: scale(1.18);
-}
-
+.hc-sw:hover { transform: scale(1.18); }
 .hc-sw.active {
     transform: scale(1.12);
     box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 2.7px var(--text);
@@ -48,38 +45,49 @@ body.is-embedded {
 
 .hc-stage {
     width: 100%;
-    max-width: 420px;
+    max-width: 444px;
     display: flex;
     justify-content: center;
 }
 
-/* Card palettes */
+/* Color Palettes */
 .hc-card {
-    --hc-header: #2C6B82;
-    --hc-header-soft: #357A93;
-    --hc-header-ink: #FFFFFF;
+    --hc-accent: #2C6B82;
+    --hc-accent-soft: #357A93;
+    --hc-head-ink: #FFFFFF;
+    --hc-head-muted: rgba(255, 255, 255, 0.86);
     --hc-sheet: #FFFFFF;
     --hc-ink: #1C232A;
-    --hc-muted: #58636E;
+    --hc-muted: #5F6B76;
+    --hc-subtle: #828E99;
     --hc-rule: rgba(28, 35, 42, 0.08);
-    --hc-hover: rgba(44, 107, 130, 0.06);
-    --hc-fast-sk: #FFA860;
-    --hc-fast-sk-ink: #2B1808;
-    --hc-fast-sk-sub: rgba(43, 24, 8, 0.78);
-    --hc-fast-ab: #FFE266;
-    --hc-fast-ab-ink: #2A2204;
-    --hc-fast-sp: #84D9BA;
-    --hc-fast-sp-ink: #0D3024;
-    --hc-ramadan-bg: rgba(44, 107, 130, 0.06);
-    --hc-event: #E04B5A;
-    --hc-forbidden: #C44E38;
-    --hc-forbidden-bg: rgba(196, 78, 56, 0.12);
+    --hc-tile-hover: rgba(44, 107, 130, 0.06);
+
+    /* Soft, calm, unmistakable fasting & event tints */
+    --hc-sk-bg: #FFF0E3;
+    --hc-sk-dot: #EC8433;
+    --hc-sk-ink: #6D3408;
+
+    --hc-ab-bg: #FFF7CF;
+    --hc-ab-dot: #D4A106;
+    --hc-ab-ink: #5A4400;
+
+    --hc-sp-bg: #E4F6EE;
+    --hc-sp-dot: #1E946C;
+    --hc-sp-ink: #0E4A35;
+
+    --hc-fb-bg: #FDECE9;
+    --hc-fb-dot: #C94D38;
+    --hc-fb-ink: #8E2D1C;
+
+    --hc-ev-dot: #DF4658;
+    --hc-sunday: #C94B58;
     --hc-detail-accent: #256178;
-    --hc-shadow: 0 20px 44px -20px rgba(24, 52, 66, 0.3), 0 4px 14px -6px rgba(0, 0, 0, 0.08);
+    --hc-shadow: 0 20px 44px -22px rgba(24, 52, 66, 0.28), 0 4px 14px -6px rgba(0, 0, 0, 0.08);
 
     width: 100%;
-    border-radius: 28px;
-    background: var(--hc-header);
+    border-radius: 24px;
+    background: var(--hc-accent);
     box-shadow: var(--hc-shadow);
     overflow: hidden;
     user-select: none;
@@ -87,26 +95,23 @@ body.is-embedded {
 }
 
 .hc-card[data-color="emerald"] {
-    --hc-header: #246A56;
-    --hc-header-soft: #2D7D66;
-    --hc-hover: rgba(36, 106, 86, 0.06);
-    --hc-ramadan-bg: rgba(36, 106, 86, 0.065);
+    --hc-accent: #246A56;
+    --hc-accent-soft: #2D7D66;
+    --hc-tile-hover: rgba(36, 106, 86, 0.06);
     --hc-detail-accent: #1F5E4C;
 }
 
 .hc-card[data-color="indigo"] {
-    --hc-header: #354C82;
-    --hc-header-soft: #405A96;
-    --hc-hover: rgba(53, 76, 130, 0.06);
-    --hc-ramadan-bg: rgba(53, 76, 130, 0.065);
+    --hc-accent: #354C82;
+    --hc-accent-soft: #405A96;
+    --hc-tile-hover: rgba(53, 76, 130, 0.06);
     --hc-detail-accent: #2E4476;
 }
 
 .hc-card[data-color="sand"] {
-    --hc-header: #8C6239;
-    --hc-header-soft: #9E7044;
-    --hc-hover: rgba(140, 98, 57, 0.07);
-    --hc-ramadan-bg: rgba(140, 98, 57, 0.065);
+    --hc-accent: #8C6239;
+    --hc-accent-soft: #9E7044;
+    --hc-tile-hover: rgba(140, 98, 57, 0.06);
     --hc-detail-accent: #7A522C;
 }
 
@@ -114,26 +119,37 @@ body.is-embedded {
     --hc-sheet: #1B2025;
     --hc-ink: #EEF2F5;
     --hc-muted: #9FAAB5;
-    --hc-rule: rgba(255, 255, 255, 0.085);
-    --hc-hover: rgba(255, 255, 255, 0.06);
-    --hc-fast-sk: #F49852;
-    --hc-fast-sk-ink: #1F1105;
-    --hc-fast-sk-sub: rgba(31, 17, 5, 0.84);
-    --hc-fast-ab: #F5D352;
-    --hc-fast-ab-ink: #221B02;
-    --hc-fast-sp: #5DC4A1;
-    --hc-fast-sp-ink: #082319;
-    --hc-ramadan-bg: rgba(114, 186, 212, 0.085);
-    --hc-forbidden: #EF7862;
-    --hc-forbidden-bg: rgba(239, 120, 98, 0.16);
+    --hc-subtle: #7E8994;
+    --hc-rule: rgba(255, 255, 255, 0.09);
+    --hc-tile-hover: rgba(255, 255, 255, 0.065);
+
+    --hc-sk-bg: rgba(244, 152, 82, 0.16);
+    --hc-sk-dot: #F49852;
+    --hc-sk-ink: #FFD5B2;
+
+    --hc-ab-bg: rgba(245, 211, 82, 0.17);
+    --hc-ab-dot: #F5D352;
+    --hc-ab-ink: #FCEB9B;
+
+    --hc-sp-bg: rgba(93, 196, 161, 0.17);
+    --hc-sp-dot: #5DC4A1;
+    --hc-sp-ink: #A7EBCE;
+
+    --hc-fb-bg: rgba(239, 120, 98, 0.17);
+    --hc-fb-dot: #EF7862;
+    --hc-fb-ink: #FFC2B7;
+
+    --hc-ev-dot: #F16B7A;
+    --hc-sunday: #EC7C88;
     --hc-detail-accent: #7DC4DD;
-    --hc-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.68), 0 4px 16px -4px rgba(0, 0, 0, 0.42);
+    --hc-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.68), 0 4px 16px -4px rgba(0, 0, 0, 0.42);
 }
 
 [data-theme="dark"] .hc-card[data-color="emerald"] { --hc-detail-accent: #74D4B5; }
 [data-theme="dark"] .hc-card[data-color="indigo"] { --hc-detail-accent: #95AEEB; }
 [data-theme="dark"] .hc-card[data-color="sand"] { --hc-detail-accent: #E5B685; }
 
+/* Cardless & Clear (Transparent) Support */
 body[data-card="cardless"] .hc-card {
     background: transparent !important;
     border-color: transparent !important;
@@ -152,177 +168,181 @@ body[data-card="cardless"] .hc-sheet {
 }
 
 body[data-card="cardless"] .hc-head {
-    padding: 8px 10px 18px;
+    padding: 10px 8px 14px;
 }
 
 body[data-card="cardless"] .hc-sheet {
     margin-top: 0;
-    padding: 6px 8px 10px;
+    padding: 4px 4px 8px;
 }
 
-/* On cardless + light theme (dark text), header text switches to crisp dark ink */
-html:not([data-theme="dark"]) body[data-card="cardless"] .hc-month-title,
-html:not([data-theme="dark"]) body[data-card="cardless"] .hc-year-line,
-html:not([data-theme="dark"]) body[data-card="cardless"] .hc-date-range,
-html:not([data-theme="dark"]) body[data-card="cardless"] .hc-nav-btn {
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-head {
+    --hc-head-ink: var(--hc-ink);
+    --hc-head-muted: var(--hc-muted);
+}
+
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-nav-btn,
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-jump-btn {
     color: var(--hc-ink);
-    text-shadow: none;
+    border-color: var(--hc-rule);
+    background: rgba(28, 35, 42, 0.04);
 }
 
-html:not([data-theme="dark"]) body[data-card="cardless"] .hc-nav-btn:hover {
-    background: rgba(28, 35, 42, 0.08);
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-nav-btn:hover,
+html:not([data-theme="dark"]) body[data-card="cardless"] .hc-jump-btn:hover {
+    background: rgba(28, 35, 42, 0.09);
 }
 
-/* Frosted Clear (transparent background with card surface kept) */
 html[data-bg="transparent"] body:not([data-card="cardless"]) .hc-card {
-    background: color-mix(in srgb, var(--hc-header) 74%, transparent) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--hc-accent) 76%, transparent) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 html[data-bg="transparent"] body:not([data-card="cardless"]) .hc-head {
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.05) 100%);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.04) 100%);
 }
 
 html[data-bg="transparent"] body:not([data-card="cardless"]) .hc-sheet {
-    background: rgba(255, 255, 255, 0.74);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .hc-card {
-    background: color-mix(in srgb, var(--hc-header) 52%, transparent) !important;
+    background: color-mix(in srgb, var(--hc-accent) 56%, transparent) !important;
 }
 
 html[data-bg="transparent"][data-theme="dark"] body:not([data-card="cardless"]) .hc-sheet {
-    background: rgba(24, 29, 34, 0.62);
+    background: rgba(24, 29, 34, 0.68);
 }
 
-/* Pure Clear + Light text: crisp light ink on dark transparent canvas */
-html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-month-title,
-html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-year-line,
-html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-date-range,
-html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-nav-btn {
-    color: #F5F7FA;
+html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-head {
+    --hc-head-ink: #F5F7FA;
+    --hc-head-muted: rgba(245, 247, 250, 0.8);
 }
 
-html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-ev-dot {
-    box-shadow: 0 0 0 1.5px rgba(24, 29, 34, 0.65);
-}
-
-/* Top colored banner header */
+/* Header */
 .hc-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 22px 26px;
+    background: linear-gradient(155deg, var(--hc-accent-soft) 0%, var(--hc-accent) 72%);
+    color: var(--hc-head-ink);
+}
+
+.hc-head-main {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 22px 24px 32px;
-    color: var(--hc-header-ink);
-    background: linear-gradient(155deg, var(--hc-header-soft) 0%, var(--hc-header) 68%);
+}
+
+.hc-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
 }
 
 .hc-month-title {
-    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
-    font-size: clamp(26px, 6.8vw, 32px);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    color: var(--hc-header-ink);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    text-align: left;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--hc-head-ink);
     white-space: nowrap;
-    flex-shrink: 0;
-    transition: transform 0.16s ease, opacity 0.16s ease;
     cursor: pointer;
-}
-
-.hc-month-title.is-long {
-    font-size: clamp(21px, 5.4vw, 25px);
+    transition: opacity 0.16s ease;
 }
 
 .hc-month-title:hover {
-    transform: translateY(-1px);
-    opacity: 0.94;
+    opacity: 0.88;
 }
 
 .hc-month-title:focus-visible {
     outline: 2px solid rgba(255, 255, 255, 0.85);
-    outline-offset: 4px;
-    border-radius: 8px;
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
-.hc-head-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-    min-width: 0;
-}
-
-.hc-year-line {
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    color: rgba(255, 255, 255, 0.96);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    padding-right: 4px;
-}
-
-.hc-range-nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    color: rgba(255, 255, 255, 0.94);
-}
-
-.hc-date-range {
-    font-size: 11px;
+.hc-year-label {
+    font-size: 14px;
     font-weight: 600;
+    color: var(--hc-head-muted);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-    text-align: center;
-    min-width: 96px;
 }
+
+.hc-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.hc-jump-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--hc-head-ink);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    white-space: nowrap;
+    transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.hc-jump-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.hc-jump-btn:active { transform: scale(0.95); }
 
 .hc-nav-btn {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    color: rgba(255, 255, 255, 0.95);
-    transition: background 0.16s ease, transform 0.16s ease;
+    color: var(--hc-head-ink);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background 0.16s ease, transform 0.14s ease;
 }
 
-.hc-nav-btn:hover {
-    background: rgba(255, 255, 255, 0.18);
-}
-
-.hc-nav-btn:active {
-    transform: scale(0.92);
-}
-
+.hc-nav-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.hc-nav-btn:active { transform: scale(0.93); }
 .hc-nav-btn:focus-visible {
     outline: 2px solid rgba(255, 255, 255, 0.85);
-    outline-offset: 1px;
+    outline-offset: 2px;
 }
 
 .hc-nav-btn svg {
-    width: 14px;
-    height: 14px;
-    stroke-width: 2.5;
+    width: 15px;
+    height: 15px;
+    stroke-width: 2.3;
 }
 
-/* Main overlapping white sheet */
+.hc-head-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--hc-head-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.hc-sep {
+    opacity: 0.6;
+}
+
+/* Main White Calendar Sheet */
 .hc-sheet {
-    margin-top: -16px;
-    padding: 20px 16px 18px;
-    border-radius: 26px 26px 24px 24px;
+    margin-top: -12px;
+    padding: 18px 16px 18px;
+    border-radius: 22px 22px 24px 24px;
     background: var(--hc-sheet);
     color: var(--hc-ink);
     position: relative;
@@ -330,27 +350,28 @@ html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-ev
     transition: background 0.24s ease, color 0.24s ease;
 }
 
-/* Weekday header row */
+/* Weekday Row */
 .hc-weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
     margin-bottom: 8px;
     text-align: center;
 }
 
 .hc-weekdays span {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    color: var(--hc-ink);
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
+    color: var(--hc-subtle);
     padding: 2px 0;
 }
 
 .hc-weekdays span:first-child {
-    color: var(--hc-event);
+    color: var(--hc-sunday);
 }
 
-/* Grid viewport with smooth slide animation */
+/* Grid Viewport + Slide Motion */
 .hc-grid-viewport {
     overflow: hidden;
     touch-action: pan-y;
@@ -359,46 +380,44 @@ html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-ev
 .hc-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    row-gap: 2px;
-    column-gap: 0;
+    gap: 5px;
     will-change: transform, opacity;
 }
 
-.hc-grid.is-ramadan {
-    background: var(--hc-ramadan-bg);
-    border-radius: 16px;
-    padding: 4px 2px;
-}
-
 .hc-grid.anim-next {
-    animation: hc-slide-in-next 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: hc-slide-in-next 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hc-grid.anim-prev {
-    animation: hc-slide-in-prev 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: hc-slide-in-prev 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes hc-slide-in-next {
-    from { opacity: 0.2; transform: translateX(16px); }
+    from { opacity: 0.25; transform: translateX(14px); }
     to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes hc-slide-in-prev {
-    from { opacity: 0.2; transform: translateX(-16px); }
+    from { opacity: 0.25; transform: translateX(-14px); }
     to { opacity: 1; transform: translateX(0); }
 }
 
-/* Calendar cell — exact pixel geometry so capsules dead-center numerals */
+/* Clean Uniform Day Tiles (Zero Overlapping Bars) */
 .hc-cell {
-    --hc-dot-ring: var(--hc-sheet);
     position: relative;
-    height: 58px;
-    display: block;
+    height: 54px;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px 6px;
     background: transparent;
     color: var(--hc-ink);
+    border: 1.5px solid transparent;
     cursor: pointer;
-    padding: 0;
-    border: none;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
 }
 
 .hc-cell.is-empty {
@@ -406,425 +425,259 @@ html[data-bg="transparent"][data-theme="dark"] body[data-card="cardless"] .hc-ev
     cursor: default;
 }
 
-.hc-cell:not(.is-empty):hover .hc-cell-inner {
-    background: var(--hc-hover);
+.hc-cell:not(.is-empty):hover {
+    background: var(--hc-tile-hover);
+}
+
+.hc-cell:not(.is-empty):active {
+    transform: scale(0.95);
 }
 
 .hc-cell:focus-visible {
     outline: none;
+    border-color: var(--hc-accent);
 }
 
-.hc-cell:focus-visible .hc-cell-inner {
-    box-shadow: inset 0 0 0 2px var(--hc-header);
+/* Sunday numeral accent when un-tinted */
+.hc-cell.is-sun:not(.is-sk):not(.is-ab):not(.is-sp):not(.is-fb) .hc-hijri {
+    color: var(--hc-sunday);
 }
 
-/* Highlight capsule layer (::before sits cleanly behind numerals) */
-.hc-cell::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    transition: background 0.18s ease;
+/* Soft semantic tile tints — calm & unmistakable */
+.hc-cell.is-sk {
+    background: var(--hc-sk-bg);
+}
+.hc-cell.is-sk .hc-hijri { color: var(--hc-sk-ink); }
+.hc-cell.is-sk:hover { background: color-mix(in srgb, var(--hc-sk-bg) 82%, var(--hc-sk-dot)); }
+
+.hc-cell.is-ab {
+    background: var(--hc-ab-bg);
+}
+.hc-cell.is-ab .hc-hijri { color: var(--hc-ab-ink); }
+.hc-cell.is-ab:hover { background: color-mix(in srgb, var(--hc-ab-bg) 82%, var(--hc-ab-dot)); }
+
+.hc-cell.is-sp {
+    background: var(--hc-sp-bg);
+}
+.hc-cell.is-sp .hc-hijri { color: var(--hc-sp-ink); }
+.hc-cell.is-sp:hover { background: color-mix(in srgb, var(--hc-sp-bg) 82%, var(--hc-sp-dot)); }
+
+.hc-cell.is-fb {
+    background: var(--hc-fb-bg);
+}
+.hc-cell.is-fb .hc-hijri { color: var(--hc-fb-ink); }
+.hc-cell.is-fb:hover { background: color-mix(in srgb, var(--hc-fb-bg) 82%, var(--hc-fb-dot)); }
+
+/* Subtle tint for Ramadan month days */
+.hc-grid.is-ramadan .hc-cell:not(.is-empty):not(.is-today):not(.is-selected) {
+    background: color-mix(in srgb, var(--hc-accent) 7%, transparent);
 }
 
-/* Orange vertical capsule for Puasa Senin-Kamis */
-.hc-cell.sk-solo { --hc-dot-ring: var(--hc-fast-sk); }
-.hc-cell.sk-top,
-.hc-cell.sk-mid,
-.hc-cell.sk-bot { --hc-dot-ring: var(--hc-fast-sk); }
-
-.hc-cell.sk-solo::before {
-    width: 34px;
-    height: 30px;
-    top: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 999px;
-    background: var(--hc-fast-sk);
+/* Today indicator — unmistakable crisp border ring */
+.hc-cell.is-today {
+    border-color: var(--hc-accent);
+    border-width: 2px;
 }
 
-.hc-cell.sk-top::before {
-    width: 44px;
-    top: 4px;
-    bottom: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 999px 999px 0 0;
-    background: var(--hc-fast-sk);
+.hc-cell.is-today:not(.is-sk):not(.is-ab):not(.is-sp):not(.is-fb) .hc-hijri {
+    color: var(--hc-detail-accent);
 }
 
-.hc-cell.sk-mid::before {
-    width: 44px;
-    top: -2px;
-    bottom: -2px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 0;
-    background: var(--hc-fast-sk);
+[data-theme="dark"] .hc-cell.is-today {
+    border-color: var(--hc-detail-accent);
 }
 
-.hc-cell.sk-bot::before {
-    width: 44px;
-    top: -2px;
-    bottom: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 0 0 999px 999px;
-    background: var(--hc-fast-sk);
+/* Selected non-today day */
+.hc-cell.is-selected:not(.is-today) {
+    border-color: var(--hc-subtle);
 }
 
-/* Yellow horizontal capsule for Puasa Ayyamul Bidh (13-15) — dead-center on Hijri number */
-.hc-cell.ab-solo,
-.hc-cell.ab-left,
-.hc-cell.ab-mid,
-.hc-cell.ab-right { --hc-dot-ring: var(--hc-fast-ab); }
-
-.hc-cell.ab-solo::before {
-    height: 30px;
-    left: 6px;
-    right: 6px;
-    top: 4px;
-    border-radius: 999px;
-    background: var(--hc-fast-ab);
-}
-
-.hc-cell.ab-left::before {
-    height: 30px;
-    left: 6px;
-    right: 0;
-    top: 4px;
-    border-radius: 999px 0 0 999px;
-    background: var(--hc-fast-ab);
-}
-
-.hc-cell.ab-mid::before {
-    height: 30px;
-    left: 0;
-    right: 0;
-    top: 4px;
-    border-radius: 0;
-    background: var(--hc-fast-ab);
-}
-
-.hc-cell.ab-right::before {
-    height: 30px;
-    left: 0;
-    right: 6px;
-    top: 4px;
-    border-radius: 0 999px 999px 0;
-    background: var(--hc-fast-ab);
-}
-
-/* Soft emerald capsule for Special Sunnah (Tasu'a, Asyura, Dzulhijjah, Arafah) */
-.hc-cell.sp-solo,
-.hc-cell.sp-left,
-.hc-cell.sp-mid,
-.hc-cell.sp-right { --hc-dot-ring: var(--hc-fast-sp); }
-
-.hc-cell.sp-solo::before {
-    height: 30px;
-    left: 6px;
-    right: 6px;
-    top: 4px;
-    border-radius: 999px;
-    background: var(--hc-fast-sp);
-}
-
-.hc-cell.sp-left::before {
-    height: 30px;
-    left: 6px;
-    right: 0;
-    top: 4px;
-    border-radius: 999px 0 0 999px;
-    background: var(--hc-fast-sp);
-}
-
-.hc-cell.sp-mid::before {
-    height: 30px;
-    left: 0;
-    right: 0;
-    top: 4px;
-    border-radius: 0;
-    background: var(--hc-fast-sp);
-}
-
-.hc-cell.sp-right::before {
-    height: 30px;
-    left: 0;
-    right: 6px;
-    top: 4px;
-    border-radius: 0 999px 999px 0;
-    background: var(--hc-fast-sp);
-}
-
-/* Forbidden fasting days (Idulfitri, Iduladha, Hari Tasyrik) */
-.hc-cell.is-forbidden { --hc-dot-ring: var(--hc-sheet); }
-.hc-cell.is-forbidden::before {
-    width: 34px;
-    height: 30px;
-    top: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 999px;
-    background: var(--hc-forbidden-bg);
-}
-
-/* Foreground typography inside cell — locked to exact y-coordinates matching 4px..34px capsule */
-.hc-cell-inner {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding-top: 4px;
-    border-radius: 14px;
-    transition: background 0.14s ease, box-shadow 0.14s ease;
-}
-
+/* Crisp typography inside tile */
 .hc-hijri {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 28px;
-    height: 30px;
-    font-size: 16.5px;
-    font-weight: 700;
-    line-height: 1;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
     color: var(--hc-ink);
-    border-radius: 999px;
-}
-
-.hc-cell.sk-solo .hc-hijri,
-.hc-cell.sk-top .hc-hijri,
-.hc-cell.sk-mid .hc-hijri,
-.hc-cell.sk-bot .hc-hijri {
-    color: var(--hc-fast-sk-ink);
-}
-
-.hc-cell.ab-solo .hc-hijri,
-.hc-cell.ab-left .hc-hijri,
-.hc-cell.ab-mid .hc-hijri,
-.hc-cell.ab-right .hc-hijri {
-    color: var(--hc-fast-ab-ink);
-}
-
-.hc-cell.sp-solo .hc-hijri,
-.hc-cell.sp-left .hc-hijri,
-.hc-cell.sp-mid .hc-hijri,
-.hc-cell.sp-right .hc-hijri {
-    color: var(--hc-fast-sp-ink);
-}
-
-.hc-cell.is-forbidden .hc-hijri {
-    color: var(--hc-forbidden);
 }
 
 .hc-greg {
     font-size: 9.5px;
     font-weight: 600;
-    line-height: 1.15;
-    margin-top: 3px;
+    line-height: 1.1;
     color: var(--hc-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-.hc-cell.sk-top .hc-greg,
-.hc-cell.sk-mid .hc-greg,
-.hc-cell.sk-bot .hc-greg {
-    color: var(--hc-fast-sk-sub);
-    font-weight: 700;
+/* Tiny bottom indicator dot for fasting category (clear even without full-hue sensitivity) */
+.hc-tile-bar {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 2.5px;
+    border-radius: 999px;
 }
 
-/* Muslim Event Marker Dot — ring matches underlying capsule cleanly */
+.hc-cell.is-sk .hc-tile-bar { background: var(--hc-sk-dot); }
+.hc-cell.is-ab .hc-tile-bar { background: var(--hc-ab-dot); }
+.hc-cell.is-sp .hc-tile-bar { background: var(--hc-sp-dot); }
+.hc-cell.is-fb .hc-tile-bar { background: var(--hc-fb-dot); }
+
+/* Clean top-right dot strictly for major Muslim events */
 .hc-ev-dot {
     position: absolute;
-    top: 3px;
-    right: -3px;
-    width: 6.5px;
-    height: 6.5px;
+    top: 5px;
+    right: 6px;
+    width: 5.5px;
+    height: 5.5px;
     border-radius: 50%;
-    background: var(--hc-event);
-    box-shadow: 0 0 0 1.5px var(--hc-dot-ring);
+    background: var(--hc-ev-dot);
 }
 
-.hc-cell.is-forbidden .hc-ev-dot {
-    background: var(--hc-forbidden);
+.hc-cell.is-fb .hc-ev-dot {
+    background: var(--hc-fb-dot);
 }
 
-/* Today ring — sleek rounded pill hugging the Hijri date, readable over every capsule */
-.hc-cell.is-today .hc-hijri {
-    box-shadow: 0 0 0 2px var(--hc-header);
-    padding: 0 5px;
-    color: var(--hc-header);
-}
-
-.hc-cell.is-today.sk-solo .hc-hijri,
-.hc-cell.is-today.sk-top .hc-hijri,
-.hc-cell.is-today.sk-mid .hc-hijri,
-.hc-cell.is-today.sk-bot .hc-hijri {
-    box-shadow: 0 0 0 2px var(--hc-fast-sk-ink);
-    color: var(--hc-fast-sk-ink);
-}
-
-.hc-cell.is-today.ab-solo .hc-hijri,
-.hc-cell.is-today.ab-left .hc-hijri,
-.hc-cell.is-today.ab-mid .hc-hijri,
-.hc-cell.is-today.ab-right .hc-hijri {
-    box-shadow: 0 0 0 2px var(--hc-fast-ab-ink);
-    color: var(--hc-fast-ab-ink);
-}
-
-.hc-cell.is-today.sp-solo .hc-hijri,
-.hc-cell.is-today.sp-left .hc-hijri,
-.hc-cell.is-today.sp-mid .hc-hijri,
-.hc-cell.is-today.sp-right .hc-hijri {
-    box-shadow: 0 0 0 2px var(--hc-fast-sp-ink);
-    color: var(--hc-fast-sp-ink);
-}
-
-.hc-cell.is-today.is-forbidden .hc-hijri {
-    box-shadow: 0 0 0 2px var(--hc-forbidden);
-    color: var(--hc-forbidden);
-}
-
-[data-theme="dark"] .hc-cell.is-today:not([class*="sk-"]):not([class*="ab-"]):not([class*="sp-"]):not(.is-forbidden) .hc-hijri {
-    box-shadow: 0 0 0 2px var(--hc-detail-accent);
-    color: var(--hc-detail-accent);
-}
-
-/* Subtle selection feedback for non-today clicked dates */
-.hc-cell.is-selected:not(.is-today) .hc-cell-inner {
-    background: var(--hc-hover);
-}
-
-/* Footer: Legend + Selected Day Detail */
-.hc-footer {
-    margin-top: 12px;
+/* Legend — single clean unboxed horizontal line */
+.hc-legend {
+    margin-top: 14px;
     padding-top: 12px;
     border-top: 1px solid var(--hc-rule);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.hc-legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 7px 14px;
+    gap: 6px 14px;
 }
 
 .hc-leg-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     font-size: 11px;
     font-weight: 600;
     color: var(--hc-muted);
     white-space: nowrap;
 }
 
-.hc-leg-item strong {
-    font-weight: 800;
-    color: var(--hc-ink);
-}
-
-.hc-leg-swatch {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
+.hc-leg-chip {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
     flex-shrink: 0;
 }
 
-.hc-leg-swatch.is-sk { background: var(--hc-fast-sk); }
-.hc-leg-swatch.is-ab { background: var(--hc-fast-ab); }
-.hc-leg-swatch.is-sp { background: var(--hc-fast-sp); }
-.hc-leg-swatch.is-ev { width: 8px; height: 8px; background: var(--hc-event); }
-.hc-leg-swatch.is-fb { background: var(--hc-forbidden-bg); border: 1.5px solid var(--hc-forbidden); }
+.hc-leg-chip.is-sk { background: var(--hc-sk-bg); border: 1.5px solid var(--hc-sk-dot); }
+.hc-leg-chip.is-ab { background: var(--hc-ab-bg); border: 1.5px solid var(--hc-ab-dot); }
+.hc-leg-chip.is-sp { background: var(--hc-sp-bg); border: 1.5px solid var(--hc-sp-dot); }
+.hc-leg-chip.is-fb { background: var(--hc-fb-bg); border: 1.5px solid var(--hc-fb-dot); }
+.hc-leg-chip.is-ev { width: 7px; height: 7px; border-radius: 50%; background: var(--hc-ev-dot); }
 
-/* Clean unboxed detail strip */
+/* Footer: Selected date readout + clickable events list */
+.hc-footer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hc-rule);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .hc-detail {
     display: flex;
-    flex-wrap: wrap;
     align-items: baseline;
-    justify-content: center;
-    gap: 4px 6px;
-    font-size: 11.5px;
-    line-height: 1.45;
-    text-align: center;
-    color: var(--hc-muted);
-    padding: 0 4px;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 .hc-detail-date {
+    font-size: 12px;
     font-weight: 700;
     color: var(--hc-ink);
     font-variant-numeric: tabular-nums;
 }
 
-.hc-detail-sep {
-    opacity: 0.4;
-}
-
 .hc-detail-text {
+    font-size: 12px;
     font-weight: 600;
     color: var(--hc-detail-accent);
+    text-align: right;
 }
 
-/* Respect hide-legend option */
+/* Clickable month highlights list ("Agenda Bulan Ini") */
+.hc-events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--hc-rule);
+}
+
+.hc-ev-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    margin: 0 -6px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    text-align: left;
+    color: var(--hc-muted);
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.hc-ev-row:hover {
+    background: var(--hc-tile-hover);
+    color: var(--hc-ink);
+}
+
+.hc-ev-row-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--hc-ev-dot);
+}
+
+.hc-ev-row-dot.is-sp { background: var(--hc-sp-dot); }
+.hc-ev-row-dot.is-fb { background: var(--hc-fb-dot); }
+
+.hc-ev-row-date {
+    font-weight: 700;
+    color: var(--hc-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    min-width: 58px;
+}
+
+.hc-ev-row-name {
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Hide legend option */
 body[data-legend="hide"] .hc-legend {
     display: none;
 }
 
-body[data-legend="hide"] .hc-footer {
-    margin-top: 8px;
-    padding-top: 10px;
-}
-
 @media (max-width: 400px) {
-    .hc-head {
-        padding: 18px 16px 28px;
-    }
-    .hc-sheet {
-        padding: 16px 10px 14px;
-    }
-    .hc-cell {
-        height: 54px;
-    }
-    .hc-hijri {
-        font-size: 15.5px;
-        height: 28px;
-    }
-    .hc-greg {
-        font-size: 8.5px;
-    }
-    .hc-cell.sk-solo::before,
-    .hc-cell.is-forbidden::before {
-        width: 30px;
-        height: 28px;
-    }
-    .hc-cell.sk-top::before,
-    .hc-cell.sk-mid::before,
-    .hc-cell.sk-bot::before {
-        width: 39px;
-    }
-    .hc-cell.ab-solo::before,
-    .hc-cell.ab-left::before,
-    .hc-cell.ab-mid::before,
-    .hc-cell.ab-right::before,
-    .hc-cell.sp-solo::before,
-    .hc-cell.sp-left::before,
-    .hc-cell.sp-mid::before,
-    .hc-cell.sp-right::before {
-        height: 28px;
-    }
+    .hc-head { padding: 18px 16px 24px; }
+    .hc-month-title { font-size: 21px; }
+    .hc-year-label { font-size: 13px; }
+    .hc-sheet { padding: 14px 10px 16px; }
+    .hc-grid { gap: 3.5px; }
+    .hc-cell { height: 48px; border-radius: 10px; }
+    .hc-hijri { font-size: 14.5px; }
+    .hc-greg { font-size: 8.5px; }
+    .hc-detail { flex-direction: column; gap: 2px; }
+    .hc-detail-text { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
